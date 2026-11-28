@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 14 · Menschen und Beziehungen — ngoại hình, tính cách, cảm xúc</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="chu-de-13-hanh-chinh-ngan-hang-buu-dien.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Chủ đề 14 · Menschen und Beziehungen — ngoại hình, tính cách, cảm xúc</span>
+    <span class="navbtn nav-next disabled">Bài sau ›</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Chủ đề 14 · Menschen und Beziehungen — ngoại hình, tính cách, cảm xúc</h1>
+    <p class="intro">Mô tả con người và kể về các mối quan hệ — nội dung ruột của phần nói „gemeinsam über etwas sprechen" và bài email thân mật trong đề telc B1.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Ngoại hình<ul><li>das Aussehen, die Figur, die Größe</li><li>die Haare, die Frisur, der Bart, die Brille</li></ul></li><li>Tính cách<ul><li>sympathisch, ehrlich, höflich, offen</li><li>zuverlässig, hilfsbereit, schüchtern, geduldig</li></ul></li><li>Cảm xúc<ul><li>das Gefühl, die Stimmung, die Laune</li><li>sich freuen, sich ärgern, sich Sorgen machen</li></ul></li><li>Quan hệ và người thân<ul><li>der Freund, der Bekannte, der Nachbar</li><li>die Freundschaft, die Beziehung, verheiratet</li></ul></li><li>Động từ quan hệ<ul><li>kennenlernen, sich treffen, sich verstehen</li><li>sich streiten, sich trennen, vertrauen</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>a) Ngoại hình</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>das Aussehen (nur Sg.)<button class="spk" type="button" data-say="das Aussehen (nur Sg.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngoại hình</td><td><strong class="de">Ihr Aussehen ist mir egal.</strong><button class="spk" type="button" data-say="Ihr Aussehen ist mir egal." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ngoại hình không quan trọng với tôi.</td></tr><tr><td>aussehen (sieht aus, sah aus, hat ausgesehen)<button class="spk" type="button" data-say="aussehen (sieht aus, sah aus, hat ausgesehen)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trông ra sao</td><td><strong class="de">Du siehst müde aus.</strong><button class="spk" type="button" data-say="Du siehst müde aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trông bạn mệt quá.</td></tr><tr><td>die Figur, -en (B1)</td><td>dáng người</td><td><strong class="de">Sie hat eine sportliche Figur.</strong><button class="spk" type="button" data-say="Sie hat eine sportliche Figur." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy có dáng thể thao.</td></tr><tr><td>die Größe, -n<button class="spk" type="button" data-say="die Größe, -n" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chiều cao</td><td><strong class="de">Welche Größe hat er?</strong><button class="spk" type="button" data-say="Welche Größe hat er?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy cao bao nhiêu?</td></tr><tr><td>schlank (B1)</td><td>mảnh mai</td><td><strong class="de">Er ist groß und schlank.</strong><button class="spk" type="button" data-say="Er ist groß und schlank." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy cao và mảnh.</td></tr><tr><td>mollig (B1)</td><td>mũm mĩm</td><td><strong class="de">Der mollige Mann trägt einen Hut.</strong><button class="spk" type="button" data-say="Der mollige Mann trägt einen Hut." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ông mũm mĩm đội mũ.</td></tr><tr><td>die Haare (Pl.)</td><td>tóc</td><td><strong class="de">Sie hat lange dunkle Haare.</strong><button class="spk" type="button" data-say="Sie hat lange dunkle Haare." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy tóc đen dài.</td></tr><tr><td>die Frisur, -en (B1)</td><td>kiểu tóc</td><td><strong class="de">Ihre neue Frisur gefällt mir.</strong><button class="spk" type="button" data-say="Ihre neue Frisur gefällt mir." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi thích kiểu tóc mới của chị ấy.</td></tr><tr><td>blond</td><td>vàng (tóc)</td><td><strong class="de">Das blonde Kind spielt im Garten.</strong><button class="spk" type="button" data-say="Das blonde Kind spielt im Garten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đứa trẻ tóc vàng chơi trong vườn.</td></tr><tr><td>der Bart, die Bärte (B1)<button class="spk" type="button" data-say="der Bart, die Bärte (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>râu</td><td><strong class="de">Der Mann mit dem Bart ist unser Nachbar.</strong><button class="spk" type="button" data-say="Der Mann mit dem Bart ist unser Nachbar." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ông có râu là hàng xóm chúng tôi.</td></tr><tr><td>die Brille, -n</td><td>kính mắt</td><td><strong class="de">Er trägt eine Brille.</strong><button class="spk" type="button" data-say="Er trägt eine Brille." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy đeo kính.</td></tr><tr><td>der Eindruck, die Eindrücke (B1)<button class="spk" type="button" data-say="der Eindruck, die Eindrücke (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ấn tượng</td><td><strong class="de">Er macht einen guten Eindruck.</strong><button class="spk" type="button" data-say="Er macht einen guten Eindruck." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy tạo ấn tượng tốt.</td></tr><tr><td>lächeln (B1)<button class="spk" type="button" data-say="lächeln (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mỉm cười</td><td><strong class="de">Sie lächelt immer freundlich.</strong><button class="spk" type="button" data-say="Sie lächelt immer freundlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy luôn cười thân thiện.</td></tr><tr><td>sportlich</td><td>thể thao, thuộc thể thao</td><td><strong class="de">Er sieht sportlich aus.</strong><button class="spk" type="button" data-say="Er sieht sportlich aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trông anh ấy thể thao.</td></tr><tr><td>ähnlich (+ Dat.)<button class="spk" type="button" data-say="ähnlich (+ Dat.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>giống (với)</td><td><strong class="de">Er sieht seinem Vater ähnlich.</strong><button class="spk" type="button" data-say="Er sieht seinem Vater ähnlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy trông giống bố.</td></tr></tbody></table></div>
+<h4>b) Tính cách</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>die Eigenschaft, -en</td><td>đức tính, đặc điểm</td><td><strong class="de">Geduld ist eine gute Eigenschaft.</strong><button class="spk" type="button" data-say="Geduld ist eine gute Eigenschaft." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Kiên nhẫn là một đức tính tốt.</td></tr><tr><td>der Charakter, -e (B1)</td><td>tính cách</td><td><strong class="de">Sie hat einen starken Charakter.</strong><button class="spk" type="button" data-say="Sie hat einen starken Charakter." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy có tính cách mạnh.</td></tr><tr><td>sympathisch</td><td>dễ mến</td><td><strong class="de">Der neue Kollege ist sehr sympathisch.</strong><button class="spk" type="button" data-say="Der neue Kollege ist sehr sympathisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đồng nghiệp mới rất dễ mến.</td></tr><tr><td>freundlich</td><td>thân thiện</td><td><strong class="de">Sie ist immer freundlich zu allen.</strong><button class="spk" type="button" data-say="Sie ist immer freundlich zu allen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy luôn thân thiện với mọi người.</td></tr><tr><td>ehrlich (B1)</td><td>thật thà</td><td><strong class="de">Sie ist ehrlich und direkt.</strong><button class="spk" type="button" data-say="Sie ist ehrlich und direkt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy thật thà và thẳng.</td></tr><tr><td>höflich (B1)<button class="spk" type="button" data-say="höflich (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>lịch sự</td><td><strong class="de">Er ist immer höflich.</strong><button class="spk" type="button" data-say="Er ist immer höflich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy luôn lịch sự.</td></tr><tr><td>offen</td><td>cởi mở</td><td><strong class="de">Sie ist offen für neue Kontakte.</strong><button class="spk" type="button" data-say="Sie ist offen für neue Kontakte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy cởi mở với quan hệ mới.</td></tr><tr><td>ernst</td><td>nghiêm túc</td><td><strong class="de">Er sieht ernst aus, ist aber lustig.</strong><button class="spk" type="button" data-say="Er sieht ernst aus, ist aber lustig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nhìn nghiêm nhưng anh ấy vui tính.</td></tr><tr><td>locker (B1)</td><td>thoải mái, dễ tính</td><td><strong class="de">Unsere Nachbarin ist sehr locker.</strong><button class="spk" type="button" data-say="Unsere Nachbarin ist sehr locker." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị hàng xóm rất dễ tính.</td></tr><tr><td>zuverlässig (B1)<button class="spk" type="button" data-say="zuverlässig (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đáng tin cậy</td><td><strong class="de">Er ist ein zuverlässiger Freund.</strong><button class="spk" type="button" data-say="Er ist ein zuverlässiger Freund." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy là người bạn đáng tin.</td></tr><tr><td>hilfsbereit (B1)</td><td>sẵn sàng giúp đỡ</td><td><strong class="de">Die Nachbarn sind sehr hilfsbereit.</strong><button class="spk" type="button" data-say="Die Nachbarn sind sehr hilfsbereit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Các hàng xóm rất hay giúp đỡ.</td></tr><tr><td>geduldig (B1)</td><td>kiên nhẫn</td><td><strong class="de">Sie ist sehr geduldig mit Kindern.</strong><button class="spk" type="button" data-say="Sie ist sehr geduldig mit Kindern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy rất kiên nhẫn với trẻ.</td></tr><tr><td>ordentlich</td><td>ngăn nắp, chỉn chu</td><td><strong>Seine Wohnung ist immer ordentlich.</strong> — Nhà anh ấy lúc nào cũng gọn.</td></tr><tr><td>pünktlich<button class="spk" type="button" data-say="pünktlich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đúng giờ</td><td><strong class="de">Deutsche sind oft pünktlich.</strong><button class="spk" type="button" data-say="Deutsche sind oft pünktlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Người Đức thường đúng giờ.</td></tr><tr><td>fleißig<button class="spk" type="button" data-say="fleißig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chăm chỉ</td><td><strong class="de">Meine Kollegin ist sehr fleißig.</strong><button class="spk" type="button" data-say="Meine Kollegin ist sehr fleißig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đồng nghiệp tôi rất chăm.</td></tr><tr><td>faul</td><td>lười</td><td><strong class="de">Mein Bruder ist manchmal faul.</strong><button class="spk" type="button" data-say="Mein Bruder ist manchmal faul." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh trai tôi đôi khi lười.</td></tr><tr><td>schüchtern (B1)<button class="spk" type="button" data-say="schüchtern (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhút nhát</td><td><strong class="de">Das Kind ist ein bisschen schüchtern.</strong><button class="spk" type="button" data-say="Das Kind ist ein bisschen schüchtern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đứa trẻ hơi nhút nhát.</td></tr><tr><td>selbstbewusst (B1)</td><td>tự tin</td><td><strong class="de">Sie ist sehr selbstbewusst.</strong><button class="spk" type="button" data-say="Sie ist sehr selbstbewusst." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy rất tự tin.</td></tr><tr><td>neugierig (B1)</td><td>tò mò</td><td><strong class="de">Die Kinder sind sehr neugierig.</strong><button class="spk" type="button" data-say="Die Kinder sind sehr neugierig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bọn trẻ rất tò mò.</td></tr><tr><td>egoistisch (B1)</td><td>ích kỷ</td><td><strong class="de">Er denkt nur an sich — sehr egoistisch.</strong><button class="spk" type="button" data-say="Er denkt nur an sich — sehr egoistisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy chỉ nghĩ đến mình — rất ích kỷ.</td></tr><tr><td>der Humor (B1)</td><td>khiếu hài</td><td><strong class="de">Ich mag ihren Humor.</strong><button class="spk" type="button" data-say="Ich mag ihren Humor." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi thích khiếu hài của chị ấy.</td></tr><tr><td>lustig</td><td>vui tính</td><td><strong class="de">Er ist wirklich lustig.</strong><button class="spk" type="button" data-say="Er ist wirklich lustig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy thật sự vui tính.</td></tr></tbody></table></div>
+<h4>c) Cảm xúc và tâm trạng</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>das Gefühl, -e (B1)<button class="spk" type="button" data-say="das Gefühl, -e (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cảm xúc, cảm giác</td><td><strong class="de">Das ist ein gutes Gefühl.</strong><button class="spk" type="button" data-say="Das ist ein gutes Gefühl." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đó là một cảm giác tốt.</td></tr><tr><td>die Stimmung, -en (B1)</td><td>tâm trạng, không khí</td><td><strong class="de">Die Stimmung auf der Party war gut.</strong><button class="spk" type="button" data-say="Die Stimmung auf der Party war gut." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Không khí bữa tiệc rất vui.</td></tr><tr><td>die Laune, -n</td><td>tâm trạng (chóng đổi)</td><td><strong class="de">Er hat heute schlechte Laune.</strong><button class="spk" type="button" data-say="Er hat heute schlechte Laune." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôm nay anh ấy tâm trạng xấu.</td></tr><tr><td>glücklich<button class="spk" type="button" data-say="glücklich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hạnh phúc</td><td><strong class="de">Sie ist sehr glücklich mit ihrem Mann.</strong><button class="spk" type="button" data-say="Sie ist sehr glücklich mit ihrem Mann." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy rất hạnh phúc với chồng.</td></tr><tr><td>traurig</td><td>buồn</td><td><strong class="de">Ich bin traurig über die Nachricht.</strong><button class="spk" type="button" data-say="Ich bin traurig über die Nachricht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi buồn vì tin đó.</td></tr><tr><td>stolz (auf + Akk.) (B1)</td><td>tự hào (về)</td><td><strong class="de">Sie ist stolz auf ihre Tochter.</strong><button class="spk" type="button" data-say="Sie ist stolz auf ihre Tochter." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy tự hào về con gái.</td></tr><tr><td>zufrieden (mit + Dat.) (B1)</td><td>hài lòng (với)</td><td><strong class="de">Ich bin zufrieden mit meinem Leben.</strong><button class="spk" type="button" data-say="Ich bin zufrieden mit meinem Leben." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi hài lòng với cuộc sống.</td></tr><tr><td>enttäuscht (von + Dat.) (B1)<button class="spk" type="button" data-say="enttäuscht (von + Dat.) (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thất vọng (về)</td><td><strong class="de">Er ist von mir enttäuscht.</strong><button class="spk" type="button" data-say="Er ist von mir enttäuscht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy thất vọng về tôi.</td></tr><tr><td>nervös (B1)<button class="spk" type="button" data-say="nervös (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hồi hộp, bồn chồn</td><td><strong class="de">Vor dem Test bin ich immer nervös.</strong><button class="spk" type="button" data-say="Vor dem Test bin ich immer nervös." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trước bài thi tôi luôn hồi hộp.</td></tr><tr><td>die Angst, die Ängste<button class="spk" type="button" data-say="die Angst, die Ängste" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nỗi sợ</td><td><strong class="de">Sie hat Angst vor Hunden.</strong><button class="spk" type="button" data-say="Sie hat Angst vor Hunden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy sợ chó.</td></tr><tr><td>die Sorge, -n</td><td>mối lo</td><td><strong>Ich mache mir Sorgen um meinen Vater.</strong> — Tôi lo cho bố.</td></tr><tr><td>sich freuen auf + Akk.</td><td>mong chờ (sắp tới)</td><td><strong class="de">Ich freue mich auf den Urlaub.</strong><button class="spk" type="button" data-say="Ich freue mich auf den Urlaub." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi mong chờ kỳ nghỉ.</td></tr><tr><td>sich freuen über + Akk.<button class="spk" type="button" data-say="sich freuen über + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>vui vì (đã có)</td><td><strong class="de">Sie freut sich über die Blumen.</strong><button class="spk" type="button" data-say="Sie freut sich über die Blumen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy vui vì hoa.</td></tr><tr><td>sich ärgern über + Akk.<button class="spk" type="button" data-say="sich ärgern über + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bực vì</td><td><strong class="de">Er ärgert sich über den Fehler.</strong><button class="spk" type="button" data-say="Er ärgert sich über den Fehler." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy bực vì lỗi đó.</td></tr><tr><td>vermissen (B1)</td><td>nhớ (người)</td><td><strong>Ich vermisse meine Familie.</strong> — Tôi nhớ gia đình.</td></tr></tbody></table></div>
+<h4>d) Quan hệ và người thân</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>der Freund, -e · die Freundin, -nen<button class="spk" type="button" data-say="der Freund, -e · die Freundin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bạn; người yêu</td><td><strong class="de">Meine Freundin wohnt in Hanoi.</strong><button class="spk" type="button" data-say="Meine Freundin wohnt in Hanoi." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn gái tôi sống ở Hà Nội.</td></tr><tr><td>der Bekannte, -n · die Bekannte, -n<button class="spk" type="button" data-say="der Bekannte, -n · die Bekannte, -n" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>người quen</td><td><strong class="de">Ein Bekannter von mir arbeitet dort.</strong><button class="spk" type="button" data-say="Ein Bekannter von mir arbeitet dort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một người quen của tôi làm ở đó.</td></tr><tr><td>die Bekanntschaft, -en (B1)</td><td>người quen; sự quen biết</td><td><strong class="de">Er ist nur eine Bekanntschaft.</strong><button class="spk" type="button" data-say="Er ist nur eine Bekanntschaft." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy chỉ là người quen.</td></tr><tr><td>die Freundschaft, -en (B1)</td><td>tình bạn</td><td><strong>Unsere Freundschaft ist zehn Jahre alt.</strong> — Tình bạn chúng tôi đã 10 năm.</td></tr><tr><td>die Beziehung, -en (B1)</td><td>mối quan hệ (tình cảm)</td><td><strong class="de">Ihre Beziehung hält schon lange.</strong><button class="spk" type="button" data-say="Ihre Beziehung hält schon lange." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Quan hệ của họ đã bền lâu.</td></tr><tr><td>das Verhältnis, -se (B1)<button class="spk" type="button" data-say="das Verhältnis, -se (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>quan hệ (mức độ)</td><td><strong class="de">Ich habe ein gutes Verhältnis zu ihr.</strong><button class="spk" type="button" data-say="Ich habe ein gutes Verhältnis zu ihr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi có quan hệ tốt với chị ấy.</td></tr><tr><td>der Partner, - · die Partnerin, -nen<button class="spk" type="button" data-say="der Partner, - · die Partnerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bạn đời; đối tác</td><td><strong class="de">Ihr Partner arbeitet bei derselben Firma.</strong><button class="spk" type="button" data-say="Ihr Partner arbeitet bei derselben Firma." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn đời chị ấy làm cùng công ty.</td></tr><tr><td>der Nachbar, -n · die Nachbarin, -nen<button class="spk" type="button" data-say="der Nachbar, -n · die Nachbarin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hàng xóm</td><td><strong class="de">Unsere Nachbarin ist Ärztin.</strong><button class="spk" type="button" data-say="Unsere Nachbarin ist Ärztin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị hàng xóm là bác sĩ.</td></tr><tr><td>der Kollege, -n · die Kollegin, -nen<button class="spk" type="button" data-say="der Kollege, -n · die Kollegin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đồng nghiệp</td><td><strong class="de">Mein Kollege kommt aus Dresden.</strong><button class="spk" type="button" data-say="Mein Kollege kommt aus Dresden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đồng nghiệp tôi đến từ Dresden.</td></tr><tr><td>der Kontakt, -e</td><td>mối quen, liên hệ</td><td><strong class="de">Wir halten den Kontakt per E-Mail.</strong><button class="spk" type="button" data-say="Wir halten den Kontakt per E-Mail." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi giữ liên hệ qua email.</td></tr><tr><td>die Familie, -n</td><td>gia đình</td><td><strong class="de">Meine Familie wohnt in Vietnam.</strong><button class="spk" type="button" data-say="Meine Familie wohnt in Vietnam." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Gia đình tôi sống ở Việt Nam.</td></tr><tr><td>die Verwandten (Pl.)</td><td>họ hàng</td><td><strong>Meine Verwandten kommen am Sonntag.</strong> — Họ hàng đến chủ nhật.</td></tr><tr><td>der Ehemann, die Ehemänner · die Ehefrau, -en<button class="spk" type="button" data-say="der Ehemann, die Ehemänner · die Ehefrau, -en" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chồng · vợ (trang trọng)</td><td><strong class="de">Ihr Ehemann arbeitet hier.</strong><button class="spk" type="button" data-say="Ihr Ehemann arbeitet hier." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chồng chị ấy làm ở đây.</td></tr><tr><td>die Ehe, -n</td><td>hôn nhân</td><td><strong class="de">Ihre Ehe ist fünfzig Jahre alt.</strong><button class="spk" type="button" data-say="Ihre Ehe ist fünfzig Jahre alt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôn nhân của họ đã 50 năm.</td></tr><tr><td>verheiratet / ledig / geschieden</td><td>đã kết hôn / độc thân / đã ly hôn</td><td><strong class="de">Wir sind verheiratet. Sie ist ledig.</strong><button class="spk" type="button" data-say="Wir sind verheiratet. Sie ist ledig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi đã cưới. Cô ấy độc thân.</td></tr></tbody></table></div>
+<h4>e) Động từ quan hệ</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>kennenlernen (lernte kennen, hat kennengelernt)</td><td>làm quen</td><td><strong class="de">Ich habe sie im Kurs kennengelernt.</strong><button class="spk" type="button" data-say="Ich habe sie im Kurs kennengelernt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi quen chị ấy ở lớp học.</td></tr><tr><td>kennen (kannte, hat gekannt)</td><td>quen biết</td><td><strong>Ich kenne deine Schwester.</strong> — Tôi quen em gái bạn.</td></tr><tr><td>beschreiben (beschrieb, hat beschrieben)</td><td>mô tả</td><td><strong class="de">Kannst du ihn beschreiben?</strong><button class="spk" type="button" data-say="Kannst du ihn beschreiben?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn mô tả anh ấy được không?</td></tr><tr><td>sich treffen mit (traf sich, hat sich getroffen)<button class="spk" type="button" data-say="sich treffen mit (traf sich, hat sich getroffen)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gặp (với)</td><td><strong>Wir treffen uns jeden Freitag.</strong> — Thứ sáu nào chúng tôi cũng gặp.</td></tr><tr><td>sich verstehen mit</td><td>hòa hợp với</td><td><strong class="de">Ich verstehe mich gut mit den Nachbarn.</strong><button class="spk" type="button" data-say="Ich verstehe mich gut mit den Nachbarn." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi hợp với các hàng xóm.</td></tr><tr><td>auskommen mit (kam aus, ist ausgekommen) (B1)<button class="spk" type="button" data-say="auskommen mit (kam aus, ist ausgekommen) (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sống hòa hợp với</td><td><strong class="de">Sie kommt gut mit allen aus.</strong><button class="spk" type="button" data-say="Sie kommt gut mit allen aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy hợp với mọi người.</td></tr><tr><td>sich streiten mit (stritt sich, hat sich gestritten)<button class="spk" type="button" data-say="sich streiten mit (stritt sich, hat sich gestritten)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cãi nhau với</td><td><strong>Die beiden streiten sich oft.</strong> — Hai người hay cãi nhau.</td></tr><tr><td>sich trennen von (B1)</td><td>chia tay</td><td><strong class="de">Das Paar hat sich getrennt.</strong><button class="spk" type="button" data-say="Das Paar hat sich getrennt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cặp đó đã chia tay.</td></tr><tr><td>vertrauen + Dat. (B1)</td><td>tin tưởng</td><td><strong>Ich vertraue meiner Freundin.</strong> — Tôi tin bạn gái mình.</td></tr><tr><td>sich verlieben in + Akk. (B1)</td><td>yêu</td><td><strong class="de">Er hat sich in sie verliebt.</strong><button class="spk" type="button" data-say="Er hat sich in sie verliebt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy đã yêu cô ấy.</td></tr><tr><td>heiraten (+ Akk.)</td><td>kết hôn (với)</td><td><strong class="de">Sie heiratet ihren Freund im Juni.</strong><button class="spk" type="button" data-say="Sie heiratet ihren Freund im Juni." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy cưới bạn trai tháng 6.</td></tr><tr><td>sich kümmern um + Akk.<button class="spk" type="button" data-say="sich kümmern um + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chăm sóc, lo cho</td><td><strong class="de">Sie kümmert sich um ihre Eltern.</strong><button class="spk" type="button" data-say="Sie kümmert sich um ihre Eltern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy chăm bố mẹ.</td></tr></tbody></table></div>
+<p><em>Cách ôn: làm thẻ từ theo từng nhóm a–e; ôn lại ngày D+1, D+3, D+7, D+14. Mỗi lần ôn, chọn ba từ và mô tả một người thật bằng chúng.</em></p>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>einen guten/schlechten Eindruck machen</td><td>tạo ấn tượng tốt/xấu</td><td><strong class="de">Er macht immer einen guten Eindruck.</strong><button class="spk" type="button" data-say="Er macht immer einen guten Eindruck." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy luôn tạo ấn tượng tốt.</td></tr><tr><td>jdm. ähnlich sehen / aussehen<button class="spk" type="button" data-say="jdm. ähnlich sehen / aussehen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trông giống ai</td><td><strong class="de">Sie sieht ihrer Mutter ähnlich.</strong><button class="spk" type="button" data-say="Sie sieht ihrer Mutter ähnlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy giống mẹ.</td></tr><tr><td>sich freuen auf / über + Akk.<button class="spk" type="button" data-say="sich freuen auf / über + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mong chờ / vui vì</td><td><strong class="de">Wir freuen uns auf das Fest.</strong><button class="spk" type="button" data-say="Wir freuen uns auf das Fest." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi mong bữa tiệc.</td></tr><tr><td>sich ärgern über + Akk.<button class="spk" type="button" data-say="sich ärgern über + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bực vì</td><td><strong class="de">Ich ärgere mich über den Lärm.</strong><button class="spk" type="button" data-say="Ich ärgere mich über den Lärm." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi bực vì tiếng ồn.</td></tr><tr><td>sich Sorgen machen um + Akk.</td><td>lo cho</td><td><strong class="de">Sie macht sich Sorgen um den Sohn.</strong><button class="spk" type="button" data-say="Sie macht sich Sorgen um den Sohn." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy lo cho con trai.</td></tr><tr><td>Angst haben vor + Dat.<button class="spk" type="button" data-say="Angst haben vor + Dat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sợ</td><td><strong class="de">Das Kind hat Angst vor dem Hund.</strong><button class="spk" type="button" data-say="Das Kind hat Angst vor dem Hund." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đứa trẻ sợ con chó.</td></tr><tr><td>stolz sein auf + Akk.<button class="spk" type="button" data-say="stolz sein auf + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tự hào về</td><td><strong class="de">Er ist stolz auf seine Arbeit.</strong><button class="spk" type="button" data-say="Er ist stolz auf seine Arbeit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy tự hào về công việc.</td></tr><tr><td>zufrieden sein mit + Dat.<button class="spk" type="button" data-say="zufrieden sein mit + Dat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hài lòng với</td><td><strong class="de">Ich bin mit allem zufrieden.</strong><button class="spk" type="button" data-say="Ich bin mit allem zufrieden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi hài lòng với mọi thứ.</td></tr><tr><td>verheiratet sein mit + Dat.<button class="spk" type="button" data-say="verheiratet sein mit + Dat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kết hôn với</td><td><strong class="de">Sie ist mit einem Deutschen verheiratet.</strong><button class="spk" type="button" data-say="Sie ist mit einem Deutschen verheiratet." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chị ấy kết hôn với một người Đức.</td></tr><tr><td>sich verstehen mit / auskommen mit<button class="spk" type="button" data-say="sich verstehen mit / auskommen mit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hòa hợp với</td><td><strong>Wir verstehen uns gut.</strong> — Chúng tôi hợp nhau.</td></tr><tr><td>Kontakt halten / aufnehmen</td><td>giữ / bắt liên lạc</td><td><strong class="de">Wir halten den Kontakt per E-Mail.</strong><button class="spk" type="button" data-say="Wir halten den Kontakt per E-Mail." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi giữ liên lạc qua email.</td></tr><tr><td>Freundschaft schließen mit<button class="spk" type="button" data-say="Freundschaft schließen mit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kết bạn với</td><td><strong class="de">Er hat schnell Freundschaft geschlossen.</strong><button class="spk" type="button" data-say="Er hat schnell Freundschaft geschlossen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy kết bạn nhanh.</td></tr><tr><td>sich streiten mit / sich trennen von<button class="spk" type="button" data-say="sich streiten mit / sich trennen von" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cãi với / chia tay</td><td><strong class="de">Sie hat sich von ihm getrennt.</strong><button class="spk" type="button" data-say="Sie hat sich von ihm getrennt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy chia tay anh ấy.</td></tr><tr><td>sich verlieben in + Akk.</td><td>phải lòng</td><td><strong class="de">Ich habe mich in sie verliebt.</strong><button class="spk" type="button" data-say="Ich habe mich in sie verliebt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đã phải lòng cô ấy.</td></tr><tr><td>sich kümmern um + Akk.<button class="spk" type="button" data-say="sich kümmern um + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chăm lo cho</td><td><strong class="de">Er kümmert sich um die Kinder.</strong><button class="spk" type="button" data-say="Er kümmert sich um die Kinder." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy chăm các con.</td></tr><tr><td>jdm. vertrauen / zuhören / helfen<button class="spk" type="button" data-say="jdm. vertrauen / zuhören / helfen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tin / nghe / giúp ai (+ Dativ)</td><td><strong class="de">Ich vertraue ihr.</strong><button class="spk" type="button" data-say="Ich vertraue ihr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi tin chị ấy.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Hỏi ngoại hình</td><td><strong class="de">Wie sieht er/sie aus?</strong><button class="spk" type="button" data-say="Wie sieht er/sie aus?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị ấy trông thế nào?</td></tr><tr><td>Mô tả ngoại hình</td><td><strong class="de">Er ist mittelgroß und hat kurze, dunkle Haare.</strong><button class="spk" type="button" data-say="Er ist mittelgroß und hat kurze, dunkle Haare." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh ấy cao trung bình, tóc đen ngắn.</td></tr><tr><td>Mô tả ngoại hình</td><td><strong class="de">Sie sieht immer freundlich aus.</strong><button class="spk" type="button" data-say="Sie sieht immer freundlich aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Trông chị ấy lúc nào cũng thân thiện.</td></tr><tr><td>Hỏi tính cách</td><td><strong class="de">Wie ist sie? / Was für ein Mensch ist er?</strong><button class="spk" type="button" data-say="Wie ist sie? / Was für ein Mensch ist er?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chị ấy thế nào? / Anh ấy là người ra sao?</td></tr><tr><td>Mô tả tính cách</td><td><strong class="de">Er ist jemand, auf den man sich verlassen kann.</strong><button class="spk" type="button" data-say="Er ist jemand, auf den man sich verlassen kann." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh ấy là người có thể tin cậy được.</td></tr><tr><td>Mô tả tính cách</td><td><strong class="de">Sie ist eine Person, die immer zuhört.</strong><button class="spk" type="button" data-say="Sie ist eine Person, die immer zuhört." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chị ấy là người luôn lắng nghe.</td></tr><tr><td>Nguồn gốc quen biết</td><td><strong class="de">Ich kenne sie vom Deutschkurs. / Wir haben uns beim Umzug kennengelernt.</strong><button class="spk" type="button" data-say="Ich kenne sie vom Deutschkurs. / Wir haben uns beim Umzug kennengelernt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi quen chị ấy từ lớp tiếng Đức. / Chúng tôi quen nhau lúc chuyển nhà.</td></tr><tr><td>Mức độ thân thiết</td><td><strong class="de">Wir verstehen uns sehr gut. / Wir sind seit zwei Jahren befreundet.</strong><button class="spk" type="button" data-say="Wir verstehen uns sehr gut. / Wir sind seit zwei Jahren befreundet." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chúng tôi rất hợp nhau. / Chúng tôi là bạn từ hai năm nay.</td></tr><tr><td>Tần suất gặp</td><td><strong class="de">Wir treffen uns regelmäßig / nur gelegentlich.</strong><button class="spk" type="button" data-say="Wir treffen uns regelmäßig / nur gelegentlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chúng tôi gặp nhau thường xuyên / thỉnh thoảng.</td></tr><tr><td>Nói cảm xúc</td><td><strong class="de">Ich freue mich auf das Fest. / Er ärgert sich über den Lärm.</strong><button class="spk" type="button" data-say="Ich freue mich auf das Fest. / Er ärgert sich über den Lärm." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi mong bữa tiệc. / Anh ấy bực vì tiếng ồn.</td></tr><tr><td>Đánh giá người</td><td><strong class="de">Mit ihr kann man über alles reden.</strong><button class="spk" type="button" data-say="Mit ihr kann man über alles reden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Với chị ấy có thể nói chuyện gì cũng được.</td></tr><tr><td>Đưa ví dụ</td><td><strong class="de">Sie hilft mir oft, zum Beispiel beim Einkaufen.</strong><button class="spk" type="button" data-say="Sie hilft mir oft, zum Beispiel beim Einkaufen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chị ấy hay giúp tôi, ví dụ lúc đi chợ.</td></tr><tr><td>Hỏi quan hệ</td><td><strong class="de">Sind Sie verheiratet? / Hast du Geschwister?</strong><button class="spk" type="button" data-say="Sind Sie verheiratet? / Hast du Geschwister?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Ông/bà có gia đình chưa? / Bạn có anh chị em không?</td></tr><tr><td>Nói vị trí nhà</td><td><strong class="de">Er wohnt direkt nebenan, eine Etage über uns.</strong><button class="spk" type="button" data-say="Er wohnt direkt nebenan, eine Etage über uns." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh ấy ở ngay cạnh, trên một tầng.</td></tr><tr><td>Kể về người quen</td><td><strong class="de">Das ist Frau Yilmaz, die im Erdgeschoss wohnt.</strong><button class="spk" type="button" data-say="Das ist Frau Yilmaz, die im Erdgeschoss wohnt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Đây là bà Yilmaz, người ở tầng trệt.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Wie er aussieht?</em><button class="spk" type="button" data-say="Wie er aussieht?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Wie sieht er aus?</strong><button class="spk" type="button" data-say="Wie sieht er aus?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>aussehen là động từ tách: sieht … aus; trong câu hỏi tiền tố ra cuối câu.</td></tr><tr><td><em>Ich kenne ihn für zwei Jahre</em><button class="spk" type="button" data-say="Ich kenne ihn für zwei Jahre" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Ich kenne ihn seit zwei Jahren</strong></td><td>"quen đã bao lâu" dùng seit + Dativ, không dùng für.</td></tr><tr><td><em>Sie ist verheiratet mit einem Deutschen seit fünf Jahren</em> (khi muốn nói "cưới")</td><td><strong class="de">Sie hat vor fünf Jahren einen Deutschen geheiratet</strong><button class="spk" type="button" data-say="Sie hat vor fünf Jahren einen Deutschen geheiratet" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>heiraten + Akkusativ (không giới từ); verheiratet sein mit chỉ trạng thái.</td></tr><tr><td><em>Ich freue mich über den Urlaub</em> (chưa đi)</td><td><strong class="de">Ich freue mich auf den Urlaub</strong><button class="spk" type="button" data-say="Ich freue mich auf den Urlaub" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich freuen auf = mong chờ điều sắp tới; über = vui vì điều đã có.</td></tr><tr><td><em>Ich vertraue sie</em><button class="spk" type="button" data-say="Ich vertraue sie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich vertraue ihr</strong><button class="spk" type="button" data-say="Ich vertraue ihr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>vertrauen + Dativ — cùng nhóm với helfen, zuhören, danken.</td></tr><tr><td><em>Ich treffe mit meiner Freundin</em><button class="spk" type="button" data-say="Ich treffe mit meiner Freundin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich treffe mich mit meiner Freundin</strong><button class="spk" type="button" data-say="Ich treffe mich mit meiner Freundin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich treffen mit (phản thân); <em>jdn treffen</em> không giới từ = gặp ai.</td></tr><tr><td><em>die Haare sind blonde</em><button class="spk" type="button" data-say="die Haare sind blonde" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">die Haare sind blond</strong><button class="spk" type="button" data-say="die Haare sind blond" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — trước danh từ: <strong class="de">Sie hat blonde Haare</strong><button class="spk" type="button" data-say="Sie hat blonde Haare" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tính từ sau „sein“ không biến đuôi; đứng trước danh từ phải biến đuôi: blonde Haare.</td></tr><tr><td><em>Er macht einen guten Eindruck für mich</em><button class="spk" type="button" data-say="Er macht einen guten Eindruck für mich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Er macht auf mich einen guten Eindruck</strong><button class="spk" type="button" data-say="Er macht auf mich einen guten Eindruck" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>einen Eindruck machen auf + Akkusativ.<button class="spk" type="button" data-say="einen Eindruck machen auf + Akkusativ." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td><em>Er ist nur ein Bekannter von mir</em> nhầm với <em>bekannt</em></td><td><strong>ein Bekannter</strong> (viết hoa) / <strong>bekannt</strong> (tính từ)</td><td>der/die Bekannte là danh từ hóa, đổi đuôi như tính từ: den/dem Bekannten.</td></tr><tr><td><em>Ich streite mit meinem Bruder</em><button class="spk" type="button" data-say="Ich streite mit meinem Bruder" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich streite mich mit meinem Bruder</strong><button class="spk" type="button" data-say="Ich streite mich mit meinem Bruder" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich streiten mit — phản thân; cũng đúng: Wir streiten uns.</td></tr><tr><td><em>Ich vermisse meine Familie</em> (muốn nói "nhớ lại")</td><td><strong class="de">Ich erinnere mich an meine Familie</strong><button class="spk" type="button" data-say="Ich erinnere mich an meine Familie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>vermissen = nhớ, nhung nhớ ai; sich erinnern an = nhớ lại.</td></tr><tr><td><em>Er sieht wie sein Vater</em><button class="spk" type="button" data-say="Er sieht wie sein Vater" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Er sieht aus wie sein Vater</strong><button class="spk" type="button" data-say="Er sieht aus wie sein Vater" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>"trông giống" = aussehen wie (tách: sieht … aus wie).</td></tr></tbody></table></div></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;der&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;das&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;der&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;sieht … aus&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 7, &quot;answers&quot;: [&quot;freut … auf&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 8, &quot;answers&quot;: [&quot;habe … kennengelernt&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 1 · Mạo từ, số nhiều và chia động từ</h3><p class="ex-instr">Điền mạo từ và dạng số nhiều đúng (với danh từ) hoặc chia đúng (với động từ).</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Eigenschaft, die <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(đức tính)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Beziehung, die <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(mối quan hệ)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Bekannte, die <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(người quen, nam)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Verhältnis, die <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(quan hệ)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Bart, die <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(râu)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">aussehen: Er <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> müde <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(trông mệt)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="7"><span class="ex-no">07</span><span class="ex-text">sich freuen: Sie <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> sich <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> das Fest. <span class="hint">(mong chờ)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="8"><span class="ex-no">08</span><span class="ex-text">kennenlernen: Ich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> sie im Kurs <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(đã quen, Perfekt)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;auf&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;über&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;über&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;um&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;vor&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;in&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 7, &quot;answers&quot;: [&quot;mit&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 8, &quot;answers&quot;: [&quot;von&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 2 · Giới từ nào?</h3><p class="ex-instr">Điền giới từ đúng: <strong class="de">auf · über · mit · um · von · vor · in · an</strong><button class="spk" type="button" data-say="auf · über · mit · um · von · vor · in · an" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Ich freue mich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> den Urlaub. <span class="hint">(sắp tới)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Sie freut sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> das Geschenk. <span class="hint">(đã nhận)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Er ärgert sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> den Fehler. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Sie macht sich Sorgen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> ihren Vater. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Das Kind hat Angst <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> dem Hund. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Er hat sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> sie verliebt. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="7"><span class="ex-no">07</span><span class="ex-text">Sie ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> einem Deutschen verheiratet. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="8"><span class="ex-no">08</span><span class="ex-text">Sie hat sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> ihm getrennt. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Ai là ai?</h3><p class="ex-instr">Dưới đây là mô tả ba người. Trả lời câu hỏi bằng câu hoàn chỉnh, rồi mô tả thêm người thứ tư — một người bạn thật của bạn.
+<strong>Minh:</strong> mittelgroß, schlank, kurze schwarze Haare, Brille; ruhig und zuverlässig; Kollege, seit drei Jahren befreundet.
+<strong>Frau Yilmaz:</strong> klein, dunkle Haare, lächelt oft; sehr hilfsbereit; Nachbarin im Erdgeschoss.
+<strong>Jonas:</strong> groß, blond, Bart; lustig und locker; beim Umzug kennengelernt.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Wie sieht Frau Yilmaz aus?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Sie ist klein und hat dunkle Haare; sie lächelt oft.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Wie ist Jonas?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Er ist lustig und locker. (có thể thêm: Er ist groß, blond und hat einen Bart.)</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Woher kennst du Minh?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich kenne ihn von der Arbeit — wir sind seit drei Jahren befreundet.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Viết đoạn ngắn</h3><p class="ex-instr">Viết 5–7 câu giới thiệu một người bạn thân (hoặc hàng xóm) cho một người mới quen: ngoại hình (2–3 đặc điểm), tính cách, bạn quen từ đâu và bao lâu, hai người làm gì cùng nhau. Dùng ít nhất 3 Redemittel ở mục 3 và 1 câu có <strong>seit</strong> để nói thời gian quen biết.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm — đủ 4 ý (ngoại hình, tính cách, nguồn gốc + thời gian quen với <em>seit</em>, hoạt động chung); ít nhất 3 mẫu câu mục 3; động từ tách (aussehen, kennenlernen, sich treffen) chia đúng. --- <em>Nguồn: nén từ Kapitel 25 (Menschen und Beziehungen), bổ sung tình trạng hôn nhân từ Kapitel 02 và cụm động từ cảm xúc từ Kapitel 16 (động từ phản thân + giới từ) của giáo trình v2 — chọn lọc theo tần suất telc B1.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 die · Eigenschaften · 02 die · Beziehungen · 03 der · Bekannten · 04 das · Verhältnisse · 05 der · Bärte · 06 sieht … aus · 07 freut … auf · 08 habe … kennengelernt</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 auf · 02 über · 03 über · 04 um · 05 vor · 06 in · 07 mit · 08 von</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Sie ist klein und hat dunkle Haare; sie lächelt oft.</li><li>02 Er ist lustig und locker. (có thể thêm: Er ist groß, blond und hat einen Bart.)</li><li>03 Ich kenne ihn von der Arbeit — wir sind seit drei Jahren befreundet.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm — đủ 4 ý (ngoại hình, tính cách, nguồn gốc + thời gian quen với <em>seit</em>, hoạt động chung); ít nhất 3 mẫu câu mục 3; động từ tách (aussehen, kennenlernen, sich treffen) chia đúng.</p>
+<p><em>Nguồn: nén từ Kapitel 25 (Menschen und Beziehungen), bổ sung tình trạng hôn nhân từ Kapitel 02 và cụm động từ cảm xúc từ Kapitel 16 (động từ phản thân + giới từ) của giáo trình v2 — chọn lọc theo tần suất telc B1.</em></p></div></details><footer class="colophon"><p>Nguồn: nén từ Kapitel 25 (Menschen und Beziehungen), bổ sung tình trạng hôn nhân từ Kapitel 02 và cụm động từ cảm xúc từ Kapitel 16 (động từ phản thân + giới từ) của giáo trình v2 — chọn lọc theo tần suất telc B1.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

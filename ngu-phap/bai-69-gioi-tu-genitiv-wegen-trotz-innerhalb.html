@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 69 · Giới từ với Genitiv (wegen, trotz, während, innerhalb, außerhalb)</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="bai-68-je-desto-einerseits-andererseits.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 69 · Giới từ với Genitiv (wegen, trotz, während, innerhalb, außerhalb)</span>
+    <a class="navbtn nav-next" href="bai-70-duoi-tinh-tu-khong-mao-tu.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 69 · Giới từ với Genitiv (wegen, trotz, während, innerhalb, außerhalb)</h1>
+    <p class="intro">Giới từ + Genitiv: wegen, trotz, während, innerhalb, außerhalb — mẫu đặc trưng của văn viết: thông báo, biểu mẫu, email công việc và thư khiếu nại.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> B1 · <strong>Cần biết trước:</strong> Genitiv và N-Deklination (Bài 61), giới từ + Dativ (Bài 19), mệnh đề phụ với weil/während (Bài 34, 54)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Hình thức Genitiv cần nhận ra<ul><li>đực/trung: des/eines/meines + danh từ-(e)s</li><li>cái + số nhiều: der/einer/meiner (danh từ không đổi)</li><li>danh từ yếu: des Studenten</li></ul></li><li>Năm giới từ trọng tâm<ul><li>wegen — nguyên nhân</li><li>trotz — nhượng bộ</li><li>während — trong suốt khoảng thời gian</li><li>innerhalb / außerhalb — trong/ngoài phạm vi</li></ul></li><li>Khi Genitiv không nhìn ra được<ul><li>số nhiều trần → Dativ trần hoặc von + Dativ</li><li>innerhalb von zwei Tagen</li></ul></li><li>Bẫy hay gặp<ul><li>wegen chỉ nguyên nhân, không chỉ mục đích (→ um … zu)</li><li>trotz + cụm danh từ ≠ obwohl + vế câu</li><li>während + danh từ ≠ während + mệnh đề phụ</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Trong một email khiếu nại cho dịch vụ khách hàng:</p>
+<ul><li><strong class="de">Wegen eines Defekts bringe ich die Kopfhörer zurück.</strong><button class="spk" type="button" data-say="Wegen eines Defekts bringe ich die Kopfhörer zurück." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Vì có lỗi, tôi mang tai nghe đi trả.</li><li><strong class="de">Trotz der Reklamation warte ich noch auf eine Antwort.</strong><button class="spk" type="button" data-say="Trotz der Reklamation warte ich noch auf eine Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Mặc dù đã khiếu nại, tôi vẫn chờ trả lời.</li><li><strong class="de">Innerhalb der Garantiezeit ist die Reparatur kostenlos.</strong><button class="spk" type="button" data-say="Innerhalb der Garantiezeit ist die Reparatur kostenlos." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trong thời hạn bảo hành, việc sửa chữa miễn phí.</li></ul>
+<p>Mỗi câu mở đầu bằng một <strong>giới từ + Genitiv</strong>. Đây là mẫu câu của văn viết — gặp liên tục trong thông báo, biểu mẫu và email công việc, đúng vùng mà bài thi B1 hay kiểm tra.</p>
+<h4>1. Nhắc lại hình thức Genitiv (Bài 61)</h4>
+<div class="tbl"><table><thead><tr><th></th><th>Giống đực</th><th>Giống cái</th><th>Giống trung</th><th>Số nhiều</th></tr></thead><tbody><tr><td>mạo từ xác định</td><td>des Mann<strong>es</strong></td><td>der Frau</td><td>des Kind<strong>es</strong></td><td>der Eltern</td></tr><tr><td>mạo từ không xác định</td><td>eines Mann<strong>es</strong></td><td>einer Frau</td><td>eines Kind<strong>es</strong></td><td>— Eltern</td></tr><tr><td>từ sở hữu</td><td>meines Mann<strong>es</strong></td><td>meiner Frau</td><td>meines Kind<strong>es</strong></td><td>meiner Eltern</td></tr></tbody></table></div>
+<ul><li>Danh từ giống đực/trung số ít thêm <strong>-(e)s</strong>: der Termin → des Termins, das Fotoshooting → des Fotoshootings. Nhiều âm tiết thường chỉ thêm -s (<em>des Problems</em>), một âm tiết thường -es (<em>des Mannes</em>).</li><li>Danh từ giống đực <strong>yếu</strong> thêm -(e)n: der Student → des Studenten (Bài 61).</li><li>Giống cái và số nhiều: chỉ đổi mạo từ thành <em>der</em>, danh từ đứng yên.</li></ul>
+<h4>2. Năm giới từ Genitiv trọng tâm</h4>
+<div class="tbl"><table><thead><tr><th>Giới từ</th><th>Nghĩa</th><th>Quan hệ logic</th><th>Ví dụ</th></tr></thead><tbody><tr><td><strong>wegen</strong></td><td>vì, do</td><td>nguyên nhân</td><td><strong class="de">Wegen des Wetters bleiben wir zu Hause.</strong><button class="spk" type="button" data-say="Wegen des Wetters bleiben wir zu Hause." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Vì thời tiết, chúng tôi ở nhà.</td></tr><tr><td><strong>trotz</strong></td><td>mặc dù</td><td>trở ngại không ngăn được việc</td><td><strong>Trotz des Regens gehen wir raus.</strong> — Mặc dù mưa, chúng tôi vẫn ra ngoài.</td></tr><tr><td><strong class="de">während</strong><button class="spk" type="button" data-say="während" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trong suốt</td><td>khoảng thời gian diễn ra</td><td><strong class="de">Während des Kurses bleibt das Handy aus.</strong><button class="spk" type="button" data-say="Während des Kurses bleibt das Handy aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trong suốt buổi học, điện thoại tắt.</td></tr><tr><td><strong>innerhalb</strong></td><td>trong vòng, bên trong</td><td>hạn thời gian hoặc phạm vi</td><td><strong class="de">Bitte antworten Sie innerhalb einer Woche.</strong><button class="spk" type="button" data-say="Bitte antworten Sie innerhalb einer Woche." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Xin trả lời trong vòng một tuần.</td></tr><tr><td><strong class="de">außerhalb</strong><button class="spk" type="button" data-say="außerhalb" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngoài, bên ngoài</td><td>ngoài phạm vi không gian/thời gian</td><td><strong class="de">Außerhalb der Öffnungszeiten ist das Büro geschlossen.</strong><button class="spk" type="button" data-say="Außerhalb der Öffnungszeiten ist das Büro geschlossen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ngoài giờ mở cửa, văn phòng đóng.</td></tr></tbody></table></div>
+<p>Thêm ví dụ từ bài tập sách gốc:</p>
+<ul><li><strong class="de">Wegen des starken Regens muss sie das Außenshooting verschieben.</strong><button class="spk" type="button" data-say="Wegen des starken Regens muss sie das Außenshooting verschieben." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Vì mưa to, cô ấy phải hoãn buổi chụp ngoại cảnh.</li><li><strong class="de">Trotz der kurzen Zeit hat sie alle Fotos rechtzeitig bearbeitet.</strong><button class="spk" type="button" data-say="Trotz der kurzen Zeit hat sie alle Fotos rechtzeitig bearbeitet." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Mặc dù thời gian ngắn, cô ấy đã chỉnh xong tất cả ảnh đúng hạn.</li><li><strong class="de">Während der Trauung darf niemand fotografieren.</strong><button class="spk" type="button" data-say="Während der Trauung darf niemand fotografieren." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trong suốt buổi lễ, không ai được chụp ảnh.</li><li><strong class="de">Innerhalb einer Woche bekommen die Kunden die ersten Fotos.</strong><button class="spk" type="button" data-say="Innerhalb einer Woche bekommen die Kunden die ersten Fotos." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trong vòng một tuần, khách nhận được những tấm ảnh đầu tiên.</li></ul>
+<h4>3. Ba phân biệt phải giữ chắc</h4>
+<p><strong>a) wegen = nguyên nhân, KHÔNG phải mục đích.</strong></p>
+<ul><li><strong class="de">Ich lerne wegen der Prüfung.</strong><button class="spk" type="button" data-say="Ich lerne wegen der Prüfung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi học <strong>vì có</strong> kỳ thi. (nguyên nhân)</li><li><strong class="de">Ich lerne, um die Prüfung zu bestehen.</strong><button class="spk" type="button" data-say="Ich lerne, um die Prüfung zu bestehen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi học <strong>để đỗ</strong> kỳ thi. (mục đích → <em>um … zu</em>, Bài 50)</li></ul>
+<p>Tiếng Việt cùng dịch "vì/để" nên rất dễ nhầm: nêu <strong>lý do</strong> dùng <em>wegen</em>; nêu <strong>mục đích</strong> dùng <em>um … zu / damit</em> (Bài 65).</p>
+<p><strong>b) trotz + cụm danh từ ≠ obwohl + vế câu.</strong></p>
+<ul><li><strong>Trotz des Regens gehen wir raus.</strong> — cụm danh từ, không có động từ chia.</li><li><strong class="de">Obwohl es regnet, gehen wir raus.</strong><button class="spk" type="button" data-say="Obwohl es regnet, gehen wir raus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — mệnh đề phụ, động từ <em>regnet</em> ở cuối vế (Bài 34).</li></ul>
+<p>Muốn nêu một <strong>hành động đầy đủ</strong> thì chuyển sang <em>obwohl</em>; <em>trotz</em> chỉ gắn được với danh từ/cụm danh từ.</p>
+<p><strong class="de">c) während + danh từ ≠ während + mệnh đề phụ.</strong><button class="spk" type="button" data-say="c) während + danh từ ≠ während + mệnh đề phụ." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li><strong class="de">Während des Kurses bleibt das Handy aus.</strong><button class="spk" type="button" data-say="Während des Kurses bleibt das Handy aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — giới từ + Genitiv (trong suốt <strong>buổi học</strong>).</li><li><strong class="de">Während ich lerne, bleibt mein Handy aus.</strong><button class="spk" type="button" data-say="Während ich lerne, bleibt mein Handy aus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — liên từ + mệnh đề phụ (trong khi <strong>tôi học</strong>) (Bài 54/66).</li></ul>
+<p>Tương tự: <em>wegen des Wetters</em> ↔ <em>weil das Wetter schlecht ist</em>; <em>innerhalb einer Woche</em> nêu <strong>hạn chót</strong> khác với <em>in einer Woche</em> nêu <strong>mốc một tuần nữa</strong> (Bài 21, 52).</p>
+<h4>4. Khi Genitiv không nhìn ra được — ngoại lệ Dativ</h4>
+<p>Genitiv chỉ "hiện hình" nhờ mạo từ/tính từ (<em>des, der, eines</em>…). Khi danh từ <strong>số nhiều đứng trần</strong> — không mạo từ, không tính từ rõ đuôi — tiếng Đức cho phép Dativ trần hoặc <em>von + Dativ</em>:</p>
+<ul><li><strong class="de">wegen Problemen mit der Kamera</strong><button class="spk" type="button" data-say="wegen Problemen mit der Kamera" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — vì gặp vấn đề với máy ảnh (Dativ trần số nhiều).</li><li><strong>innerhalb von zwei Tagen</strong> — trong vòng hai ngày (số lượng → <em>von</em> rất thông dụng).</li><li><strong class="de">wegen starker Regenfälle</strong><button class="spk" type="button" data-say="wegen starker Regenfälle" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — vẫn Genitiv được, vì tính từ <em>starker</em> mang đuôi Genitiv số nhiều -er.</li></ul>
+<p>Ghi nhớ thứ tự ưu tiên ở B1: <strong>có mạo từ → luôn Genitiv chuẩn</strong> (<em>des Nebels, des Wochenendes</em>); <strong>số nhiều trần → Dativ trần hoặc von</strong>. Trong lời nói thân mật bạn còn có thể nghe <em>wegen dem Wetter</em> — đó là khẩu ngữ vùng miền, chỉ cần nhận biết, <strong>không viết vào bài thi</strong>.</p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>wegen der Prüfung</em> (ý: để đỗ)</td><td><strong class="de">um die Prüfung zu bestehen</strong><button class="spk" type="button" data-say="um die Prüfung zu bestehen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> / <strong class="de">wegen der Prüfung</strong><button class="spk" type="button" data-say="wegen der Prüfung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (vì có thi)</td><td>wegen chỉ nguyên nhân; mục đích dùng um … zu.</td></tr><tr><td><em>Trotz es regnet, gehen wir raus</em><button class="spk" type="button" data-say="Trotz es regnet, gehen wir raus" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Trotz des Regens …</strong> hoặc <strong>Obwohl es regnet, …</strong></td><td>trotz chỉ đi với cụm danh từ; có động từ chia phải dùng obwohl.</td></tr><tr><td><em>Wegen des Wetters regnet es</em></td><td><strong class="de">Wegen des Wetters bleiben wir zu Hause</strong><button class="spk" type="button" data-say="Wegen des Wetters bleiben wir zu Hause" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cụm wegen nêu lý do cho hành động khác, không lặp lại nguyên nhân trong vế chính.</td></tr><tr><td><em>während des Kurs</em><button class="spk" type="button" data-say="während des Kurs" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">während des Kurses</strong><button class="spk" type="button" data-say="während des Kurses" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>danh từ đực/trung số ít thêm -(e)s ở Genitiv.</td></tr><tr><td><em>innerhalb einer Woche</em> (ý: một tuần nữa mới xong)</td><td><strong>innerhalb einer Woche</strong> = chậm nhất trong vòng 1 tuần · <strong class="de">in einer Woche</strong><button class="spk" type="button" data-say="in einer Woche" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> = một tuần nữa mới xảy ra</td><td>innerhalb nêu hạn chót; in + Dativ nêu mốc tương lai.</td></tr><tr><td><em>wegen von Problemen</em></td><td><strong>wegen Problemen</strong> / <strong>wegen der Probleme</strong></td><td>số nhiều trần dùng Dativ trần, không thêm von sau wegen.</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li><strong>Deutschtiger · Ngữ pháp B1 · „Giới từ đi với cách sở hữu (Genitiv)" (k77)</strong>: 14 bài tập tương tác có chấm điểm ngay, gồm cả phần phân biệt Genitiv/Dativ trần — làm Übung 1–6 sau khi học xong trang trái.</li><li><a href="https://www.schubert-verlag.de/aufgaben/uebungen_b1/b1_kap6_praepositionen.htm" target="_blank" rel="noopener">Schubert Verlag B1 — „Die Berliner U-Bahn"</a>: điền giới từ vào 12 ô của một văn bản — luyện in/nach/vor/während/trotz trong ngữ cảnh đọc.</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;Wegen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;Trotz&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;Während&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;innerhalb&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;außerhalb&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;innerhalb&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 1 · Giới từ nào?</h3><p class="ex-instr">Điền <strong class="de">während, wegen, trotz, innerhalb</strong><button class="spk" type="button" data-say="während, wegen, trotz, innerhalb" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> hoặc <strong class="de">außerhalb</strong><button class="spk" type="button" data-say="außerhalb" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> des starken Regens muss Wolke das Außenshooting verschieben. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> des schlechten Wetters fotografieren sie trotzdem draußen im Garten. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> der Trauung darf niemand außer der Fotografin fotografieren. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Ida bearbeitet die Fotos meistens <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> des Studios, nicht zu Hause. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Manche Shootings finden <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> des Studios statt, zum Beispiel im Park. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Wolke liefert die Fotos <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> einer Woche nach dem Termin. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;wegen des Regens&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;trotz des Wetters&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;während der Hochzeit&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;innerhalb des Termins&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;außerhalb der Öffnungszeiten&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;wegen des Problems&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 2 · Đuôi Genitiv</h3><p class="ex-instr">Điền mạo từ Genitiv đúng và thêm đuôi danh từ nếu cần.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">wegen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(der Regen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">trotz <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(das Wetter)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">während <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Hochzeit <span class="hint">(die Hochzeit)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">innerhalb <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(der Termin)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">außerhalb <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Öffnungszeiten <span class="hint">(die Öffnungszeiten, Pl.)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">wegen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">(das Problem)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Ghép câu</h3><p class="ex-instr">Ghép hai câu thành một câu với giới từ Genitiv cho sẵn.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Es regnet stark. Wolke verschiebt das Fotoshooting. (wegen)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Wegen des starken Regens verschiebt Wolke das Fotoshooting.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Das Wetter ist schlecht. Das Brautpaar fotografiert trotzdem draußen. (trotz)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Trotz des schlechten Wetters fotografiert das Brautpaar trotzdem draußen.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Die Trauung dauert eine Stunde. Niemand darf fotografieren. (während)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Während der Trauung darf niemand fotografieren.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Der Fototermin dauert einen Tag. Ida macht über 300 Fotos. (innerhalb)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Innerhalb des Fototermins macht Ida über 300 Fotos.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Genitiv hay Dativ trần?</h3><p class="ex-instr">Chọn hình thức phù hợp hơn.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">wegen (starker Regenfälle / starke Regenfälle)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">01 starker Regenfälle (tính từ -er mang dấu hiệu Genitiv số nhiều)</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">wegen (Problemen / Probleme) mit der Kamera</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">02 Problemen (số nhiều trần không tính từ → Dativ trần)</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">trotz (des Nebels / Nebel) am Morgen</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">03 des Nebels (số ít có mạo từ → Genitiv chuẩn)</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">während (des Wochenendes / Wochenende)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">04 des Wochenendes (số ít → Genitiv chuẩn)</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">innerhalb (von zwei Tagen / zweier Tage)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">05 von zwei Tagen (số lượng → von + Dativ thông dụng)</div></details></div></div></section>
+<section class="excard" id="ex5" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 5 · Vận dụng</h3><p class="ex-instr">Viết 4 câu về tình huống khiếu nại hoặc một sự kiện bị hoãn: mỗi câu một giới từ <strong class="de">wegen, trotz, während, innerhalb</strong><button class="spk" type="button" data-say="wegen, trotz, während, innerhalb" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. Ít nhất một câu có Genitiv với tính từ (<em>des starken Regens</em>, <em>der kurzen Zeit</em>…).</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm: giới từ + des/der/eines/einer + danh từ-(e)s ở đực/trung; wegen chỉ nguyên nhân; có động từ chia thì chuyển sang weil/obwohl. --- <em>Nội dung nén từ bài „Giới từ đi với cách sở hữu (Genitiv)" (k77) của Deutschtiger và Kapitel 28 · 4.1–4.2 của giáo trình v2. Bài tập chọn lọc từ bản gốc; phần phân biệt Genitiv/Dativ trần giữ mức nhận biết đúng B1.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 Wegen · 02 Trotz · 03 Während · 04 innerhalb · 05 außerhalb · 06 innerhalb</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 wegen des Regens · 02 trotz des Wetters · 03 während der Hochzeit · 04 innerhalb des Termins · 05 außerhalb der Öffnungszeiten · 06 wegen des Problems</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Wegen des starken Regens verschiebt Wolke das Fotoshooting.</li><li>02 Trotz des schlechten Wetters fotografiert das Brautpaar trotzdem draußen.</li><li>03 Während der Trauung darf niemand fotografieren.</li><li>04 Innerhalb des Fototermins macht Ida über 300 Fotos.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 starker Regenfälle (tính từ -er mang dấu hiệu Genitiv số nhiều) · 02 Problemen (số nhiều trần không tính từ → Dativ trần) · 03 des Nebels (số ít có mạo từ → Genitiv chuẩn) · 04 des Wochenendes (số ít → Genitiv chuẩn) · 05 von zwei Tagen (số lượng → von + Dativ thông dụng)</p>
+<p><strong class="de">Übung 5:</strong><button class="spk" type="button" data-say="Übung 5:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm: giới từ + des/der/eines/einer + danh từ-(e)s ở đực/trung; wegen chỉ nguyên nhân; có động từ chia thì chuyển sang weil/obwohl.</p>
+<p><em>Nội dung nén từ bài „Giới từ đi với cách sở hữu (Genitiv)" (k77) của Deutschtiger và Kapitel 28 · 4.1–4.2 của giáo trình v2. Bài tập chọn lọc từ bản gốc; phần phân biệt Genitiv/Dativ trần giữ mức nhận biết đúng B1.</em></p></div></details><footer class="colophon"><p>Nội dung nén từ bài „Giới từ đi với cách sở hữu (Genitiv)" (k77) của Deutschtiger và Kapitel 28 · 4.1–4.2 của giáo trình v2. Bài tập chọn lọc từ bản gốc; phần phân biệt Genitiv/Dativ trần giữ mức nhận biết đúng B1.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

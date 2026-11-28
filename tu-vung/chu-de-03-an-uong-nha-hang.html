@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 03 · Essen und Trinken — Ăn uống và nhà hàng</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="chu-de-02-nha-o-do-noi-that.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Chủ đề 03 · Essen und Trinken — Ăn uống và nhà hàng</span>
+    <a class="navbtn nav-next" href="chu-de-04-mua-sam-quan-ao-gia-ca.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Chủ đề 03 · Essen und Trinken — Ăn uống và nhà hàng</h1>
+    <p class="intro">Ăn uống xuất hiện khắp nơi: gọi món, mời bạn đi ăn, nói về sở thích ăn uống — trong telc B1 nó là chủ đề kinh điển của phần nói (gemeinsam etwas planen) và email thân mật.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Bữa ăn và món ăn<ul><li>bữa: Frühstück, Mittagessen, Abendessen, Mahlzeit</li><li>món: Brot, Suppe, Fleisch, Fisch, Gemüse, Obst, Kuchen</li></ul></li><li>Đồ uống và đồ trên bàn<ul><li>Getränk, Kaffee, Tee, Saft, Bier, Wein</li><li>Glas, Tasse, Teller, Messer, Gabel, Löffel</li></ul></li><li>Trong nhà hàng<ul><li>Restaurant, Speisekarte, Kellner, Gast, Tisch</li><li>reservieren, bestellen, zahlen, Rechnung, Trinkgeld</li></ul></li><li>Thị hiếu và nấu ăn<ul><li>schmecken, probieren, kochen, backen, braten</li><li>gern/lieber/am liebsten; süß, salzig, scharf, frisch</li></ul></li><li>Mời và đáp lại<ul><li>einladen, Einladung, Geschenk, gratulieren</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>1.1 Bữa ăn và món ăn</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>das Essen, -</td><td>bữa ăn, món ăn</td><td><strong class="de">Das Essen ist fertig.</strong><button class="spk" type="button" data-say="Das Essen ist fertig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đồ ăn xong rồi.</td></tr><tr><td>essen, isst, aß, hat gegessen<button class="spk" type="button" data-say="essen, isst, aß, hat gegessen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ăn</td><td><strong class="de">Was isst du zum Frühstück?</strong><button class="spk" type="button" data-say="Was isst du zum Frühstück?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Sáng bạn ăn gì?</td></tr><tr><td>das Frühstück, -e<button class="spk" type="button" data-say="das Frühstück, -e" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bữa sáng</td><td><strong class="de">Das Frühstück gibt es ab 7 Uhr.</strong><button class="spk" type="button" data-say="Das Frühstück gibt es ab 7 Uhr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bữa sáng phục vụ từ 7 giờ.</td></tr><tr><td>frühstücken, hat gefrühstückt<button class="spk" type="button" data-say="frühstücken, hat gefrühstückt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ăn sáng</td><td><strong class="de">Wir frühstücken um acht.</strong><button class="spk" type="button" data-say="Wir frühstücken um acht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi ăn sáng lúc tám giờ.</td></tr><tr><td>das Mittagessen, -</td><td>bữa trưa</td><td><strong class="de">Zum Mittagessen koche ich Reis.</strong><button class="spk" type="button" data-say="Zum Mittagessen koche ich Reis." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trưa tôi nấu cơm.</td></tr><tr><td>das Abendessen, -</td><td>bữa tối</td><td><strong class="de">Das Abendessen ist um sieben.</strong><button class="spk" type="button" data-say="Das Abendessen ist um sieben." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bữa tối lúc bảy giờ.</td></tr><tr><td>die Mahlzeit, -en (B1)</td><td>bữa ăn</td><td><strong>Drei Mahlzeiten am Tag.</strong> — Ba bữa một ngày.</td></tr><tr><td>das Brot, -e</td><td>bánh mì</td><td><strong class="de">Ich kaufe ein Brot.</strong><button class="spk" type="button" data-say="Ich kaufe ein Brot." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi mua một ổ bánh mì.</td></tr><tr><td>das Brötchen, -<button class="spk" type="button" data-say="das Brötchen, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ổ bánh mì nhỏ</td><td><strong class="de">Zwei Brötchen mit Käse, bitte.</strong><button class="spk" type="button" data-say="Zwei Brötchen mit Käse, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hai ổ với pho mát.</td></tr><tr><td>die Butter (Sg.)</td><td>bơ</td><td><strong>Butter aufs Brot.</strong> — Phết bơ lên bánh mì.</td></tr><tr><td>der Käse, -<button class="spk" type="button" data-say="der Käse, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>pho mát</td><td><strong class="de">Ein Brötchen mit Käse.</strong><button class="spk" type="button" data-say="Ein Brötchen mit Käse." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một ổ với pho mát.</td></tr><tr><td>der Schinken, -</td><td>giăm bông</td><td><strong>Ohne Schinken, bitte.</strong> — Không giăm bông.</td></tr><tr><td>die Wurst, Würste<button class="spk" type="button" data-say="die Wurst, Würste" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>xúc xích, giò</td><td><strong class="de">Die Wurst ist im Kühlschrank.</strong><button class="spk" type="button" data-say="Die Wurst ist im Kühlschrank." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Xúc xích trong tủ lạnh.</td></tr><tr><td>die Suppe, -n</td><td>súp, canh</td><td><strong class="de">Die Suppe ist heiß.</strong><button class="spk" type="button" data-say="Die Suppe ist heiß." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Súp còn nóng.</td></tr><tr><td>der Salat, -e</td><td>sa lát, rau trộn</td><td><strong class="de">Ich nehme den Salat.</strong><button class="spk" type="button" data-say="Ich nehme den Salat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi lấy sa lát.</td></tr><tr><td>das Fleisch (Sg.)</td><td>thịt</td><td><strong class="de">Sie isst kein Fleisch.</strong><button class="spk" type="button" data-say="Sie isst kein Fleisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy không ăn thịt.</td></tr><tr><td>der Fisch, -e</td><td>cá, món cá</td><td><strong class="de">Der Fisch ist frisch.</strong><button class="spk" type="button" data-say="Der Fisch ist frisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cá tươi.</td></tr><tr><td>das Hähnchen, -<button class="spk" type="button" data-say="das Hähnchen, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thịt gà, gà quay</td><td><strong class="de">Ein halbes Hähnchen, bitte.</strong><button class="spk" type="button" data-say="Ein halbes Hähnchen, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nửa con gà.</td></tr><tr><td>die Kartoffel, -n</td><td>khoai tây</td><td><strong class="de">Die Kartoffeln sind noch heiß.</strong><button class="spk" type="button" data-say="Die Kartoffeln sind noch heiß." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khoai tây còn nóng.</td></tr><tr><td>der Reis (Sg.)</td><td>gạo, cơm</td><td><strong class="de">Hähnchen mit Reis.</strong><button class="spk" type="button" data-say="Hähnchen mit Reis." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Gà với cơm.</td></tr><tr><td>die Nudeln (Pl.)</td><td>mì, nui</td><td><strong>Nudeln mit Tomaten.</strong> — Nui với cà chua.</td></tr><tr><td>das Gemüse, -<button class="spk" type="button" data-say="das Gemüse, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>rau củ (gộp)</td><td><strong class="de">Ich esse viel Gemüse.</strong><button class="spk" type="button" data-say="Ich esse viel Gemüse." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi ăn nhiều rau.</td></tr><tr><td>das Obst (Sg.)</td><td>trái cây (gộp)</td><td><strong class="de">Das Obst ist frisch.</strong><button class="spk" type="button" data-say="Das Obst ist frisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trái cây tươi.</td></tr><tr><td>der Apfel, Äpfel<button class="spk" type="button" data-say="der Apfel, Äpfel" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>quả táo</td><td><strong class="de">Ein Apfel am Tag.</strong><button class="spk" type="button" data-say="Ein Apfel am Tag." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Mỗi ngày một quả táo.</td></tr><tr><td>der Kuchen, -</td><td>bánh ngọt</td><td><strong class="de">Kaffee und Kuchen am Nachmittag.</strong><button class="spk" type="button" data-say="Kaffee und Kuchen am Nachmittag." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cà phê bánh ngọt buổi chiều.</td></tr><tr><td>der Nachtisch, -e</td><td>món tráng miệng</td><td><strong class="de">Als Nachtisch gibt es Eis.</strong><button class="spk" type="button" data-say="Als Nachtisch gibt es Eis." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tráng miệng có kem.</td></tr><tr><td>vegetarisch</td><td>(ăn) chay</td><td><strong>Ich esse vegetarisch.</strong> — Tôi ăn chay.</td></tr></tbody></table></div>
+<h4>1.2 Đồ uống và đồ trên bàn</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>das Getränk, -e<button class="spk" type="button" data-say="das Getränk, -e" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đồ uống</td><td><strong class="de">Die Getränke sind kalt.</strong><button class="spk" type="button" data-say="Die Getränke sind kalt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đồ uống đã lạnh.</td></tr><tr><td>trinken, trinkt, trank, hat getrunken</td><td>uống</td><td><strong class="de">Er trinkt einen Kaffee.</strong><button class="spk" type="button" data-say="Er trinkt einen Kaffee." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy uống cà phê.</td></tr><tr><td>das Wasser, -</td><td>nước</td><td><strong class="de">Ein Wasser, bitte.</strong><button class="spk" type="button" data-say="Ein Wasser, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một nước suối.</td></tr><tr><td>der Kaffee, -s</td><td>cà phê</td><td><strong>Morgens trinke ich Kaffee.</strong> — Sáng tôi uống cà phê.</td></tr><tr><td>der Tee, -s</td><td>trà</td><td><strong>Tee mit Zitrone.</strong> — Trà chanh.</td></tr><tr><td>die Milch (Sg.)</td><td>sữa</td><td><strong>Kaffee mit Milch.</strong> — Cà phê sữa.</td></tr><tr><td>der Saft, Säfte<button class="spk" type="button" data-say="der Saft, Säfte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nước ép</td><td><strong class="de">Ein Orangensaft, bitte.</strong><button class="spk" type="button" data-say="Ein Orangensaft, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một nước cam.</td></tr><tr><td>das Bier, -e</td><td>bia</td><td><strong class="de">Das Bier ist kalt.</strong><button class="spk" type="button" data-say="Das Bier ist kalt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bia lạnh.</td></tr><tr><td>der Wein, -e</td><td>rượu vang</td><td><strong>Ein Glas Wein.</strong> — Một ly vang.</td></tr><tr><td>die Flasche, -n</td><td>chai</td><td><strong>Eine Flasche Wasser.</strong> — Một chai nước.</td></tr><tr><td>das Glas, Gläser<button class="spk" type="button" data-say="das Glas, Gläser" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ly, cốc</td><td><strong class="de">Das Glas ist leer.</strong><button class="spk" type="button" data-say="Das Glas ist leer." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ly rỗng.</td></tr><tr><td>die Tasse, -n</td><td>tách</td><td><strong>Eine Tasse Tee.</strong> — Một tách trà.</td></tr><tr><td>der Teller, -</td><td>đĩa</td><td><strong class="de">Der Teller ist heiß.</strong><button class="spk" type="button" data-say="Der Teller ist heiß." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đĩa còn nóng.</td></tr><tr><td>das Messer, -</td><td>dao</td><td><strong class="de">Messer und Gabel liegen links und rechts.</strong><button class="spk" type="button" data-say="Messer und Gabel liegen links und rechts." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Dao và nĩa hai bên.</td></tr><tr><td>die Gabel, -n</td><td>nĩa</td><td><strong class="de">Mit der Gabel essen.</strong><button class="spk" type="button" data-say="Mit der Gabel essen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ăn bằng nĩa.</td></tr><tr><td>der Löffel, -<button class="spk" type="button" data-say="der Löffel, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thìa</td><td><strong class="de">Die Suppe isst man mit dem Löffel.</strong><button class="spk" type="button" data-say="Die Suppe isst man mit dem Löffel." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ăn súp bằng thìa.</td></tr><tr><td>die Serviette, -n (B1)</td><td>khăn ăn</td><td><strong class="de">Die Serviette liegt auf dem Teller.</strong><button class="spk" type="button" data-say="Die Serviette liegt auf dem Teller." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khăn ăn trên đĩa.</td></tr></tbody></table></div>
+<h4>1.3 Trong nhà hàng</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>das Restaurant, -s</td><td>nhà hàng</td><td><strong class="de">Wir gehen ins Restaurant.</strong><button class="spk" type="button" data-say="Wir gehen ins Restaurant." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng ta đi nhà hàng.</td></tr><tr><td>das Café, -s</td><td>quán cà phê</td><td><strong class="de">Das Café ist um die Ecke.</strong><button class="spk" type="button" data-say="Das Café ist um die Ecke." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Quán cà phê ở góc đường.</td></tr><tr><td>der Imbiss, -e</td><td>quán ăn nhanh</td><td><strong class="de">Am Imbiss kaufe ich eine Currywurst.</strong><button class="spk" type="button" data-say="Am Imbiss kaufe ich eine Currywurst." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi mua xúc xích cà ri ở quán.</td></tr><tr><td>die Speisekarte, -n</td><td>thực đơn</td><td><strong class="de">Die Speisekarte, bitte.</strong><button class="spk" type="button" data-say="Die Speisekarte, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cho xin thực đơn.</td></tr><tr><td>die Vorspeise, -n (B1)</td><td>món khai vị</td><td><strong class="de">Als Vorspeise nehme ich die Suppe.</strong><button class="spk" type="button" data-say="Als Vorspeise nehme ich die Suppe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khai vị tôi lấy súp.</td></tr><tr><td>das Hauptgericht, -e (B1)</td><td>món chính</td><td><strong class="de">Das Hauptgericht kommt gleich.</strong><button class="spk" type="button" data-say="Das Hauptgericht kommt gleich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Món chính ra ngay.</td></tr><tr><td>der Tisch, -e</td><td>bàn</td><td><strong class="de">Der Tisch am Fenster ist frei.</strong><button class="spk" type="button" data-say="Der Tisch am Fenster ist frei." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bàn cạnh cửa sổ còn trống.</td></tr><tr><td>reservieren, hat reserviert</td><td>đặt trước</td><td><strong class="de">Ich reserviere einen Tisch.</strong><button class="spk" type="button" data-say="Ich reserviere einen Tisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đặt một bàn.</td></tr><tr><td>der Kellner, - / die Kellnerin, -nen<button class="spk" type="button" data-say="der Kellner, - / die Kellnerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>phục vụ nam/nữ</td><td><strong class="de">Der Kellner bringt die Rechnung.</strong><button class="spk" type="button" data-say="Der Kellner bringt die Rechnung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nhân viên mang hóa đơn.</td></tr><tr><td>der Gast, Gäste<button class="spk" type="button" data-say="der Gast, Gäste" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>khách</td><td><strong class="de">Die Gäste bestellen.</strong><button class="spk" type="button" data-say="Die Gäste bestellen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khách gọi món.</td></tr><tr><td>bestellen, hat bestellt</td><td>gọi, đặt món</td><td><strong class="de">Wir möchten gern bestellen.</strong><button class="spk" type="button" data-say="Wir möchten gern bestellen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi muốn gọi món.</td></tr><tr><td>die Bestellung, -en (B1)</td><td>món đã gọi, đơn hàng</td><td><strong>Ihre Bestellung kommt sofort.</strong> — Món của anh/chị ra ngay.</td></tr><tr><td>zahlen, hat gezahlt</td><td>trả tiền</td><td><strong class="de">Wir möchten bitte zahlen.</strong><button class="spk" type="button" data-say="Wir möchten bitte zahlen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi muốn trả tiền.</td></tr><tr><td>bezahlen, hat bezahlt</td><td>trả (món cụ thể)</td><td><strong class="de">Ich bezahle das Essen.</strong><button class="spk" type="button" data-say="Ich bezahle das Essen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi trả tiền bữa ăn.</td></tr><tr><td>die Rechnung, -en</td><td>hóa đơn</td><td><strong class="de">Die Rechnung, bitte.</strong><button class="spk" type="button" data-say="Die Rechnung, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cho xin hóa đơn.</td></tr><tr><td>das Trinkgeld, -er<button class="spk" type="button" data-say="das Trinkgeld, -er" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tiền boa</td><td><strong class="de">Er gibt dem Kellner ein Trinkgeld.</strong><button class="spk" type="button" data-say="Er gibt dem Kellner ein Trinkgeld." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh boa cho nhân viên.</td></tr><tr><td>der Hunger (Sg.)</td><td>cơn đói</td><td><strong>Ich habe Hunger.</strong> — Tôi đói.</td></tr><tr><td>der Durst (Sg.)</td><td>cơn khát</td><td><strong>Hast du Durst?</strong> — Bạn khát không?</td></tr><tr><td>satt</td><td>no</td><td><strong class="de">Ich bin satt, danke.</strong><button class="spk" type="button" data-say="Ich bin satt, danke." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi no rồi, cảm ơn.</td></tr><tr><td>der Appetit, -e</td><td>sự ngon miệng</td><td><strong>Guten Appetit!</strong> — Chúc ngon miệng!</td></tr><tr><td>lecker</td><td>ngon</td><td><strong class="de">Der Kuchen ist lecker.</strong><button class="spk" type="button" data-say="Der Kuchen ist lecker." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bánh ngọt ngon.</td></tr></tbody></table></div>
+<h4>1.4 Thị hiếu và nấu ăn</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>schmecken (+Dat.), hat geschmeckt</td><td>ngon với ai</td><td><strong>Die Suppe schmeckt mir.</strong> — Tôi thấy súp ngon.</td></tr><tr><td>probieren, hat probiert</td><td>nếm, thử</td><td><strong>Probier mal den Salat!</strong> — Nếm thử sa lát đi!</td></tr><tr><td>kochen, hat gekocht</td><td>nấu</td><td><strong class="de">Heute kocht mein Mitbewohner.</strong><button class="spk" type="button" data-say="Heute kocht mein Mitbewohner." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôm nay bạn cùng phòng nấu.</td></tr><tr><td>backen, backt, backte, hat gebacken</td><td>nướng (bánh)</td><td><strong class="de">Sie backt einen Kuchen.</strong><button class="spk" type="button" data-say="Sie backt einen Kuchen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy nướng bánh.</td></tr><tr><td>braten, brät, briet, hat gebraten<button class="spk" type="button" data-say="braten, brät, briet, hat gebraten" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chiên, rán</td><td><strong class="de">Ich brate den Fisch.</strong><button class="spk" type="button" data-say="Ich brate den Fisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi rán cá.</td></tr><tr><td>schneiden, schneidet, schnitt, hat geschnitten</td><td>cắt</td><td><strong class="de">Er schneidet das Brot.</strong><button class="spk" type="button" data-say="Er schneidet das Brot." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh cắt bánh mì.</td></tr><tr><td>das Rezept, -e</td><td>công thức nấu</td><td><strong class="de">Das Rezept ist einfach.</strong><button class="spk" type="button" data-say="Das Rezept ist einfach." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Công thức này dễ.</td></tr><tr><td>die Zutat, -en (B1)</td><td>nguyên liệu</td><td><strong class="de">Die Zutaten stehen im Rezept.</strong><button class="spk" type="button" data-say="Die Zutaten stehen im Rezept." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nguyên liệu ghi trong công thức.</td></tr><tr><td>frisch</td><td>tươi</td><td><strong class="de">Das Brot ist frisch.</strong><button class="spk" type="button" data-say="Das Brot ist frisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bánh mì tươi.</td></tr><tr><td>heiß / kalt<button class="spk" type="button" data-say="heiß / kalt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nóng / lạnh</td><td><strong class="de">Die Suppe ist heiß, der Saft ist kalt.</strong><button class="spk" type="button" data-say="Die Suppe ist heiß, der Saft ist kalt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>süß / salzig / scharf<button class="spk" type="button" data-say="süß / salzig / scharf" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngọt / mặn / cay</td><td><strong class="de">Der Kuchen ist süß, die Suppe zu salzig.</strong><button class="spk" type="button" data-say="Der Kuchen ist süß, die Suppe zu salzig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>gesund / ungesund</td><td>tốt / không tốt cho sức khỏe</td><td><strong class="de">Gemüse ist gesund.</strong><button class="spk" type="button" data-say="Gemüse ist gesund." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Rau tốt cho sức khỏe.</td></tr><tr><td>gern / lieber / am liebsten</td><td>thích / thích hơn / thích nhất</td><td><strong class="de">Ich trinke gern Tee, lieber Kaffee, am liebsten Wasser.</strong><button class="spk" type="button" data-say="Ich trinke gern Tee, lieber Kaffee, am liebsten Wasser." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p><em>Cách ôn: thẻ từ hai mặt, ôn sau 1–3–7–14 ngày; mỗi lượt đặt một câu nhà hàng hoặc một câu sở thích với từ đó.</em></p>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Hunger / Durst haben</td><td>đói / khát</td><td><strong class="de">Ich habe Hunger. Gehen wir essen?</strong><button class="spk" type="button" data-say="Ich habe Hunger. Gehen wir essen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đói, đi ăn không?</td></tr><tr><td>etwas zu essen / zu trinken<button class="spk" type="button" data-say="etwas zu essen / zu trinken" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chút gì ăn / uống</td><td><strong class="de">Ich hole dir etwas zu trinken.</strong><button class="spk" type="button" data-say="Ich hole dir etwas zu trinken." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi lấy cho bạn đồ uống.</td></tr><tr><td>zum Frühstück / Mittagessen / Abendessen<button class="spk" type="button" data-say="zum Frühstück / Mittagessen / Abendessen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cho bữa sáng / trưa / tối</td><td><strong class="de">Was isst du zum Frühstück?</strong><button class="spk" type="button" data-say="Was isst du zum Frühstück?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Sáng bạn ăn gì?</td></tr><tr><td>einen Tisch reservieren (für + Akk.)<button class="spk" type="button" data-say="einen Tisch reservieren (für + Akk.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đặt bàn (cho)</td><td><strong class="de">Ich reserviere einen Tisch für zwei Personen.</strong><button class="spk" type="button" data-say="Ich reserviere einen Tisch für zwei Personen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đặt bàn hai người.</td></tr><tr><td>etwas bestellen</td><td>gọi món</td><td><strong>Wir bestellen zwei Pizzen.</strong> — Chúng tôi gọi hai pizza.</td></tr><tr><td>mit / ohne + Akk.</td><td>có / không có</td><td><strong class="de">Eine Pizza mit Ananas, ohne Schinken.</strong><button class="spk" type="button" data-say="Eine Pizza mit Ananas, ohne Schinken." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Pizza có dứa, không giăm bông.</td></tr><tr><td>zum Mitnehmen</td><td>mang về</td><td><strong class="de">Eine Currywurst zum Mitnehmen, bitte.</strong><button class="spk" type="button" data-say="Eine Currywurst zum Mitnehmen, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một xúc xích mang về.</td></tr><tr><td>etwas schmeckt jemandem</td><td>ai thấy ngon</td><td><strong class="de">Das schmeckt mir sehr gut.</strong><button class="spk" type="button" data-say="Das schmeckt mir sehr gut." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi thấy ngon lắm.</td></tr><tr><td>Lust auf + Akk. haben (B1)<button class="spk" type="button" data-say="Lust auf + Akk. haben (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thèm, muốn</td><td><strong class="de">Ich habe Lust auf ein Eis.</strong><button class="spk" type="button" data-say="Ich habe Lust auf ein Eis." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi thèm kem.</td></tr><tr><td>Appetit auf + Akk.</td><td>thèm (đồ gì)</td><td><strong class="de">Ich habe Appetit auf eine Pizza.</strong><button class="spk" type="button" data-say="Ich habe Appetit auf eine Pizza." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi thèm pizza.</td></tr><tr><td>zusammen oder getrennt zahlen</td><td>trả chung hay riêng</td><td><strong>Wir zahlen getrennt.</strong> — Chúng tôi trả riêng.</td></tr><tr><td>bar oder mit Karte zahlen<button class="spk" type="button" data-say="bar oder mit Karte zahlen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trả mặt hay thẻ</td><td><strong class="de">Kann ich mit Karte zahlen?</strong><button class="spk" type="button" data-say="Kann ich mit Karte zahlen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trả thẻ được không?</td></tr><tr><td>jemanden einladen zu + Dat.</td><td>mời ai (bữa gì)</td><td><strong class="de">Ich lade dich zum Essen ein.</strong><button class="spk" type="button" data-say="Ich lade dich zum Essen ein." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi mời bạn đi ăn.</td></tr><tr><td>Danke für + Akk.<button class="spk" type="button" data-say="Danke für + Akk." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cảm ơn về</td><td><strong class="de">Danke für die Einladung / das Essen.</strong><button class="spk" type="button" data-say="Danke für die Einladung / das Essen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cảm ơn lời mời / bữa ăn.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Đặt bàn trước</td><td>Ich möchte einen Tisch für zwei Personen reservieren.<button class="spk" type="button" data-say="Ich möchte einen Tisch für zwei Personen reservieren." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi muốn đặt một bàn cho hai người.</td></tr><tr><td>Vào quán, hỏi bàn</td><td>Haben Sie einen Tisch für zwei frei?<button class="spk" type="button" data-say="Haben Sie einen Tisch für zwei frei?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị còn bàn cho hai người không?</td></tr><tr><td>Xin thực đơn</td><td>Die Speisekarte, bitte. / Kann ich bitte die Karte haben?<button class="spk" type="button" data-say="Die Speisekarte, bitte. / Kann ich bitte die Karte haben?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cho tôi xin thực đơn.</td></tr><tr><td>Nhân viên hỏi</td><td>Was möchten Sie essen/trinken? / Was darf es sein?<button class="spk" type="button" data-say="Was möchten Sie essen/trinken? / Was darf es sein?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị muốn ăn/uống gì? / Bạn dùng gì?</td></tr><tr><td>Gọi món</td><td>Ich möchte die Suppe. / Ich nehme das Hähnchen mit Reis.<button class="spk" type="button" data-say="Ich möchte die Suppe. / Ich nehme das Hähnchen mit Reis." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi muốn súp. / Tôi lấy gà với cơm.</td></tr><tr><td>Gọi cho người đi cùng</td><td>Für mich einen Salat und für sie den Fisch.<button class="spk" type="button" data-say="Für mich einen Salat und für sie den Fisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cho tôi sa lát, cho cô ấy cá.</td></tr><tr><td>Thêm/bớt thành phần</td><td>Mit Käse, aber ohne Zwiebeln, bitte.<button class="spk" type="button" data-say="Mit Käse, aber ohne Zwiebeln, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Có pho mát nhưng không hành.</td></tr><tr><td>Hỏi món chay</td><td>Haben Sie etwas Vegetarisches? / Gibt es ein vegetarisches Gericht?<button class="spk" type="button" data-say="Haben Sie etwas Vegetarisches? / Gibt es ein vegetarisches Gericht?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Có món chay không?</td></tr><tr><td>Đồ ăn mang về</td><td>Zum Mitnehmen oder hier essen? — Zum Mitnehmen, bitte.<button class="spk" type="button" data-say="Zum Mitnehmen oder hier essen? — Zum Mitnehmen, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Mang về hay ăn tại chỗ? — Mang về.</td></tr><tr><td>Nhân viên hỏi thêm</td><td>Möchten Sie auch ein Getränk? / Noch etwas?<button class="spk" type="button" data-say="Möchten Sie auch ein Getränk? / Noch etwas?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Có lấy thêm đồ uống không? / Còn gì nữa?</td></tr><tr><td>Đáp</td><td>Ja, bitte. / Nein, danke.<button class="spk" type="button" data-say="Ja, bitte. / Nein, danke." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Vâng. / Không, cảm ơn.</td></tr><tr><td>Khen món</td><td>Das schmeckt (mir) sehr gut. / Sehr lecker!<button class="spk" type="button" data-say="Das schmeckt (mir) sehr gut. / Sehr lecker!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Món này ngon quá!</td></tr><tr><td>Khen nấu ăn ở nhà</td><td>Es schmeckt ausgezeichnet. Mein Kompliment an den Koch!<button class="spk" type="button" data-say="Es schmeckt ausgezeichnet. Mein Kompliment an den Koch!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Ngon tuyệt. Khen người nấu!</td></tr><tr><td>Kêu nhẹ</td><td>Entschuldigung, das Essen ist kalt. / Das habe ich nicht bestellt.<button class="spk" type="button" data-say="Entschuldigung, das Essen ist kalt. / Das habe ich nicht bestellt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Xin lỗi, đồ ăn nguội rồi. / Tôi không gọi món này.</td></tr><tr><td>Xin tính tiền</td><td>Die Rechnung, bitte. / Wir möchten bitte zahlen.<button class="spk" type="button" data-say="Die Rechnung, bitte. / Wir möchten bitte zahlen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cho xin hóa đơn. / Chúng tôi muốn trả.</td></tr><tr><td>Nhân viên hỏi cách trả</td><td>Zahlen Sie zusammen oder getrennt?<button class="spk" type="button" data-say="Zahlen Sie zusammen oder getrennt?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Trả chung hay riêng?</td></tr><tr><td>Đáp cách trả</td><td>Zusammen, bitte. / Getrennt, bitte.<button class="spk" type="button" data-say="Zusammen, bitte. / Getrennt, bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chung ạ. / Riêng ạ.</td></tr><tr><td>Để tiền boa</td><td>Stimmt so. / Der Rest ist für Sie.<button class="spk" type="button" data-say="Stimmt so. / Der Rest ist für Sie." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Giữ lại tiền thừa. / Phần dư cho anh/chị.</td></tr><tr><td>Mời đi ăn</td><td>Ich lade dich zum Essen ein. / Gehen wir zusammen essen?<button class="spk" type="button" data-say="Ich lade dich zum Essen ein. / Gehen wir zusammen essen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi mời bạn đi ăn. / Đi ăn chung không?</td></tr><tr><td>Chúc khi ăn/uống</td><td>Guten Appetit! / Zum Wohl! / Prost!</td><td>Chúc ngon miệng! / Chúc sức khỏe! / Cạn ly!</td></tr><tr><td>Đáp lại lời mời</td><td>Vielen Dank für die Einladung. Das Essen war toll.<button class="spk" type="button" data-say="Vielen Dank für die Einladung. Das Essen war toll." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cảm ơn đã mời. Đồ ăn rất ngon.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Ich möchte ein Essen</em><button class="spk" type="button" data-say="Ich möchte ein Essen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich möchte etwas essen</strong><button class="spk" type="button" data-say="Ich möchte etwas essen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>das Essen là danh từ "bữa/món ăn"; muốn nói "muốn ăn" dùng động từ essen.</td></tr><tr><td><em>Ich will eine Pizza</em><button class="spk" type="button" data-say="Ich will eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich möchte eine Pizza</strong><button class="spk" type="button" data-say="Ich möchte eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>wollen nghe thô, đòi hỏi; gọi món lịch sự dùng möchte.</td></tr><tr><td><em>Ich esse gern das Fleisch</em><button class="spk" type="button" data-say="Ich esse gern das Fleisch" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Ich esse gern Fleisch</strong></td><td>danh từ vật chất (Fleisch, Obst, Reis) nói chung không mạo từ.</td></tr><tr><td><em>Ich schmecke die Suppe gut</em><button class="spk" type="button" data-say="Ich schmecke die Suppe gut" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Die Suppe schmeckt mir gut</strong></td><td>schmecken đảo chủ ngữ: món làm chủ ngữ, người ở Dativ.</td></tr><tr><td><em>Ich habe Hunger auf eine Pizza</em><button class="spk" type="button" data-say="Ich habe Hunger auf eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich habe Appetit auf eine Pizza</strong> / <strong class="de">Ich möchte eine Pizza</strong><button class="spk" type="button" data-say="Ich habe Appetit auf eine Pizza / Ich möchte eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Hunger haben không đi với auf; "thèm gì" là Appetit/Lust auf + Akk.</td></tr><tr><td><em>Ich reserviere eine Pizza</em><button class="spk" type="button" data-say="Ich reserviere eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich bestelle eine Pizza</strong><button class="spk" type="button" data-say="Ich bestelle eine Pizza" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>reservieren chỉ cho bàn/phòng; món ăn dùng bestellen.</td></tr><tr><td><em>Ich esse frühstück</em><button class="spk" type="button" data-say="Ich esse frühstück" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich esse Frühstück.</strong> / <strong class="de">Ich frühstücke.</strong><button class="spk" type="button" data-say="Ich esse Frühstück. / Ich frühstücke." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>danh từ luôn viết hoa: das Frühstück; hoặc động từ frühstücken.</td></tr><tr><td><em>Ich bitte dich ins Restaurant</em><button class="spk" type="button" data-say="Ich bitte dich ins Restaurant" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich lade dich ins Restaurant ein</strong><button class="spk" type="button" data-say="Ich lade dich ins Restaurant ein" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>"mời" là einladen (động từ tách); bitten là "xin/nhờ".</td></tr><tr><td><em>Geben Sie mir die Rechnung</em><button class="spk" type="button" data-say="Geben Sie mir die Rechnung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Die Rechnung, bitte</strong> / <strong class="de">Wir möchten bitte zahlen</strong><button class="spk" type="button" data-say="Die Rechnung, bitte / Wir möchten bitte zahlen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mệnh lệnh thức với nhân viên nghe cộc; dùng mẫu xin gọn.</td></tr><tr><td><em>die Brot</em></td><td><strong>das Brot</strong></td><td>Brot giống trung — học kèm mạo từ ngay khi gặp từ.</td></tr></tbody></table></div></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 1 · Danh từ với mạo từ và số nhiều</h3><p class="ex-instr">Viết lại mỗi từ đủ dạng <strong class="de">der/die/das + số nhiều</strong><button class="spk" type="button" data-say="der/die/das + số nhiều" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>.
+01 Brötchen · 02 Teller · 03 Getränk · 04 Saft · 05 Kellnerin ·
+06 Rechnung · 07 Hauptgericht · 08 Serviette · 09 Appetit · 10 Kartoffel</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">01 das Brötchen, - · 02 der Teller, - · 03 das Getränk, -e · 04 der Saft, Säfte · 05 die Kellnerin, -nen · 06 die Rechnung, -en · 07 das Hauptgericht, -e · 08 die Serviette, -n · 09 der Appetit, -e · 10 die Kartoffel, -n</div></details></div></section>
+<section class="excard" id="ex2" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 2 · Điền vào hội thoại trong nhà hàng</h3><p class="ex-instr">Điền: <strong>essen · noch · ohne · Rechnung · Speisekarte · stimmt · trinken · zusammen</strong>
+&gt; Kellner: Guten Abend! Hier ist die __________. Was möchten Sie __________?
+&gt; Gast: Einen Orangensaft, bitte.
+&gt; Kellner: Und zu __________?
+&gt; Gast: Ich nehme das Hähnchen mit Reis, aber __________ Zwiebeln, bitte.
+&gt; Kellner: __________ etwas?
+&gt; Gast: Nein, danke.
+&gt; <em>(sau bữa ăn)</em>
+&gt; Gast: Das schmeckt sehr gut! Die __________, bitte.
+&gt; Kellner: Zahlen Sie __________ oder getrennt?
+&gt; Gast: Zusammen, bitte. — Und __________ so.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">Speisekarte · trinken · essen · ohne · Noch · Rechnung · zusammen · Stimmt</div></details></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Trả lời câu hỏi cá nhân</h3><p class="ex-instr">Trả lời bằng câu đầy đủ, sau đó đọc thành tiếng.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Was essen Sie gern zum Frühstück?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Zum Frühstück esse ich ein Brötchen mit Käse und trinke Kaffee.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Trinken Sie lieber Kaffee oder Tee?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich trinke lieber Tee.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Was kochen Sie am Wochenende?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Am Wochenende koche ich Reis mit Gemüse.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Gehen Sie oft ins Restaurant? Warum (nicht)?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ja, ich gehe einmal im Monat ins Restaurant, weil ich gern Neues probiere.</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Was haben Sie gestern gegessen?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Gestern habe ich Nudeln gegessen.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Viết đoạn ngắn</h3><p class="ex-instr">Viết tin nhắn mời một người bạn đi ăn (40–70 từ). Cần có:
+- ☐ câu mời với <em>einladen</em> (tách đúng: <em>Ich lade dich … ein</em>)
+- ☐ tên nhà hàng hoặc món dự định
+- ☐ ngày và giờ cụ thể (<em>am Freitag um 19 Uhr</em>)
+- ☐ một câu hỏi xác nhận (<em>Hast du Zeit? / Sag mir Bescheid!</em>)
+- ☐ ít nhất 2 Redemittel khác từ mục 3</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm theo checklist — ví dụ: &gt; Hallo Lisa, ich lade dich zum Essen ein! Das Restaurant „Da Mario“ am Marktplatz hat sehr gute Pizza. Gehen wir am Freitag um 19 Uhr? Ich reserviere einen Tisch für zwei Personen. Hast du Zeit? Sag mir bitte Bescheid! Liebe Grüße, Nam --- <em>Nén từ book-v2 Kapitel 05 (Im Restaurant — bảng từ vựng và Redemittel gọi món) và Kapitel 03 (frühstücken, kochen, Geschirr); từ vựng bổ sung theo Goethe Wortliste A1–B1, đánh dấu (B1) khi chỉ có trong danh sách B1.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 das Brötchen, - · 02 der Teller, - · 03 das Getränk, -e · 04 der Saft, Säfte · 05 die Kellnerin, -nen · 06 die Rechnung, -en · 07 das Hauptgericht, -e · 08 die Serviette, -n · 09 der Appetit, -e · 10 die Kartoffel, -n</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Speisekarte · trinken · essen · ohne · Noch · Rechnung · zusammen · Stimmt</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> gợi ý —</p>
+<ul><li>01 Zum Frühstück esse ich ein Brötchen mit Käse und trinke Kaffee.</li><li>02 Ich trinke lieber Tee.</li><li>03 Am Wochenende koche ich Reis mit Gemüse.</li><li>04 Ja, ich gehe einmal im Monat ins Restaurant, weil ich gern Neues probiere.</li><li>05 Gestern habe ich Nudeln gegessen.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm theo checklist — ví dụ:</p>
+<p>&gt; Hallo Lisa, ich lade dich zum Essen ein! Das Restaurant „Da Mario“ am Marktplatz hat sehr gute Pizza. Gehen wir am Freitag um 19 Uhr? Ich reserviere einen Tisch für zwei Personen. Hast du Zeit? Sag mir bitte Bescheid! Liebe Grüße, Nam</p>
+<p><em>Nén từ book-v2 Kapitel 05 (Im Restaurant — bảng từ vựng và Redemittel gọi món) và Kapitel 03 (frühstücken, kochen, Geschirr); từ vựng bổ sung theo Goethe Wortliste A1–B1, đánh dấu (B1) khi chỉ có trong danh sách B1.</em></p></div></details><footer class="colophon"><p>Nén từ book-v2 Kapitel 05 (Im Restaurant — bảng từ vựng và Redemittel gọi món) và Kapitel 03 (frühstücken, kochen, Geschirr); từ vựng bổ sung theo Goethe Wortliste A1–B1, đánh dấu (B1) khi chỉ có trong danh sách B1.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 20 · Giới từ đi với Akkusativ</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="bai-19-gioi-tu-dativ-aus-bei-mit-nach-von-zu-se.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 20 · Giới từ đi với Akkusativ</span>
+    <a class="navbtn nav-next" href="on-tap-bai-16-20.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 20 · Giới từ đi với Akkusativ</h1>
+    <p class="intro">Năm giới từ durch, für, gegen, ohne, um luôn kéo theo Akkusativ — bộ đối lập với nhóm Dativ ở Bài 19.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> A1 · <strong>Cần biết trước:</strong> Akkusativ (Bài 13), đại từ theo cách (Bài 14), giới từ + Dativ (Bài 19)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Quy tắc vàng<ul><li>5 giới từ luôn + Akkusativ</li><li>chỉ mạo từ đực đổi: der → den</li></ul></li><li>für — cho, dành cho, vì mục đích<ul><li>đối lập với gegen</li></ul></li><li>gegen — chống lại, va vào, khoảng chừng</li><li>durch — xuyên qua</li><li>um — quanh, xung quanh (không gian)</li><li>ohne — không có<ul><li>danh từ sau thường không mạo từ</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Priya chuẩn bị một bữa tiệc bất ngờ cho bạn cùng phòng Marco:</p>
+<ul><li><strong class="de">„Priya kauft ein Geschenk für ihren Mitbewohner."</strong><button class="spk" type="button" data-say="Priya kauft ein Geschenk für ihren Mitbewohner." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Priya mua quà cho bạn cùng phòng.</li><li><strong class="de">„Die Gäste sitzen um den Tisch."</strong><button class="spk" type="button" data-say="Die Gäste sitzen um den Tisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Các khách ngồi quanh bàn.</li><li><strong>„Marco trinkt den Kaffee ohne Zucker."</strong> — Marco uống cà phê không đường.</li></ul>
+<p>Sau <em>für, um, ohne</em> danh từ đều ở <strong>Akkusativ</strong>. Năm giới từ này <em>luôn</em> đi với Akkusativ — không đổi theo nghĩa, giống như nhóm Dativ ở Bài 19 không bao giờ đổi.</p>
+<h4>Nhắc lại nhanh: mạo từ Akkusativ (Bài 13)</h4>
+<p>Chỉ có <strong>giống đực</strong> đổi hình, các giống khác giữ nguyên như Nominativ:</p>
+<div class="tbl"><table><thead><tr><th>Giống</th><th>Nominativ</th><th>Akkusativ</th></tr></thead><tbody><tr><td>đực</td><td>der Mann</td><td><strong>den</strong> Mann</td></tr><tr><td>cái</td><td>die Frau</td><td>die Frau</td></tr><tr><td>trung</td><td>das Kind</td><td>das Kind</td></tr><tr><td>số nhiều</td><td>die Kinder</td><td>die Kinder</td></tr></tbody></table></div>
+<h4>Năm giới từ luôn đi với Akkusativ</h4>
+<div class="tbl"><table><thead><tr><th>Giới từ</th><th>Nghĩa lõi</th><th>Ví dụ</th></tr></thead><tbody><tr><td>für<button class="spk" type="button" data-say="für" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cho, dành cho; vì mục đích</td><td><strong class="de">Das Geschenk ist für dich.</strong><button class="spk" type="button" data-say="Das Geschenk ist für dich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Món quà này dành cho bạn.</td></tr><tr><td>um</td><td>quanh, xung quanh</td><td><strong class="de">Die Gäste sitzen um den Tisch.</strong><button class="spk" type="button" data-say="Die Gäste sitzen um den Tisch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khách ngồi quanh bàn.</td></tr><tr><td>durch</td><td>xuyên qua, băng qua</td><td><strong>Priya joggt durch den Park.</strong> — Priya chạy bộ xuyên qua công viên.</td></tr><tr><td>ohne</td><td>không có, thiếu</td><td><strong class="de">Ich kann ohne meine Brille nichts lesen.</strong><button class="spk" type="button" data-say="Ich kann ohne meine Brille nichts lesen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Không kính tôi không đọc được.</td></tr><tr><td>gegen</td><td>chống lại; va vào; khoảng chừng</td><td><strong class="de">Das Auto fährt gegen die Wand.</strong><button class="spk" type="button" data-say="Das Auto fährt gegen die Wand." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chiếc xe đâm vào tường.</td></tr></tbody></table></div>
+<h4>1. für — cho, dành cho; vì mục đích</h4>
+<ul><li><strong class="de">Priya kauft einen Kuchen für Marco.</strong><button class="spk" type="button" data-say="Priya kauft einen Kuchen für Marco." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Priya mua bánh cho Marco.</li><li><strong class="de">Er übt jeden Tag für den Marathon.</strong><button class="spk" type="button" data-say="Er übt jeden Tag für den Marathon." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy tập mỗi ngày cho giải marathon.</li></ul>
+<h4>2. um — quanh, xung quanh</h4>
+<p>Ở đây <em>um</em> mang nghĩa <strong>không gian</strong>: một vòng bao quanh vật/địa điểm.</p>
+<ul><li><strong class="de">Marco läuft einmal um den Park.</strong><button class="spk" type="button" data-say="Marco läuft einmal um den Park." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Marco chạy một vòng quanh công viên.</li><li><strong class="de">Die Kinder tanzen um den Weihnachtsbaum.</strong><button class="spk" type="button" data-say="Die Kinder tanzen um den Weihnachtsbaum." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bọn trẻ nhảy múa quanh cây thông Noel.</li></ul>
+<p><em>um</em> còn có nghĩa thời gian (<em>um 8 Uhr</em> — lúc 8 giờ) — sẽ học kỹ ở Bài 21; phân biệt qua ngữ cảnh.</p>
+<h4>3. durch — xuyên qua, băng qua</h4>
+<p>Chuyển động <strong>từ đầu này sang đầu kia</strong> của một không gian:</p>
+<ul><li><strong class="de">Wir gehen durch die Stadt und schauen die Geschäfte an.</strong><button class="spk" type="button" data-say="Wir gehen durch die Stadt und schauen die Geschäfte an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi đi qua thành phố và ngắm cửa hàng.</li><li><strong class="de">Marco fährt durch den Wald.</strong><button class="spk" type="button" data-say="Marco fährt durch den Wald." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Marco đi xuyên qua khu rừng.</li></ul>
+<h4>4. ohne — không có, thiếu</h4>
+<ul><li><strong>Priya trinkt den Kaffee ohne Zucker.</strong> — Priya uống cà phê không đường.</li><li><strong class="de">Ohne dich ist die Party nicht so schön.</strong><button class="spk" type="button" data-say="Ohne dich ist die Party nicht so schön." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Không có bạn, tiệc không vui bằng.</li></ul>
+<p>Danh từ sau <em>ohne</em> thường <strong>không có mạo từ</strong>, nhất là danh từ trừu tượng/không đếm được: <em>ohne Zucker, ohne Milch, ohne Geld</em>.</p>
+<h4>5. gegen — chống lại, va vào, khoảng chừng</h4>
+<ul><li><strong class="de">Ich bin gegen diesen Plan.</strong><button class="spk" type="button" data-say="Ich bin gegen diesen Plan." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi phản đối kế hoạch này.</li><li><strong>Deutschland spielt gegen Brasilien.</strong> — Đức đấu với Brazil.</li><li><strong class="de">Die Gäste kommen gegen 18 Uhr.</strong><button class="spk" type="button" data-say="Die Gäste kommen gegen 18 Uhr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khách đến khoảng 18 giờ.</li></ul>
+<h4>für ↔ gegen — cặp đối lập hay gặp</h4>
+<p>Khi nói về ý kiến, quan điểm, hai từ này thường đi với nhau: <strong class="de">Bist du für oder gegen den Plan?</strong><button class="spk" type="button" data-say="Bist du für oder gegen den Plan?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn ủng hộ hay phản đối kế hoạch?</p>
+<h4>Vị trí trong câu và dạng khẩu ngữ</h4>
+<p>Cụm giới từ + Akkusativ thường đứng sau động từ chia; có thể đưa lên đầu câu để nhấn mạnh (động từ chia vẫn ở vị trí 2 — khung câu, Bài 18): <strong>Ohne Zucker schmeckt der Kaffee besser.</strong> — Không đường thì cà phê ngon hơn.</p>
+<p>Trong văn nói thân mật, <em>für das</em> và <em>um das</em> hay co lại: <strong class="de">fürs Baby</strong><button class="spk" type="button" data-say="fürs Baby" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (= für das Baby), <strong>ums Feuer</strong> (= um das Feuer). Không bắt buộc; văn viết dùng dạng đầy đủ.</p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>für der Mann</em><button class="spk" type="button" data-say="für der Mann" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">für den Mann</strong><button class="spk" type="button" data-say="für den Mann" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sau giới từ Akkusativ, der → den.</td></tr><tr><td><em>ohne die Zucker</em></td><td><strong>ohne Zucker</strong></td><td>danh từ không đếm sau ohne thường bỏ mạo từ.</td></tr><tr><td><em>Wir gehen um die Stadt</em> (muốn nói xuyên qua)</td><td><strong class="de">Wir gehen durch die Stadt</strong><button class="spk" type="button" data-say="Wir gehen durch die Stadt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>um = vòng quanh bên ngoài; durch = xuyên qua bên trong.</td></tr><tr><td><em>Das Auto fährt durch die Wand</em><button class="spk" type="button" data-say="Das Auto fährt durch die Wand" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Das Auto fährt gegen die Wand</strong><button class="spk" type="button" data-say="Das Auto fährt gegen die Wand" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>va vào/dâm vào dùng gegen, không phải durch.</td></tr><tr><td><em>Deutschland spielt für Brasilien</em><button class="spk" type="button" data-say="Deutschland spielt für Brasilien" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Deutschland spielt gegen Brasilien</strong></td><td>thi đấu/đối đầu dùng gegen.</td></tr><tr><td><em>für mein Bruder</em><button class="spk" type="button" data-say="für mein Bruder" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">für meinen Bruder</strong><button class="spk" type="button" data-say="für meinen Bruder" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhóm ein/mein cũng chia Akkusativ: mein → meinen.</td></tr></tbody></table></div></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;für&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;um&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;durch&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;ohne&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;gegen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 1 · Điền giới từ</h3><p class="ex-instr">Chọn: <strong class="de">für · um · durch · ohne · gegen</strong><button class="spk" type="button" data-say="für · um · durch · ohne · gegen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. Bối cảnh: bữa tiệc của Priya.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Priya kauft einen Kuchen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Marco. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Die Gäste sitzen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> den Tisch. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Priya geht <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Stadt und sucht ein Geschenk. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Marco trinkt seinen Kaffee immer <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Milch. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Priya ist nicht <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Musik heute Abend. <span class="hint">(không phản đối)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;den&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;den&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;den&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 2 · Điền mạo từ Akkusativ</h3><p class="ex-instr">Điền <strong class="de">den / die / das</strong><button class="spk" type="button" data-say="den / die / das" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Das Geschenk ist für <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Mitbewohner. <span class="hint">(der)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Wir laufen durch <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Park. <span class="hint">(der)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Die Kinder tanzen um <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Weihnachtsbaum. <span class="hint">(der)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Ohne <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Hilfe schafft er das nicht. <span class="hint">(die)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Der Ball fliegt gegen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Tür. <span class="hint">(die)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;für&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;gegen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;für / gegen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 3 · für hay gegen?</h3><p class="ex-instr">Priya và Marco tranh luận về bữa tiệc.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Priya ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Überraschungsparty. <span class="hint">(ủng hộ)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Marco ist zuerst <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Idee, aber dann ändert er seine Meinung. <span class="hint">(phản đối)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Bist du <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> oder <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> diesen Plan? <span class="hint">(câu hỏi lựa chọn)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex4" data-extype="choice" data-exdata="{&quot;type&quot;: &quot;choice&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;correct&quot;: &quot;gegen&quot;, &quot;note&quot;: &quot;&quot;}, {&quot;no&quot;: 2, &quot;correct&quot;: &quot;um&quot;, &quot;note&quot;: &quot;&quot;}, {&quot;no&quot;: 3, &quot;correct&quot;: &quot;ohne&quot;, &quot;note&quot;: &quot;&quot;}, {&quot;no&quot;: 4, &quot;correct&quot;: &quot;gegen&quot;, &quot;note&quot;: &quot;&quot;}]}"><h3 class="ex-title">Übung 4 · Chọn giới từ đúng</h3><div class="ex-body"><div class="ex-item choice-item" data-item="1"><div class="choice-q"><span class="ex-no">01</span><span class="ex-text">Das Auto fährt (durch / gegen) die Wand.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="gegen">gegen</button><button type="button" class="opt" data-val="um">um</button><button type="button" class="opt" data-val="ohne">ohne</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="2"><div class="choice-q"><span class="ex-no">02</span><span class="ex-text">Marco läuft jeden Tag (um / durch) den See. (chạy vòng quanh, không vào trong hồ)</span></div><div class="choice-btns"><button type="button" class="opt" data-val="gegen">gegen</button><button type="button" class="opt" data-val="um">um</button><button type="button" class="opt" data-val="ohne">ohne</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="3"><div class="choice-q"><span class="ex-no">03</span><span class="ex-text">Bitte, einen Kaffee (ohne / für) Zucker.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="gegen">gegen</button><button type="button" class="opt" data-val="um">um</button><button type="button" class="opt" data-val="ohne">ohne</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="4"><div class="choice-q"><span class="ex-no">04</span><span class="ex-text">Deutschland spielt (für / gegen) Brasilien.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="gegen">gegen</button><button type="button" class="opt" data-val="um">um</button><button type="button" class="opt" data-val="ohne">ohne</button></div><div class="mc-why"></div></div></div><div class="ex-actions"><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex5" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 5 · Xếp câu</h3><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">für / Priya / einen Kuchen / kauft / Marco</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Priya kauft einen Kuchen für Marco.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">durch / joggt / den Park / jeden Morgen / Priya</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Priya joggt jeden Morgen durch den Park.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">gegen / ist / den Plan / Marco</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Marco ist gegen den Plan.</div></details></div></div></section>
+<section class="excard" id="ex6" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;für die Party&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;durch den Garten&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;um den Kuchen --- Nội dung nén từ bài „Giới từ đi với Akkusativ\&quot; của Deutschtiger và Kapitel 06&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;k32&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 6 · Điền giới từ và mạo từ</h3><p class="ex-instr">Bối cảnh: tối tiệc sinh nhật.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Priya bereitet alles <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> vor. <span class="hint">(für + die Party)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Die Freunde gehen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(durch + der Garten)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Alle stehen <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> und singen. <span class="hint">(um + der Kuchen)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 für · 02 um · 03 durch · 04 ohne · 05 gegen</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 den · 02 den · 03 den · 04 die · 05 die</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 für · 02 gegen · 03 für / gegen</p>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 gegen · 02 um · 03 ohne · 04 gegen</p>
+<p><strong class="de">Übung 5:</strong><button class="spk" type="button" data-say="Übung 5:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Priya kauft einen Kuchen für Marco.</li><li>02 Priya joggt jeden Morgen durch den Park.</li><li>03 Marco ist gegen den Plan.</li></ul>
+<p><strong class="de">Übung 6:</strong><button class="spk" type="button" data-say="Übung 6:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 für die Party · 02 durch den Garten · 03 um den Kuchen</p>
+<p><em>Nội dung nén từ bài „Giới từ đi với Akkusativ" (k32) của Deutschtiger và Kapitel 06 · 4.3 của giáo trình v2. Giới từ hai cách (cùng một giới từ, đứng yên → Dativ, chuyển động → Akkusativ: in, an, auf …) học ở Bài 27.</em></p></div></details><footer class="colophon"><p>Nội dung nén từ bài „Giới từ đi với Akkusativ" (k32) của Deutschtiger và Kapitel 06 · 4.3 của giáo trình v2. Giới từ hai cách (cùng một giới từ, đứng yên → Dativ, chuyển động → Akkusativ: in, an, auf …) học ở Bài 27.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

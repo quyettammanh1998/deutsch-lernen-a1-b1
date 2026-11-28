@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11 · Phủ định: nicht und kein (Negation)</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="on-tap-bai-06-10.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 11 · Phủ định: nicht und kein (Negation)</span>
+    <a class="navbtn nav-next" href="bai-12-welcher-dieser-was-fur-ein.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 11 · Phủ định: nicht und kein (Negation)</h1>
+    <p class="intro">Hai từ "không" của tiếng Đức: kein phủ định danh từ (không có, không một … nào), nicht phủ định tất cả phần còn lại của câu.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> A1 · <strong>Cần biết trước:</strong> mạo từ và nhóm ein/mein/kein (Bài 10); câu hỏi có/không và cách trả lời doch (Bài 08)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>kein — phủ định danh từ<ul><li>sau ein/eine: ein Auto → kein Auto</li><li>danh từ không mạo từ, số nhiều: keine Zeit, keine Kinder</li><li>giống đực làm tân ngữ → keinen</li></ul></li><li>nicht — phần còn lại<ul><li>động từ, cả câu: Ich komme nicht.</li><li>tính từ, trạng từ: nicht groß, nicht gern</li><li>danh từ có der/die/das, mein, tên riêng</li></ul></li><li>Vị trí của nicht<ul><li>phủ định cả câu → cuối câu</li><li>phủ định một thành phần → đứng ngay trước nó</li></ul></li><li>Từ phủ định khác<ul><li>nie · niemand · nichts · ohne</li><li>noch nicht ≠ nicht mehr</li></ul></li><li>Bẫy hay gặp<ul><li>"không + danh từ" hay dịch sai thành nicht ein</li><li>nicht không phải lúc nào cũng cuối câu</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Bạn xem một căn phòng trọ và thốt lên:</p>
+<ul><li><strong class="de">„Das ist keine Wohnung, das ist eine Baustelle! Hier wohne ich nicht mehr."</strong><button class="spk" type="button" data-say="Das ist keine Wohnung, das ist eine Baustelle! Hier wohne ich nicht mehr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đây không phải căn hộ, đây là công trường! Tôi không sống ở đây nữa.</li></ul>
+<p>Câu có hai kiểu phủ định: <strong>keine</strong> đứng trước danh từ (eine Wohnung → keine Wohnung), còn <strong>nicht</strong> phủ định hành động wohnen. Toàn bộ bài này là chọn đúng một trong hai — và đặt nicht đúng chỗ.</p>
+<h4>1. Chọn kein hay nicht?</h4>
+<div class="tbl"><table><thead><tr><th>Thành phần bị phủ định</th><th>Từ</th><th>Ví dụ</th></tr></thead><tbody><tr><td>danh từ đi với <strong class="de">ein/eine</strong><button class="spk" type="button" data-say="ein/eine" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kein</td><td>Ich habe ein Auto. → Ich habe <strong>kein</strong> Auto.<button class="spk" type="button" data-say="Ich habe ein Auto. → Ich habe kein Auto." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>danh từ <strong>không mạo từ</strong> (không đếm được, số nhiều)</td><td>kein</td><td>Ich habe Zeit. → Ich habe <strong>keine</strong> Zeit. / Ich habe <strong>keine</strong> Kinder.<button class="spk" type="button" data-say="Ich habe Zeit. → Ich habe keine Zeit. / Ich habe keine Kinder." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td><strong>động từ</strong>, hành động, cả câu</td><td>nicht</td><td>Ich lese. → Ich lese <strong>nicht</strong>. / Er kommt heute <strong>nicht</strong>.<button class="spk" type="button" data-say="Ich lese. → Ich lese nicht. / Er kommt heute nicht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td><strong>tính từ</strong>, trạng từ</td><td>nicht</td><td>Das Zimmer ist <strong>nicht</strong> groß. / Ich koche <strong>nicht</strong> gern.<button class="spk" type="button" data-say="Das Zimmer ist nicht groß. / Ich koche nicht gern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>danh từ có <strong class="de">der/die/das</strong><button class="spk" type="button" data-say="der/die/das" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>, mein/dein, hoặc tên riêng</td><td>nicht</td><td>Ich mag <strong>das</strong> Zimmer <strong>nicht</strong>. / Das ist <strong>nicht</strong> meine Tasche.<button class="spk" type="button" data-say="Ich mag das Zimmer nicht. / Das ist nicht meine Tasche." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p>Mẹo: <strong class="de">kein chính là "không + ein"</strong><button class="spk" type="button" data-say="kein chính là &quot;không + ein" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — nó là một mạo từ và chia y như ein (Bài 10). Còn <strong>nicht</strong> là trạng từ phủ định, đứng riêng.</p>
+<h4>2. kein chia như ein — nhắc nhanh</h4>
+<div class="tbl"><table><thead><tr><th>Giống</th><th>khẳng định</th><th>phủ định</th></tr></thead><tbody><tr><td>đực</td><td>ein Schrank</td><td>kein Schrank</td></tr><tr><td>cái</td><td>eine Küche<button class="spk" type="button" data-say="eine Küche" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>keine Küche<button class="spk" type="button" data-say="keine Küche" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>trung</td><td>ein Zimmer</td><td>kein Zimmer</td></tr><tr><td>số nhiều</td><td>— Möbel<button class="spk" type="button" data-say="— Möbel" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>keine Möbel<button class="spk" type="button" data-say="keine Möbel" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p>Giống đực làm tân ngữ vẫn thêm -en như ein (xem trước ở Bài 10, hệ thống ở Bài 13): <strong>keinen</strong> — <em>Ich habe keinen Hunger. Wir brauchen keinen Schrank.</em></p>
+<h4>3. nicht đứng ở đâu?</h4>
+<div class="tbl"><table><thead><tr><th>Kiểu phủ định</th><th>Vị trí</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Phủ định cả câu/hành động</td><td>cuối câu</td><td>Ich lese <strong>nicht</strong>. / Er kommt heute <strong>nicht</strong>.<button class="spk" type="button" data-say="Ich lese nicht. / Er kommt heute nicht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Phủ định một thành phần cụ thể</td><td>ngay trước thành phần đó</td><td>Ich lese <strong>nicht</strong> die Hausordnung.<button class="spk" type="button" data-say="Ich lese nicht die Hausordnung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Phủ định tính từ/trạng từ</td><td>trước tính từ/trạng từ</td><td>Das Zimmer ist <strong>nicht</strong> groß.<button class="spk" type="button" data-say="Das Zimmer ist nicht groß." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p><em>Ich lese nicht die Hausordnung</em> nghĩa là "tôi không đọc bản nội quy đó (chứ không phải cái khác)" — nicht chỉ phủ định đúng cụm <em>die Hausordnung</em>. Đừng học máy móc "nicht luôn cuối câu": khi chỉ phủ định một phần, nicht đứng trước phần đó.</p>
+<h4>4. Các từ phủ định khác</h4>
+<div class="tbl"><table><thead><tr><th>Khẳng định (+)</th><th>Phủ định (−)</th><th>Ví dụ phủ định</th></tr></thead><tbody><tr><td>immer (luôn)</td><td><strong>nie</strong> (không bao giờ)</td><td>Ich koche nie selbst.</td></tr><tr><td>jemand/alle (ai đó/mọi người)</td><td><strong>niemand</strong> (không ai)</td><td>Ich kenne hier niemand(en).<button class="spk" type="button" data-say="Ich kenne hier niemand(en)." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>etwas/alles (cái gì/mọi thứ)</td><td><strong>nichts</strong> (không gì)</td><td>Ich brauche nichts.</td></tr><tr><td>mit (có/cùng)</td><td><strong>ohne</strong> (không có/không cần)</td><td>Ich bestelle auch ohne Deutsch.<button class="spk" type="button" data-say="Ich bestelle auch ohne Deutsch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>schon (đã)</td><td><strong class="de">noch nicht</strong><button class="spk" type="button" data-say="noch nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (chưa)</td><td>Ich habe noch kein Passwort.<button class="spk" type="button" data-say="Ich habe noch kein Passwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>noch (còn)</td><td><strong>nicht mehr</strong> (không còn nữa)</td><td>Ich wohne nicht mehr hier.<button class="spk" type="button" data-say="Ich wohne nicht mehr hier." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p><strong class="de">noch nicht</strong><button class="spk" type="button" data-say="noch nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> = chưa (tính đến bây giờ); <strong>nicht mehr</strong> = không còn nữa (đã từng). Hay nhầm: <em>noch nicht da</em> ≠ <em>nicht mehr da</em>; với danh từ → <em>kein … mehr</em>: <strong class="de">Ich habe keine Zeit mehr.</strong><button class="spk" type="button" data-say="Ich habe keine Zeit mehr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Ich habe nicht ein Auto</em><button class="spk" type="button" data-say="Ich habe nicht ein Auto" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich habe kein Auto</strong><button class="spk" type="button" data-say="Ich habe kein Auto" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>danh từ + ein → kein; không ghép "nicht ein".</td></tr><tr><td><em>Ich kein komme</em><button class="spk" type="button" data-say="Ich kein komme" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich komme nicht</strong><button class="spk" type="button" data-say="Ich komme nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>phủ định động từ dùng nicht, đứng cuối câu.</td></tr><tr><td><em>Ich mag kein das Zimmer</em><button class="spk" type="button" data-say="Ich mag kein das Zimmer" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich mag das Zimmer nicht</strong><button class="spk" type="button" data-say="Ich mag das Zimmer nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>danh từ đã có der/die/das → nicht; kein chỉ thay cho ein/không mạo từ.</td></tr><tr><td><em>Das ist kein meine Tasche</em><button class="spk" type="button" data-say="Das ist kein meine Tasche" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Das ist nicht meine Tasche</strong><button class="spk" type="button" data-say="Das ist nicht meine Tasche" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trước mein/dein dùng nicht.</td></tr><tr><td><em>Ich lese die Hausordnung nicht</em> (khi ý là "đọc cái khác")</td><td><strong class="de">Ich lese nicht die Hausordnung</strong><button class="spk" type="button" data-say="Ich lese nicht die Hausordnung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nicht phủ định một thành phần thì đứng trước nó.</td></tr><tr><td><em>Ich bin noch nicht müde</em> (khi ý là "không còn mệt")</td><td><strong class="de">Ich bin nicht mehr müde</strong><button class="spk" type="button" data-say="Ich bin nicht mehr müde" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>noch nicht = chưa; nicht mehr = không còn nữa.</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li><strong>Deutschtiger · Ngữ pháp A1 · „Phủ định" (k15)</strong>: bài tập nicht/kein có chấm điểm — làm sau trang trái.</li><li><a href="https://learngerman.dw.com/de/ich-habe-kein/l-40402575" target="_blank" rel="noopener">DW Nicos Weg A1 · „Ich habe kein …"</a>: video + bài tương tác luyện câu "tôi không có …".</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 1 · Phủ định câu</h3><p class="ex-instr">Viết lại câu ở dạng phủ định bằng <strong>nicht</strong> hoặc <strong>kein</strong>.
+Mẫu: <em>Ich komme aus Kolumbien. → Ich komme nicht aus Kolumbien.</em></p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Ich wohne in Leipzig.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich wohne nicht in Leipzig.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Ich bin müde.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich bin nicht müde.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Ich habe ein Auto.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich habe kein Auto.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Ich habe Geschwister.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich habe keine Geschwister.</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Das ist meine Tasche.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Das ist nicht meine Tasche.</div></details></div><div class="ex-item corr-item" data-item="6"><div class="corr-q"><span class="ex-no">06</span><span class="ex-text">Ich trinke Kaffee. (der Kaffee — tân ngữ giống đực)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich trinke keinen Kaffee. (der Kaffee — tân ngữ giống đực)</div></details></div><div class="ex-item corr-item" data-item="7"><div class="corr-q"><span class="ex-no">07</span><span class="ex-text">Ich bin 19 Jahre alt.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich bin nicht 19 Jahre alt.</div></details></div><div class="ex-item corr-item" data-item="8"><div class="corr-q"><span class="ex-no">08</span><span class="ex-text">Ich habe Hunger. (der Hunger)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich habe keinen Hunger. (der Hunger — tân ngữ giống đực)</div></details></div></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;kein&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;sau sein: cách 1, không -en&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;nicht&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;keinen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;nicht&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;nicht&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;keinen&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 7, &quot;answers&quot;: [&quot;keine&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 8, &quot;answers&quot;: [&quot;nicht&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 2 · nicht hay kein?</h3><p class="ex-instr">Điền <strong class="de">nicht / kein / keine / keinen</strong><button class="spk" type="button" data-say="nicht / kein / keine / keinen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Das ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Apfel, das ist eine Birne. <span class="hint">(der Apfel — sau sein: cách 1)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Das Zimmer ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> groß, aber schön. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Ich habe <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Schrank, nur ein Bett. <span class="hint">(der Schrank)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Er kommt heute <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Das ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> mein Buch, das ist dein Buch. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Sie trinkt <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Kaffee, nur Tee. <span class="hint">(der Kaffee)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="7"><span class="ex-no">07</span><span class="ex-text">Wir haben <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Zeit. <span class="hint">(die Zeit)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="8"><span class="ex-no">08</span><span class="ex-text">Ich mag den Film <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;nie&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;keine … mehr&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;nichts&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;niemand&quot;], &quot;alts&quot;: [&quot;en&quot;], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;noch kein&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;nicht mehr&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 3 · Đối lập</h3><p class="ex-instr">Viết câu phủ định đối lập bằng từ trong khung — có một từ không cần dùng: <strong class="de">nie · niemand(en) · nichts · noch nicht · noch kein · nicht mehr · kein … mehr</strong><button class="spk" type="button" data-say="nie · niemand(en) · nichts · noch nicht · noch kein · nicht mehr · kein … mehr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+Mẫu: <em>„Ich bin noch optimistisch!" → „Ich bin nicht mehr optimistisch!"</em></p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Ich koche immer selbst. → Ich koche <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> selbst. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Ich habe noch Geduld. → Ich habe <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Geduld <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false">. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Ich finde alles einfach. → Ich finde <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> einfach. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Ich kenne hier alle. → Ich kenne hier <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Hast du das Passwort schon? → Nein, ich habe <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> Passwort. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Ich wohne noch dort. → Ich wohne <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> dort. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex4" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Phòng trọ mới</h3><p class="ex-instr">Điền vào hội thoại: <strong class="de">nicht · keinen · kein · noch kein</strong><button class="spk" type="button" data-say="nicht · keinen · kein · noch kein" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (có từ dùng hai lần).
+Yến: Und, ist das Zimmer schön?
+Tâm: Naja, es ist ___ schlecht, aber es gibt ___ Tisch und ___ Internet hier.
+Yến: Und ein Schrank?
+Tâm: Nein, ___ Schrank, nur ein Bett.
+Yến: Und das WLAN, funktioniert es?
+Tâm: Ich habe ___ ___ Passwort — ich frage Frau Brandt.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">nicht · keinen · kein · keinen · noch kein</div></details></div></section>
+<section class="excard" id="ex5" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 5 · Vận dụng</h3><p class="ex-instr">Viết 5 câu về phòng/đồ vật của bạn hoặc về bản thân: 2 câu với <strong>kein</strong>, 2 câu với <strong>nicht</strong>, 1 câu với <strong class="de">nie / nichts / noch nicht / nicht mehr</strong><button class="spk" type="button" data-say="nie / nichts / noch nicht / nicht mehr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. Đọc thành tiếng, rồi đổi một câu kein thành câu hỏi có/không („Hast du …?").</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm: kein + danh từ (có ein hoặc không mạo từ); nicht cho động từ/tính từ/danh từ xác định; nicht ở cuối câu khi phủ định cả câu. --- <em>Nội dung nén từ Kapitel 04 · 4.3 của giáo trình v2 và bài „Phủ định" (k15) của Deutschtiger — bài tập chọn lọc và rút gọn từ bản gốc cho đúng trình độ sau Bài 10.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Ich wohne nicht in Leipzig.</li><li>02 Ich bin nicht müde.</li><li>03 Ich habe kein Auto.</li><li>04 Ich habe keine Geschwister.</li><li>05 Das ist nicht meine Tasche.</li><li>06 Ich trinke keinen Kaffee. (der Kaffee — tân ngữ giống đực)</li><li>07 Ich bin nicht 19 Jahre alt.</li><li>08 Ich habe keinen Hunger. (der Hunger — tân ngữ giống đực)</li></ul>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 kein (sau sein: cách 1, không -en) · 02 nicht · 03 keinen · 04 nicht · 05 nicht · 06 keinen · 07 keine · 08 nicht</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 nie · 02 keine … mehr · 03 nichts · 04 niemand(en) · 05 noch kein · 06 nicht mehr</p>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> nicht · keinen · kein · keinen · noch kein</p>
+<p><strong class="de">Übung 5:</strong><button class="spk" type="button" data-say="Übung 5:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm: kein + danh từ (có ein hoặc không mạo từ); nicht cho động từ/tính từ/danh từ xác định; nicht ở cuối câu khi phủ định cả câu.</p>
+<p><em>Nội dung nén từ Kapitel 04 · 4.3 của giáo trình v2 và bài „Phủ định" (k15) của Deutschtiger — bài tập chọn lọc và rút gọn từ bản gốc cho đúng trình độ sau Bài 10.</em></p></div></details><footer class="colophon"><p>Nội dung nén từ Kapitel 04 · 4.3 của giáo trình v2 và bài „Phủ định" (k15) của Deutschtiger — bài tập chọn lọc và rút gọn từ bản gốc cho đúng trình độ sau Bài 10.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

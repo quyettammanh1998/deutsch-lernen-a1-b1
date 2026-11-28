@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mục lục 72 bài ngữ pháp tiếng Đức A1–B1 và 15 bài ôn format telc.">
+<title>Mục lục ngữ pháp · Giáo trình tiếng Đức A1–B1</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+
+
+/* ---- thanh điều hướng trang mục lục ---- */
+.flagline{height:4px;background:linear-gradient(90deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%)}
+.index-topbar{max-width:980px; gap:12px}
+.brand{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
+  color:var(--ink); text-decoration:none; font-weight:750; font-size:15px;
+  letter-spacing:.1px; white-space:nowrap;
+}
+.brand-mark{
+  width:22px; height:16px; border-radius:3px; overflow:hidden; flex:0 0 auto;
+  background:linear-gradient(180deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%);
+  box-shadow:inset 0 0 0 1px #00000022;
+}
+.topnav{margin-left:auto; display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav .navbtn{text-decoration:none}
+.navbtn.nav-current{color:var(--de); border-color:#b8ccfb; background:var(--accent-soft); font-weight:700}
+.wrap-wide{max-width:980px}
+
+/* ---- trang chủ ---- */
+.home-hero{
+  position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);
+  gap:22px; align-items:stretch; margin:16px 0 22px;
+}
+.home-hero-main,.home-hero-side{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 4px);
+  box-shadow:0 2px 10px #00000008;
+}
+.home-hero-main{padding:30px 30px 28px; position:relative}
+.home-hero-main:before{
+  content:""; position:absolute; inset:0 auto 0 0; width:6px; border-radius:18px 0 0 18px;
+  background:linear-gradient(180deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%);
+}
+.home-hero-side{padding:20px; display:flex; flex-direction:column; justify-content:center}
+.hero-kicker{
+  display:inline-flex; align-items:center; gap:8px; margin:0 0 12px;
+  color:var(--de); background:var(--accent-soft); border:1px solid #c9dafc;
+  border-radius:999px; padding:4px 11px; font-size:13.5px; font-weight:700;
+}
+.home-hero h1{font-size:clamp(30px,5.2vw,48px); line-height:1.13; margin:0 0 14px; letter-spacing:-.8px}
+.lead{font-size:18px; line-height:1.62; color:var(--ink-soft); margin:0 0 18px; max-width:62ch}
+.hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 0}
+.action-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:11px; padding:10px 16px; text-decoration:none; font-weight:750; font-size:15px;
+  border:1px solid transparent;
+}
+.action-primary{background:var(--accent); color:#fff}
+.action-primary:active{filter:brightness(.92)}
+.action-secondary{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.action-secondary:active{background:var(--accent-soft)}
+.panel-label{font-size:13px; font-weight:800; letter-spacing:.8px; color:var(--ink-soft); text-transform:uppercase; margin:0 0 12px}
+.stat-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.stat{
+  background:#f9f8f4; border:1px solid var(--line); border-radius:13px; padding:13px 12px;
+}
+.stat strong{display:block; font-size:24px; line-height:1.1; color:var(--de)}
+.stat span{display:block; margin-top:4px; color:var(--ink-soft); font-size:13.2px; line-height:1.35}
+.section-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0 14px}
+.big-card{
+  position:relative; display:flex; flex-direction:column; min-height:230px;
+  background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:19px 18px 17px; color:inherit; text-decoration:none;
+  box-shadow:0 1px 2px #0000000a; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.big-card:hover{transform:translateY(-2px); border-color:#b8ccfb; box-shadow:0 7px 20px #1d4ed812}
+.card-icon{
+  width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--accent-soft); color:var(--de); font-weight:850; font-size:14px; letter-spacing:.4px;
+  border:1px solid #c9dafc; margin-bottom:14px;
+}
+.big-card h2{font-size:21px; line-height:1.25; margin:0 0 8px; color:var(--ink)}
+.big-card p{color:var(--ink-soft); font-size:14.8px; margin:0 0 14px}
+.card-meta{margin-top:auto; display:flex; flex-wrap:wrap; gap:6px}
+.pill{
+  display:inline-flex; align-items:center; border-radius:999px; padding:2px 9px;
+  background:#f0efe9; color:var(--ink-soft); font-size:12.5px; font-weight:700;
+}
+.card-arrow{position:absolute; right:17px; top:16px; color:var(--accent); font-size:23px; line-height:1}
+.roadmap-card{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:16px;
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:calc(var(--radius) + 2px);
+  color:inherit; text-decoration:none; padding:18px; margin:6px 0 22px;
+  box-shadow:0 1px 2px #00000008;
+}
+.roadmap-card:hover{border-color:#dfc586}
+.roadmap-card h2{margin:0 0 5px; font-size:20px}
+.roadmap-card p{margin:0; color:var(--ink-soft); font-size:14.8px}
+.roadmap-card .card-arrow{position:static; color:var(--accent); font-size:23px}
+.roadmap-badge{
+  width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:#fff; border:1px solid #eadfc8; color:#9a6700; font-weight:850;
+}
+.howto-home{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:18px 20px; margin:0 0 20px;
+}
+.howto-home h2{font-size:19px; margin:0 0 10px}
+.step-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; counter-reset:step}
+.step{background:#f9f8f4; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:14px; color:var(--ink-soft)}
+.step strong{display:block; color:var(--ink); margin-bottom:3px}
+.step:before{
+  counter-increment:step; content:counter(step); display:inline-flex; width:22px; height:22px;
+  align-items:center; justify-content:center; border-radius:50%; margin-bottom:8px;
+  background:var(--accent-soft); color:var(--de); font-size:12px; font-weight:800;
+}
+.site-note{color:var(--ink-soft); font-size:13.5px; margin:18px 2px 0}
+
+/* ---- đầu trang mục lục ---- */
+.page-hero{margin:14px 2px 18px}
+.breadcrumb{font-size:13.5px; color:var(--ink-soft); margin:0 0 7px}
+.breadcrumb a{text-decoration:none}
+.page-hero h1{font-size:clamp(28px,4vw,38px); line-height:1.2; margin:0 0 8px; letter-spacing:-.4px}
+.page-hero .lead{font-size:16.5px; margin-bottom:0}
+.hero-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:13px}
+.toc-tools{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:10px 12px; margin:0 0 18px; box-shadow:0 1px 2px #00000008;
+}
+.search-wrap{flex:1 1 270px; position:relative}
+.search-wrap input{
+  width:100%; font:inherit; font-size:15px; border:1px solid #c6cdd9; border-radius:10px;
+  padding:9px 12px 9px 36px; outline:none; background:#fff; color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--ink-soft); font-size:15px}
+.search-count{font-size:13px; color:var(--ink-soft); white-space:nowrap}
+.group-jump{display:flex; flex-wrap:wrap; gap:5px; flex:2 1 420px}
+.group-jump a{
+  font-size:12.8px; text-decoration:none; color:var(--ink-soft); background:#f0efe9;
+  border-radius:999px; padding:3px 9px; white-space:nowrap;
+}
+.group-jump a:hover{color:var(--de); background:var(--accent-soft)}
+
+/* ---- mục lục ngữ pháp ---- */
+.toc-group{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:16px 16px 12px; margin:0 0 15px; box-shadow:0 1px 2px #00000008;
+  scroll-margin-top:72px;
+}
+.group-head{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:11px; margin-bottom:8px}
+.group-title-line{display:flex; align-items:center; gap:9px}
+.group-number{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--accent-soft); color:var(--de); border:1px solid #c9dafc; font-size:12px; font-weight:850;
+}
+.group-head h2{font-size:19px; line-height:1.3; margin:0}
+.group-head p{font-size:14px; color:var(--ink-soft); margin:6px 0 0}
+.group-count{flex:0 0 auto; color:var(--ink-soft); background:#f0efe9; padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:750}
+.lesson-list{display:grid; grid-template-columns:1fr 1fr; gap:2px 12px}
+.lesson-link{
+  display:flex; align-items:center; gap:10px; min-width:0; padding:9px 7px;
+  border-radius:11px; color:inherit; text-decoration:none; border:1px solid transparent;
+}
+.lesson-link:hover{background:#f8f9ff; border-color:#dfe8fd}
+.lesson-num{
+  flex:0 0 auto; min-width:34px; text-align:center; color:var(--de); font-weight:800; font-size:13px;
+  background:var(--accent-soft); border-radius:8px; padding:3px 5px;
+}
+.lesson-main{min-width:0; flex:1}
+.lesson-title{display:block; color:var(--ink); font-weight:650; font-size:14.8px; line-height:1.35}
+.lesson-sub{display:block; color:var(--ink-soft); font-size:12.7px; line-height:1.3; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lesson-arrow{flex:0 0 auto; color:#a5adbb; font-size:19px}
+.lesson-link:hover .lesson-arrow{color:var(--accent)}
+.lesson-link.is-hidden,.toc-group.is-hidden,.review-card.is-hidden{display:none}
+.review-group{background:#fffdf5; border-color:#eadfc8}
+.review-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px}
+.review-card{
+  display:block; color:inherit; text-decoration:none; background:#fff; border:1px solid #eadfc8;
+  border-radius:12px; padding:12px;
+}
+.review-card:hover{border-color:#dfc586; background:#fffdf8}
+.review-card strong{display:block; font-size:14.8px; margin-bottom:4px}
+.review-card span{display:block; color:var(--ink-soft); font-size:12.8px; line-height:1.35}
+.inline-note{
+  margin:10px 0 0; color:var(--ink-soft); font-size:13.5px;
+  background:#fff; border:1px dashed #eadfc8; border-radius:10px; padding:8px 10px;
+}
+
+/* ---- mục lục từ vựng / luyện thi ---- */
+.vocab-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.vocab-card{
+  display:block; color:inherit; text-decoration:none; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; box-shadow:0 1px 2px #00000008;
+}
+.vocab-card:hover{border-color:#b8ccfb; box-shadow:0 5px 15px #1d4ed810}
+.vocab-num{font-size:12px; color:var(--de); font-weight:850; letter-spacing:.6px; text-transform:uppercase}
+.vocab-card h2{font-size:18px; line-height:1.32; margin:5px 0 5px; color:var(--ink)}
+.vocab-card p{font-size:14px; color:var(--ink-soft); margin:0}
+.exam-list{display:grid; gap:10px}
+.exam-card{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:13px;
+  color:inherit; text-decoration:none; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px 15px; box-shadow:0 1px 2px #00000008;
+}
+.exam-card:hover{border-color:#b8ccfb; box-shadow:0 5px 15px #1d4ed810}
+.exam-num{
+  width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:12px;
+  background:var(--accent-soft); color:var(--de); font-weight:850; border:1px solid #c9dafc;
+}
+.exam-card h2{font-size:17.5px; line-height:1.3; margin:0 0 3px}
+.exam-card p{font-size:14px; color:var(--ink-soft); margin:0}
+.exam-arrow{color:var(--accent); font-size:22px}
+
+/* ---- trang lộ trình ---- */
+.frontmatter-box{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0 20px;
+}
+.frontmatter-box summary{cursor:pointer; font-weight:700; padding:11px 0; font-size:15px}
+.frontmatter-body{border-top:1px dashed var(--line); padding:8px 0 14px}
+.roadmap-body{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:8px 20px 22px; box-shadow:0 1px 2px #00000008;
+}
+.roadmap-body h2{font-size:23px; margin:25px 0 9px; padding-top:4px}
+.roadmap-body h3{font-size:19px; margin:21px 0 7px}
+.roadmap-body h4{font-size:16.5px; margin:18px 0 5px}
+.roadmap-body table{font-size:14px}
+.roadmap-body th,.roadmap-body td{padding:7px 8px}
+
+.site-footer{
+  margin:28px 2px 0; padding-top:14px; border-top:1px solid var(--line);
+  color:var(--ink-soft); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+
+@media (max-width:820px){
+  .home-hero{grid-template-columns:1fr}
+  .section-grid{grid-template-columns:1fr}
+  .step-grid{grid-template-columns:1fr 1fr}
+  .lesson-list{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .index-topbar{flex-wrap:wrap; row-gap:6px}
+  .brand{width:100%}
+  .topnav{width:100%; margin-left:0; flex-wrap:wrap; overflow-x:visible}
+  .topnav .navbtn{flex:1 1 auto; justify-content:center; font-size:13px; padding:5px 7px}
+  .home-hero-main{padding:23px 20px 22px}
+  .stat-list{grid-template-columns:1fr 1fr}
+  .step-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr}
+  .roadmap-card{grid-template-columns:auto minmax(0,1fr)}
+  .roadmap-card .card-arrow{display:none}
+  .group-head{display:block}
+  .group-count{display:inline-flex; margin-top:8px}
+  .toc-tools{display:block}
+  .search-wrap{margin-bottom:9px}
+  .group-jump{margin-top:8px}
+  .roadmap-body{padding:4px 12px 18px}
+}
+
+</style>
+</head>
+<body>
+<div class="flagline"></div>
+<header class="topbar">
+  <div class="topbar-inner index-topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>Deutsch A1–B1</span></a>
+    <nav class="topnav" aria-label="Điều hướng chính"><a class="navbtn" href="../index.html">Trang chủ</a><span class="navbtn nav-current" aria-current="page">Ngữ pháp</span><a class="navbtn" href="../tu-vung/index.html">Từ vựng</a><a class="navbtn" href="../luyen-thi/index.html">Luyện thi</a><a class="navbtn" href="../lo-trinh.html">Lộ trình</a></nav>
+  </div>
+</header>
+<main class="wrap wrap-wide">
+  <section class="page-hero">
+    <p class="breadcrumb"><a href="../index.html">Trang chủ</a> / Ngữ pháp</p>
+    <h1>Ngữ pháp A1–B1</h1>
+    <p class="lead">72 bài ngữ pháp giải thích bằng tiếng Việt, xếp theo nhóm chủ đề để tra cứu nhanh. Trong từng bài vẫn nên học theo số thứ tự vì các nút prev/next đã nối đúng lộ trình.</p>
+    <div class="hero-meta"><span class="pill">72 bài học</span><span class="pill">15 bài ôn</span><span class="pill">bài tập tương tác</span><span class="pill">phát âm tiếng Đức</span></div>
+  </section>
+  <div class="toc-tools">
+    <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="lessonSearch" type="search" placeholder="Tìm bài: passiv, weil, giới từ, Bài 27…" aria-label="Tìm bài ngữ pháp"></div>
+    <span class="search-count" id="searchCount"></span>
+    <nav class="group-jump" aria-label="Nhảy tới nhóm ngữ pháp"><a href="#cau-co-ban">Câu cơ bản &amp; động từ nhập môn</a><a href="#danh-tu-cach">Danh từ, mạo từ &amp; hệ cách</a><a href="#gioi-tu">Giới từ &amp; phương hướng</a><a href="#thi-qua-khu">Thì &amp; kể quá khứ</a><a href="#dong-tu-cau">Động từ &amp; cấu trúc câu</a><a href="#menh-de">Mệnh đề &amp; liên kết câu</a><a href="#tinh-tu">Tính từ, so sánh &amp; hình thái từ</a><a href="#nang-cao-b1">Nguyên mẫu, Konjunktiv II &amp; bị động</a><a href="#on-tap-telc">Ôn tập telc</a></nav>
+  </div>
+  <section class="toc-group" id="cau-co-ban">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">01</span><h2>Câu cơ bản &amp; động từ nhập môn</h2></div><p>Đại từ, chia động từ hiện tại, sein/haben và ba mẫu câu hỏi–câu kể nền tảng.</p></div>
+    <span class="group-count">8 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="1 Đại từ chủ ngữ và xưng hô du/ihr/Sie Personalpronomen und Anrede Dai tu chu ngu va xung ho du ihr sie" href="bai-01-dai-tu-chu-ngu-va-xung-ho-du-ihr-sie.html">
+  <span class="lesson-num">01</span>
+  <span class="lesson-main"><span class="lesson-title">Đại từ chủ ngữ và xưng hô du/ihr/Sie</span><span class="lesson-sub">Personalpronomen und Anrede</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="2 Chia động từ hiện tại: mẫu thường, thân -t/-d, thân -s/-ß/-z Konjugation im Präsens Chia dong tu hien tai mau thuong than t" href="bai-02-chia-dong-tu-hien-tai-mau-thuong-than-t-.html">
+  <span class="lesson-num">02</span>
+  <span class="lesson-main"><span class="lesson-title">Chia động từ hiện tại: mẫu thường, thân -t/-d, thân -s/-ß/-z</span><span class="lesson-sub">Konjugation im Präsens</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="3 Động từ đổi nguyên âm e→i, e→ie, a→ä Verben mit Vokalwechsel Dong tu doi nguyen am e i e ie a a" href="bai-03-dong-tu-doi-nguyen-am-e-i-e-ie-a-a.html">
+  <span class="lesson-num">03</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ đổi nguyên âm e→i, e→ie, a→ä</span><span class="lesson-sub">Verben mit Vokalwechsel</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="4 sein và haben sein und haben Sein va haben" href="bai-04-sein-va-haben.html">
+  <span class="lesson-num">04</span>
+  <span class="lesson-main"><span class="lesson-title">sein và haben</span><span class="lesson-sub">sein und haben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="5 man và các mẫu với es (es regnet, es gibt, es geht dir) man und die es-Wendungen Man va cac mau voi es es regnet es gibt" href="bai-05-man-va-cac-mau-voi-es-es-regnet-es-gibt-.html">
+  <span class="lesson-num">05</span>
+  <span class="lesson-main"><span class="lesson-title">man và các mẫu với es (es regnet, es gibt, es geht dir)</span><span class="lesson-sub">man und die es-Wendungen</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="6 Câu kể và vị trí động từ (V2) Câu kể và vị trí động từ (V2) Cau ke va vi tri dong tu v2" href="bai-06-cau-ke-va-vi-tri-dong-tu-v2.html">
+  <span class="lesson-num">06</span>
+  <span class="lesson-main"><span class="lesson-title">Câu kể và vị trí động từ (V2)</span><span class="lesson-sub">Câu kể và vị trí động từ (V2)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="7 Câu hỏi có từ hỏi (W-Frage) Câu hỏi có từ hỏi (W-Frage) Cau hoi co tu hoi w frage" href="bai-07-cau-hoi-co-tu-hoi-w-frage.html">
+  <span class="lesson-num">07</span>
+  <span class="lesson-main"><span class="lesson-title">Câu hỏi có từ hỏi (W-Frage)</span><span class="lesson-sub">Câu hỏi có từ hỏi (W-Frage)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="8 Câu hỏi có/không và cách trả lời Câu hỏi có/không và cách trả lời Cau hoi co khong va cach tra loi" href="bai-08-cau-hoi-co-khong-va-cach-tra-loi.html">
+  <span class="lesson-num">08</span>
+  <span class="lesson-main"><span class="lesson-title">Câu hỏi có/không và cách trả lời</span><span class="lesson-sub">Câu hỏi có/không và cách trả lời</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="danh-tu-cach">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">02</span><h2>Danh từ, mạo từ &amp; hệ cách</h2></div><p>der/die/das, nhóm ein/kein/mein, ba cách Nominativ–Akkusativ–Dativ và tân ngữ.</p></div>
+    <span class="group-count">10 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="9 Danh từ, giống (der/die/das) và số nhiều Danh từ, giống (der/die/das) và số nhiều Danh tu giong der die das va so nhieu" href="bai-09-danh-tu-giong-der-die-das-va-so-nhieu.html">
+  <span class="lesson-num">09</span>
+  <span class="lesson-main"><span class="lesson-title">Danh từ, giống (der/die/das) và số nhiều</span><span class="lesson-sub">Danh từ, giống (der/die/das) và số nhiều</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="10 Mạo từ và nhóm ein/mein/kein Mạo từ và nhóm ein/mein/kein (Artikel) Mao tu va nhom ein mein kein" href="bai-10-mao-tu-va-nhom-ein-mein-kein.html">
+  <span class="lesson-num">10</span>
+  <span class="lesson-main"><span class="lesson-title">Mạo từ và nhóm ein/mein/kein</span><span class="lesson-sub">Mạo từ và nhóm ein/mein/kein (Artikel)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="11 Phủ định: nicht và kein Phủ định: nicht und kein (Negation) Phu dinh nicht va kein" href="bai-11-phu-dinh-nicht-va-kein.html">
+  <span class="lesson-num">11</span>
+  <span class="lesson-main"><span class="lesson-title">Phủ định: nicht và kein</span><span class="lesson-sub">Phủ định: nicht und kein (Negation)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="12 welcher, dieser, was für ein welcher, dieser, was für ein Welcher dieser was fur ein" href="bai-12-welcher-dieser-was-fur-ein.html">
+  <span class="lesson-num">12</span>
+  <span class="lesson-main"><span class="lesson-title">welcher, dieser, was für ein</span><span class="lesson-sub">welcher, dieser, was für ein</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="13 Hệ ba cách Nominativ–Akkusativ–Dativ Hệ ba cách: Nominativ – Akkusativ – Dativ He ba cach nominativ akkusativ dativ" href="bai-13-he-ba-cach-nominativ-akkusativ-dativ.html">
+  <span class="lesson-num">13</span>
+  <span class="lesson-main"><span class="lesson-title">Hệ ba cách Nominativ–Akkusativ–Dativ</span><span class="lesson-sub">Hệ ba cách: Nominativ – Akkusativ – Dativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="14 Đại từ nhân xưng theo cách Personalpronomen im Akkusativ und Dativ Dai tu nhan xung theo cach" href="bai-14-dai-tu-nhan-xung-theo-cach.html">
+  <span class="lesson-num">14</span>
+  <span class="lesson-main"><span class="lesson-title">Đại từ nhân xưng theo cách</span><span class="lesson-sub">Personalpronomen im Akkusativ und Dativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="24 Mạo từ sở hữu đầy đủ theo 3 cách: mein/dein/sein/ihr/unser/euer/Ihr Possessivartikel Mao tu so huu day du theo 3 cach mein de" href="bai-24-mao-tu-so-huu-day-du-theo-3-cach-mein-de.html">
+  <span class="lesson-num">24</span>
+  <span class="lesson-main"><span class="lesson-title">Mạo từ sở hữu đầy đủ theo 3 cách: mein/dein/sein/ihr/unser/euer/Ihr</span><span class="lesson-sub">Possessivartikel</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="25 Động từ chỉ đi với Dativ: helfen, danken, gefallen, gehören… Verben mit Dativ Verben mit dativ" href="bai-25-verben-mit-dativ.html">
+  <span class="lesson-num">25</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ chỉ đi với Dativ: helfen, danken, gefallen, gehören…</span><span class="lesson-sub">Verben mit Dativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="26 Động từ hai tân ngữ và thứ tự tân ngữ Verben mit Akkusativ und Dativ Dong tu hai tan ngu va thu tu tan ngu" href="bai-26-dong-tu-hai-tan-ngu-va-thu-tu-tan-ngu.html">
+  <span class="lesson-num">26</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ hai tân ngữ và thứ tự tân ngữ</span><span class="lesson-sub">Verben mit Akkusativ und Dativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="61 Genitiv và N-Deklination Genitiv und N-Deklination Genitiv va n deklination" href="bai-61-genitiv-va-n-deklination.html">
+  <span class="lesson-num">61</span>
+  <span class="lesson-main"><span class="lesson-title">Genitiv và N-Deklination</span><span class="lesson-sub">Genitiv und N-Deklination</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="gioi-tu">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">03</span><h2>Giới từ &amp; phương hướng</h2></div><p>Giới từ Dativ/Akkusativ, giới từ hai cách, wo–wohin–woher và giới từ Genitiv.</p></div>
+    <span class="group-count">9 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="19 Giới từ + Dativ (aus, bei, mit, nach, von, zu, seit) Giới từ đi với Dativ Gioi tu dativ aus bei mit nach von zu se" href="bai-19-gioi-tu-dativ-aus-bei-mit-nach-von-zu-se.html">
+  <span class="lesson-num">19</span>
+  <span class="lesson-main"><span class="lesson-title">Giới từ + Dativ (aus, bei, mit, nach, von, zu, seit)</span><span class="lesson-sub">Giới từ đi với Dativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="20 Giới từ + Akkusativ (durch, für, gegen, ohne, um) Giới từ đi với Akkusativ Gioi tu akkusativ durch fur gegen ohne u" href="bai-20-gioi-tu-akkusativ-durch-fur-gegen-ohne-u.html">
+  <span class="lesson-num">20</span>
+  <span class="lesson-main"><span class="lesson-title">Giới từ + Akkusativ (durch, für, gegen, ohne, um)</span><span class="lesson-sub">Giới từ đi với Akkusativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="21 Giới từ thời gian và dạng hợp nhất (am, im, ins) Giới từ thời gian và dạng hợp nhất Gioi tu thoi gian va dang hop nhat am im" href="bai-21-gioi-tu-thoi-gian-va-dang-hop-nhat-am-im.html">
+  <span class="lesson-num">21</span>
+  <span class="lesson-main"><span class="lesson-title">Giới từ thời gian và dạng hợp nhất (am, im, ins)</span><span class="lesson-sub">Giới từ thời gian và dạng hợp nhất</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="27 Giới từ hai cách (Wechselpräpositionen) Wechselpräpositionen Gioi tu hai cach wechselprapositionen" href="bai-27-gioi-tu-hai-cach-wechselprapositionen.html">
+  <span class="lesson-num">27</span>
+  <span class="lesson-main"><span class="lesson-title">Giới từ hai cách (Wechselpräpositionen)</span><span class="lesson-sub">Wechselpräpositionen</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="28 Wo, wohin, woher; nach/zu/in/ins Wo, wohin, woher; nach/zu/in/ins Wo wohin woher nach zu in ins" href="bai-28-wo-wohin-woher-nach-zu-in-ins.html">
+  <span class="lesson-num">28</span>
+  <span class="lesson-main"><span class="lesson-title">Wo, wohin, woher; nach/zu/in/ins</span><span class="lesson-sub">Wo, wohin, woher; nach/zu/in/ins</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="43 Động từ + giới từ cố định Verben mit festen Präpositionen Dong tu gioi tu co dinh" href="bai-43-dong-tu-gioi-tu-co-dinh.html">
+  <span class="lesson-num">43</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ + giới từ cố định</span><span class="lesson-sub">Verben mit festen Präpositionen</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="44 wo(r)- và da(r)- wo(r)- und da(r)- Wo r va da r" href="bai-44-wo-r-va-da-r.html">
+  <span class="lesson-num">44</span>
+  <span class="lesson-main"><span class="lesson-title">wo(r)- và da(r)-</span><span class="lesson-sub">wo(r)- und da(r)-</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="52 seit, vor, in + Dativ nói về thời gian seit, vor, in + Dativ nói về thời gian Seit vor in dativ noi ve thoi gian" href="bai-52-seit-vor-in-dativ-noi-ve-thoi-gian.html">
+  <span class="lesson-num">52</span>
+  <span class="lesson-main"><span class="lesson-title">seit, vor, in + Dativ nói về thời gian</span><span class="lesson-sub">seit, vor, in + Dativ nói về thời gian</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="69 Giới từ Genitiv (wegen, trotz, innerhalb…) Giới từ với Genitiv (wegen, trotz, während, innerhalb, außerhalb) Gioi tu genitiv wegen trotz innerhalb" href="bai-69-gioi-tu-genitiv-wegen-trotz-innerhalb.html">
+  <span class="lesson-num">69</span>
+  <span class="lesson-main"><span class="lesson-title">Giới từ Genitiv (wegen, trotz, innerhalb…)</span><span class="lesson-sub">Giới từ với Genitiv (wegen, trotz, während, innerhalb, außerhalb)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="thi-qua-khu">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">04</span><h2>Thì &amp; kể quá khứ</h2></div><p>Perfekt, Präteritum, cách chọn thì khi kể chuyện và Plusquamperfekt.</p></div>
+    <span class="group-count">6 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="22 Perfekt với haben và Partizip II Perfekt mit haben Perfekt voi haben va partizip ii" href="bai-22-perfekt-voi-haben-va-partizip-ii.html">
+  <span class="lesson-num">22</span>
+  <span class="lesson-main"><span class="lesson-title">Perfekt với haben và Partizip II</span><span class="lesson-sub">Perfekt mit haben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="23 Perfekt với sein; war và hatte Perfekt mit sein; war, hatte Perfekt voi sein war va hatte" href="bai-23-perfekt-voi-sein-war-va-hatte.html">
+  <span class="lesson-num">23</span>
+  <span class="lesson-main"><span class="lesson-title">Perfekt với sein; war và hatte</span><span class="lesson-sub">Perfekt mit sein; war, hatte</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="31 Präteritum của modalverben Präteritum của Modalverben Prateritum cua modalverben" href="bai-31-prateritum-cua-modalverben.html">
+  <span class="lesson-num">31</span>
+  <span class="lesson-main"><span class="lesson-title">Präteritum của modalverben</span><span class="lesson-sub">Präteritum của Modalverben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="32 Kể quá khứ: chọn Perfekt, war/hatte hay Präteritum Kể quá khứ: Perfekt, war/hatte hay Präteritum? Ke qua khu chon perfekt war hatte hay pr" href="bai-32-ke-qua-khu-chon-perfekt-war-hatte-hay-pr.html">
+  <span class="lesson-num">32</span>
+  <span class="lesson-main"><span class="lesson-title">Kể quá khứ: chọn Perfekt, war/hatte hay Präteritum</span><span class="lesson-sub">Kể quá khứ: Perfekt, war/hatte hay Präteritum?</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="53 Präteritum của động từ mạnh thông dụng Präteritum của động từ mạnh thông dụng Prateritum cua dong tu manh thong dung" href="bai-53-prateritum-cua-dong-tu-manh-thong-dung.html">
+  <span class="lesson-num">53</span>
+  <span class="lesson-main"><span class="lesson-title">Präteritum của động từ mạnh thông dụng</span><span class="lesson-sub">Präteritum của động từ mạnh thông dụng</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="55 Plusquamperfekt Plusquamperfekt Plusquamperfekt" href="bai-55-plusquamperfekt.html">
+  <span class="lesson-num">55</span>
+  <span class="lesson-main"><span class="lesson-title">Plusquamperfekt</span><span class="lesson-sub">Plusquamperfekt</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="dong-tu-cau">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">05</span><h2>Động từ &amp; cấu trúc câu</h2></div><p>Modalverben, động từ tách, mệnh lệnh, khung câu, phản thân, tiền tố và trật tự trạng ngữ.</p></div>
+    <span class="group-count">11 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="15 Modalverben (mẫu đã viết) Modalverben Modalverben" href="bai-15-modalverben.html">
+  <span class="lesson-num">15</span>
+  <span class="lesson-main"><span class="lesson-title">Modalverben (mẫu đã viết)</span><span class="lesson-sub">Modalverben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="16 Động từ tách và không tách Trennbare und untrennbare Verben Dong tu tach va khong tach" href="bai-16-dong-tu-tach-va-khong-tach.html">
+  <span class="lesson-num">16</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ tách và không tách</span><span class="lesson-sub">Trennbare und untrennbare Verben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="17 Mệnh lệnh du/ihr/Sie Imperativ: du, ihr, Sie Menh lenh du ihr sie" href="bai-17-menh-lenh-du-ihr-sie.html">
+  <span class="lesson-num">17</span>
+  <span class="lesson-main"><span class="lesson-title">Mệnh lệnh du/ihr/Sie</span><span class="lesson-sub">Imperativ: du, ihr, Sie</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="18 Khung câu (Satzklammer): động từ chia vị trí 2, phần còn lại ở cuối Khung câu (Satzklammer) Khung cau satzklammer dong tu chia vi tr" href="bai-18-khung-cau-satzklammer-dong-tu-chia-vi-tr.html">
+  <span class="lesson-num">18</span>
+  <span class="lesson-main"><span class="lesson-title">Khung câu (Satzklammer): động từ chia vị trí 2, phần còn lại ở cuối</span><span class="lesson-sub">Khung câu (Satzklammer)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="30 Trạng ngữ lên đầu câu (đảo chủ–vị) Trạng ngữ lên đầu câu (đảo chủ–vị) Trang ngu len dau cau dao chu vi" href="bai-30-trang-ngu-len-dau-cau-dao-chu-vi.html">
+  <span class="lesson-num">30</span>
+  <span class="lesson-main"><span class="lesson-title">Trạng ngữ lên đầu câu (đảo chủ–vị)</span><span class="lesson-sub">Trạng ngữ lên đầu câu (đảo chủ–vị)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="33 Động từ phản thân Động từ phản thân (Reflexive Verben) Dong tu phan than" href="bai-33-dong-tu-phan-than.html">
+  <span class="lesson-num">33</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ phản thân</span><span class="lesson-sub">Động từ phản thân (Reflexive Verben)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="41 Động từ vị trí/đích đến: liegen–legen, stehen–stellen... Positions- und Direktionsverben Dong tu vi tri dich den liegen legen ste" href="bai-41-dong-tu-vi-tri-dich-den-liegen-legen-ste.html">
+  <span class="lesson-num">41</span>
+  <span class="lesson-main"><span class="lesson-title">Động từ vị trí/đích đến: liegen–legen, stehen–stellen...</span><span class="lesson-sub">Positions- und Direktionsverben</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="42 Phản thân Akkusativ hay Dativ Reflexivpronomen: Akkusativ oder Dativ? Phan than akkusativ hay dativ" href="bai-42-phan-than-akkusativ-hay-dativ.html">
+  <span class="lesson-num">42</span>
+  <span class="lesson-main"><span class="lesson-title">Phản thân Akkusativ hay Dativ</span><span class="lesson-sub">Reflexivpronomen: Akkusativ oder Dativ?</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="45 Tiền tố tách/không tách/biến đổi Trennbare, untrennbare und zweifelhafte Präfixe — Tiền tố tách, không tách và biến đổi Tien to tach khong tach bien doi" href="bai-45-tien-to-tach-khong-tach-bien-doi.html">
+  <span class="lesson-num">45</span>
+  <span class="lesson-main"><span class="lesson-title">Tiền tố tách/không tách/biến đổi</span><span class="lesson-sub">Trennbare, untrennbare und zweifelhafte Präfixe — Tiền tố tách, không tách và biến đổi</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="51 TEKAMOLO — trật tự trạng ngữ TEKAMOLO — trật tự trạng ngữ Tekamolo trat tu trang ngu" href="bai-51-tekamolo-trat-tu-trang-ngu.html">
+  <span class="lesson-num">51</span>
+  <span class="lesson-main"><span class="lesson-title">TEKAMOLO — trật tự trạng ngữ</span><span class="lesson-sub">TEKAMOLO — trật tự trạng ngữ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="60 lassen lassen Lassen" href="bai-60-lassen.html">
+  <span class="lesson-num">60</span>
+  <span class="lesson-main"><span class="lesson-title">lassen</span><span class="lesson-sub">lassen</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="menh-de">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">06</span><h2>Mệnh đề &amp; liên kết câu</h2></div><p>Liên từ, mệnh đề phụ, mệnh đề thời gian, mệnh đề quan hệ và các cặp từ nối B1.</p></div>
+    <span class="group-count">10 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="29 Nối câu không đảo vị trí: und, aber, oder, denn, sondern Nối câu không đảo vị trí: und, aber, oder, denn, sondern Noi cau khong dao vi tri und aber oder d" href="bai-29-noi-cau-khong-dao-vi-tri-und-aber-oder-d.html">
+  <span class="lesson-num">29</span>
+  <span class="lesson-main"><span class="lesson-title">Nối câu không đảo vị trí: und, aber, oder, denn, sondern</span><span class="lesson-sub">Nối câu không đảo vị trí: und, aber, oder, denn, sondern</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="34 Mệnh đề phụ với weil và denn Mệnh đề phụ với weil và denn Menh de phu voi weil va denn" href="bai-34-menh-de-phu-voi-weil-va-denn.html">
+  <span class="lesson-num">34</span>
+  <span class="lesson-main"><span class="lesson-title">Mệnh đề phụ với weil và denn</span><span class="lesson-sub">Mệnh đề phụ với weil và denn</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="35 dass, wenn, deshalb, sonst dass, wenn, deshalb, sonst Dass wenn deshalb sonst" href="bai-35-dass-wenn-deshalb-sonst.html">
+  <span class="lesson-num">35</span>
+  <span class="lesson-main"><span class="lesson-title">dass, wenn, deshalb, sonst</span><span class="lesson-sub">dass, wenn, deshalb, sonst</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="54 Mệnh đề thời gian: als, wenn, nachdem, bevor, während Mệnh đề thời gian: als, wenn, nachdem, bevor, während Menh de thoi gian als wenn nachdem bevor" href="bai-54-menh-de-thoi-gian-als-wenn-nachdem-bevor.html">
+  <span class="lesson-num">54</span>
+  <span class="lesson-main"><span class="lesson-title">Mệnh đề thời gian: als, wenn, nachdem, bevor, während</span><span class="lesson-sub">Mệnh đề thời gian: als, wenn, nachdem, bevor, während</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="63 Mệnh đề quan hệ cơ bản Relativsätze (cơ bản) Menh de quan he co ban" href="bai-63-menh-de-quan-he-co-ban.html">
+  <span class="lesson-num">63</span>
+  <span class="lesson-main"><span class="lesson-title">Mệnh đề quan hệ cơ bản</span><span class="lesson-sub">Relativsätze (cơ bản)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="64 Mệnh đề quan hệ với giới từ; dessen/deren Relativsätze mit Präpositionen; dessen/deren Menh de quan he voi gioi tu dessen deren" href="bai-64-menh-de-quan-he-voi-gioi-tu-dessen-deren.html">
+  <span class="lesson-num">64</span>
+  <span class="lesson-main"><span class="lesson-title">Mệnh đề quan hệ với giới từ; dessen/deren</span><span class="lesson-sub">Relativsätze mit Präpositionen; dessen/deren</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="66 Trục thời gian nâng cao Trục thời gian nâng cao — während, bevor, nachdem, seitdem Truc thoi gian nang cao" href="bai-66-truc-thoi-gian-nang-cao.html">
+  <span class="lesson-num">66</span>
+  <span class="lesson-main"><span class="lesson-title">Trục thời gian nâng cao</span><span class="lesson-sub">Trục thời gian nâng cao — während, bevor, nachdem, seitdem</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="67 Từ nối theo cặp (sowohl…als auch, weder…noch…) Từ nối theo cặp (Doppelkonnektoren) Tu noi theo cap sowohl als auch weder no" href="bai-67-tu-noi-theo-cap-sowohl-als-auch-weder-no.html">
+  <span class="lesson-num">67</span>
+  <span class="lesson-main"><span class="lesson-title">Từ nối theo cặp (sowohl…als auch, weder…noch…)</span><span class="lesson-sub">Từ nối theo cặp (Doppelkonnektoren)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="68 je … desto; einerseits … andererseits je … desto; einerseits … andererseits Je desto einerseits andererseits" href="bai-68-je-desto-einerseits-andererseits.html">
+  <span class="lesson-num">68</span>
+  <span class="lesson-main"><span class="lesson-title">je … desto; einerseits … andererseits</span><span class="lesson-sub">je … desto; einerseits … andererseits</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="72 falls, bis, solange, sodass falls, bis, solange, sodass Falls bis solange sodass" href="bai-72-falls-bis-solange-sodass.html">
+  <span class="lesson-num">72</span>
+  <span class="lesson-main"><span class="lesson-title">falls, bis, solange, sodass</span><span class="lesson-sub">falls, bis, solange, sodass</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="tinh-tu">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">07</span><h2>Tính từ, so sánh &amp; hình thái từ</h2></div><p>Đuôi tính từ, so sánh, số thứ tự/ngày tháng, từ ghép và Partizip làm tính từ.</p></div>
+    <span class="group-count">9 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="36 Đuôi tính từ sau der/die/das Adjektivendungen nach der/die/das Duoi tinh tu sau der die das" href="bai-36-duoi-tinh-tu-sau-der-die-das.html">
+  <span class="lesson-num">36</span>
+  <span class="lesson-main"><span class="lesson-title">Đuôi tính từ sau der/die/das</span><span class="lesson-sub">Adjektivendungen nach der/die/das</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="37 Đuôi tính từ sau ein/kein/mein Adjektivendungen nach ein/kein/mein Duoi tinh tu sau ein kein mein" href="bai-37-duoi-tinh-tu-sau-ein-kein-mein.html">
+  <span class="lesson-num">37</span>
+  <span class="lesson-main"><span class="lesson-title">Đuôi tính từ sau ein/kein/mein</span><span class="lesson-sub">Adjektivendungen nach ein/kein/mein</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="38 Số thứ tự và cách nói ngày Ordinalzahlen und das Datum So thu tu va cach noi ngay" href="bai-38-so-thu-tu-va-cach-noi-ngay.html">
+  <span class="lesson-num">38</span>
+  <span class="lesson-main"><span class="lesson-title">Số thứ tự và cách nói ngày</span><span class="lesson-sub">Ordinalzahlen und das Datum</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="39 So sánh hơn và so sánh nhất Komparativ und Superlativ So sanh hon va so sanh nhat" href="bai-39-so-sanh-hon-va-so-sanh-nhat.html">
+  <span class="lesson-num">39</span>
+  <span class="lesson-main"><span class="lesson-title">So sánh hơn và so sánh nhất</span><span class="lesson-sub">Komparativ und Superlativ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="40 am schnellsten hay der schnellste am schnellsten oder der schnellste? Am schnellsten hay der schnellste" href="bai-40-am-schnellsten-hay-der-schnellste.html">
+  <span class="lesson-num">40</span>
+  <span class="lesson-main"><span class="lesson-title">am schnellsten hay der schnellste</span><span class="lesson-sub">am schnellsten oder der schnellste?</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="46 Từ ghép, hậu tố đoán giống, tiểu từ Komposita, Ableitungen und Partikeln — Từ ghép, hậu tố đoán giống, tiểu từ Tu ghep hau to doan giong tieu tu" href="bai-46-tu-ghep-hau-to-doan-giong-tieu-tu.html">
+  <span class="lesson-num">46</span>
+  <span class="lesson-main"><span class="lesson-title">Từ ghép, hậu tố đoán giống, tiểu từ</span><span class="lesson-sub">Komposita, Ableitungen und Partikeln — Từ ghép, hậu tố đoán giống, tiểu từ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="62 Tính từ làm danh từ Adjektive als Nomen Tinh tu lam danh tu" href="bai-62-tinh-tu-lam-danh-tu.html">
+  <span class="lesson-num">62</span>
+  <span class="lesson-main"><span class="lesson-title">Tính từ làm danh từ</span><span class="lesson-sub">Adjektive als Nomen</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="70 Đuôi tính từ không mạo từ Đuôi tính từ không mạo từ (starke Adjektivendungen) Duoi tinh tu khong mao tu" href="bai-70-duoi-tinh-tu-khong-mao-tu.html">
+  <span class="lesson-num">70</span>
+  <span class="lesson-main"><span class="lesson-title">Đuôi tính từ không mạo từ</span><span class="lesson-sub">Đuôi tính từ không mạo từ (starke Adjektivendungen)</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="71 Partizip I/II làm tính từ Partizip I/II làm tính từ Partizip i ii lam tinh tu" href="bai-71-partizip-i-ii-lam-tinh-tu.html">
+  <span class="lesson-num">71</span>
+  <span class="lesson-main"><span class="lesson-title">Partizip I/II làm tính từ</span><span class="lesson-sub">Partizip I/II làm tính từ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section><section class="toc-group" id="nang-cao-b1">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">08</span><h2>Nguyên mẫu, Konjunktiv II &amp; bị động</h2></div><p>Cấu trúc B1 trọng tâm: lịch sự, giả định, nguyên mẫu có/không zu, Passiv và Futur I.</p></div>
+    <span class="group-count">9 bài</span>
+  </div>
+  <div class="lesson-list"><a class="lesson-link" data-search="47 Konjunktiv II lịch sự: könnten, würden; câu hỏi gián tiếp Höfliche Bitten und indirekte Fragen — könnten, würden và câu hỏi gián tiếp Konjunktiv ii lich su konnten wurden cau" href="bai-47-konjunktiv-ii-lich-su-konnten-wurden-cau.html">
+  <span class="lesson-num">47</span>
+  <span class="lesson-main"><span class="lesson-title">Konjunktiv II lịch sự: könnten, würden; câu hỏi gián tiếp</span><span class="lesson-sub">Höfliche Bitten und indirekte Fragen — könnten, würden và câu hỏi gián tiếp</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="48 Nguyên mẫu không zu Infinitiv ohne zu — Nguyên mẫu không zu Nguyen mau khong zu" href="bai-48-nguyen-mau-khong-zu.html">
+  <span class="lesson-num">48</span>
+  <span class="lesson-main"><span class="lesson-title">Nguyên mẫu không zu</span><span class="lesson-sub">Infinitiv ohne zu — Nguyên mẫu không zu</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="49 Nguyên mẫu có zu và dấu phẩy Infinitiv mit zu und Komma Nguyen mau co zu va dau phay" href="bai-49-nguyen-mau-co-zu-va-dau-phay.html">
+  <span class="lesson-num">49</span>
+  <span class="lesson-main"><span class="lesson-title">Nguyên mẫu có zu và dấu phẩy</span><span class="lesson-sub">Infinitiv mit zu und Komma</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="50 um/ohne/statt … zu um / ohne / statt … zu Um ohne statt zu" href="bai-50-um-ohne-statt-zu.html">
+  <span class="lesson-num">50</span>
+  <span class="lesson-main"><span class="lesson-title">um/ohne/statt … zu</span><span class="lesson-sub">um / ohne / statt … zu</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="56 Konjunktiv II ước muốn, lời khuyên (hätte gern, sollte) Konjunktiv II: ước muốn và lời khuyên Konjunktiv ii uoc muon loi khuyen hatte" href="bai-56-konjunktiv-ii-uoc-muon-loi-khuyen-hatte-.html">
+  <span class="lesson-num">56</span>
+  <span class="lesson-main"><span class="lesson-title">Konjunktiv II ước muốn, lời khuyên (hätte gern, sollte)</span><span class="lesson-sub">Konjunktiv II: ước muốn và lời khuyên</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="57 Konjunktiv II quá khứ Konjunktiv II quá khứ Konjunktiv ii qua khu" href="bai-57-konjunktiv-ii-qua-khu.html">
+  <span class="lesson-num">57</span>
+  <span class="lesson-main"><span class="lesson-title">Konjunktiv II quá khứ</span><span class="lesson-sub">Konjunktiv II quá khứ</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="58 Passiv hiện tại và các thời Passiv: hiện tại và các thời Passiv hien tai va cac thoi" href="bai-58-passiv-hien-tai-va-cac-thoi.html">
+  <span class="lesson-num">58</span>
+  <span class="lesson-main"><span class="lesson-title">Passiv hiện tại và các thời</span><span class="lesson-sub">Passiv: hiện tại và các thời</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="59 Passiv với modal; ba vai trò của werden; Futur I Passiv với modal; ba vai trò của werden; Futur I Passiv voi modal ba vai tro cua werden f" href="bai-59-passiv-voi-modal-ba-vai-tro-cua-werden-f.html">
+  <span class="lesson-num">59</span>
+  <span class="lesson-main"><span class="lesson-title">Passiv với modal; ba vai trò của werden; Futur I</span><span class="lesson-sub">Passiv với modal; ba vai trò của werden; Futur I</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a><a class="lesson-link" data-search="65 damit, um … zu, indem damit, um … zu, indem Damit um zu indem" href="bai-65-damit-um-zu-indem.html">
+  <span class="lesson-num">65</span>
+  <span class="lesson-main"><span class="lesson-title">damit, um … zu, indem</span><span class="lesson-sub">damit, um … zu, indem</span></span>
+  <span class="lesson-arrow" aria-hidden="true">›</span>
+</a></div>
+</section>
+  <section class="toc-group review-group" id="on-tap-telc">
+  <div class="group-head">
+    <div><div class="group-title-line"><span class="group-number">09</span><h2>Ôn tập format telc</h2></div><p>15 bài ôn tổng hợp sau mỗi cụm bài — luyện trộn đúng các dạng xuất hiện trong kỳ thi.</p></div>
+    <span class="group-count">15 bài ôn</span>
+  </div>
+  <div class="review-grid"><a class="review-card" data-search="Ôn tập bài 01–05 Ôn tập · Bài 01–05 on tap bai 1-5 telc" href="on-tap-bai-01-05.html">
+  <strong>Ôn tập bài 01–05</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 06–10 Ôn tập · Bài 6–10 on tap bai 6-10 telc" href="on-tap-bai-06-10.html">
+  <strong>Ôn tập bài 06–10</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 11–15 Ôn tập · Bài 11–15 on tap bai 11-15 telc" href="on-tap-bai-11-15.html">
+  <strong>Ôn tập bài 11–15</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 16–20 Ôn tập · Bài 16–20 on tap bai 16-20 telc" href="on-tap-bai-16-20.html">
+  <strong>Ôn tập bài 16–20</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 21–25 Ôn tập · Bài 21–25 on tap bai 21-25 telc" href="on-tap-bai-21-25.html">
+  <strong>Ôn tập bài 21–25</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 26–30 Ôn tập · Bài 26–30 on tap bai 26-30 telc" href="on-tap-bai-26-30.html">
+  <strong>Ôn tập bài 26–30</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 31–35 Ôn tập · Bài 31–35 on tap bai 31-35 telc" href="on-tap-bai-31-35.html">
+  <strong>Ôn tập bài 31–35</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 36–40 Ôn tập · Bài 36–40 on tap bai 36-40 telc" href="on-tap-bai-36-40.html">
+  <strong>Ôn tập bài 36–40</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 41–45 Ôn tập · Bài 41–45 — Từ động từ vị trí đến tiền tố on tap bai 41-45 telc" href="on-tap-bai-41-45.html">
+  <strong>Ôn tập bài 41–45</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 46–50 Ôn tập · Bài 46–50 on tap bai 46-50 telc" href="on-tap-bai-46-50.html">
+  <strong>Ôn tập bài 46–50</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 51–55 Ôn tập · Bài 51–55 on tap bai 51-55 telc" href="on-tap-bai-51-55.html">
+  <strong>Ôn tập bài 51–55</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 56–60 Ôn tập · Bài 56–60 on tap bai 56-60 telc" href="on-tap-bai-56-60.html">
+  <strong>Ôn tập bài 56–60</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 61–65 Ôn tập · Bài 61–65 on tap bai 61-65 telc" href="on-tap-bai-61-65.html">
+  <strong>Ôn tập bài 61–65</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 66–70 Ôn tập · Bài 66–70 on tap bai 66-70 telc" href="on-tap-bai-66-70.html">
+  <strong>Ôn tập bài 66–70</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a><a class="review-card" data-search="Ôn tập bài 71–72 Ôn tập · Bài 71–72 on tap bai 71-72 telc" href="on-tap-bai-71-72.html">
+  <strong>Ôn tập bài 71–72</strong>
+  <span>Sprachbausteine · đọc hiểu · chọn từ · viết tự do</span>
+</a></div>
+  <p class="inline-note">Trình tự prev/next trong các bài đã xếp xen kẽ: Bài 01–05 → Ôn 01–05 → Bài 06–10 → Ôn 06–10…</p>
+</section>
+  <footer class="site-footer">
+  <span>Giáo trình tiếng Đức A1–B1 cho người Việt · telc Deutsch B1</span>
+  <span>HTML tĩnh · chạy trên GitHub Pages</span>
+</footer>
+</main>
+<script>
+(function(){
+  var input = document.getElementById('lessonSearch');
+  if(!input) return;
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.toc-group'));
+  var count = document.getElementById('searchCount');
+  function norm(s){
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  function apply(){
+    var q = norm(input.value).trim();
+    var visible = 0;
+    links.forEach(function(a){
+      var ok = !q || norm(a.getAttribute('data-search')).indexOf(q) !== -1;
+      a.classList.toggle('is-hidden', !ok);
+      if(ok) visible++;
+    });
+    groups.forEach(function(g){
+      var any = Array.prototype.some.call(g.querySelectorAll('[data-search]'), function(a){
+        return !a.classList.contains('is-hidden');
+      });
+      g.classList.toggle('is-hidden', !any);
+    });
+    if(count) count.textContent = q ? (visible + ' kết quả') : '';
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

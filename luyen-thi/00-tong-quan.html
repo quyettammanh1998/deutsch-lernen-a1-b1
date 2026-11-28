@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng quan</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="navbtn nav-prev disabled">‹ Bài trước</span>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Tổng quan</span>
+    <a class="navbtn nav-next" href="01-lesen.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Tổng quan</h1>
+    <p class="intro">Phần mở đầu của sách luyện thi telc B1: kỳ thi gồm những gì, bao nhiêu điểm thì đỗ, ngày thi diễn ra thế nào và luyện bằng tài liệu nào — trước khi vào chiến lược từng phần ở các file 01–07.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><div class="tbl"><table><thead><tr><th>Phần</th><th>Gồm</th><th>Thời gian</th><th>Điểm tối đa</th></tr></thead><tbody><tr><td><strong class="de">Schriftliche Prüfung</strong><button class="spk" type="button" data-say="Schriftliche Prüfung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (thi viết)</td><td>Lesen · Sprachbausteine · Hören · Schreiben<button class="spk" type="button" data-say="Lesen · Sprachbausteine · Hören · Schreiben" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>150 phút</td><td>225</td></tr><tr><td><strong class="de">Mündliche Prüfung</strong><button class="spk" type="button" data-say="Mündliche Prüfung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (thi nói)</td><td>Sprechen 3 Teil, thi theo cặp</td><td>20 phút chuẩn bị + ~15 phút thi</td><td>75</td></tr></tbody></table></div>
+<ul><li><strong>Ngưỡng đỗ: ít nhất 60% ở mỗi phần</strong> — tối thiểu <strong>135/225</strong> phần viết và <strong>45/75</strong> phần nói.</li><li>Điểm hai phần <strong>không bù cho nhau</strong>: nói rất cao không cứu được phần viết dưới 135, và ngược lại.</li><li>Trọng số toàn bài: viết 75%, nói 25% trong tổng 300 điểm.</li></ul>
+<h4>Xếp loại (Noten) — điểm hai phần đỗ cộng lại (Übungstest, tr. 40)</h4>
+<div class="tbl"><table><thead><tr><th>Tổng điểm /300</th><th>Xếp loại</th></tr></thead><tbody><tr><td>270–300</td><td>sehr gut</td></tr><tr><td>240–269,5</td><td>gut</td></tr><tr><td>210–239,5</td><td>befriedigend</td></tr><tr><td>180–209,5</td><td>ausreichend</td></tr><tr><td>dưới 180</td><td>nicht bestanden</td></tr></tbody></table></div>
+<h4>Thi lại</h4>
+<ul><li>Trượt hoặc vắng <strong>một</strong> trong hai phần → được thi lại <strong>riêng phần đó</strong> trong năm dự thi hoặc năm kế tiếp, không phải thi lại cả hai. Kết quả mới <strong>thay thế hoàn toàn</strong> kết quả cũ của phần đó.</li><li>Thi lại toàn bài: không giới hạn số lần.</li><li>Cách đăng ký thi lại từng phần khác nhau giữa các trung tâm — hỏi trung tâm trước.</li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><p><strong>Zertifikat Deutsch / telc Deutsch B1</strong> là chứng chỉ B1 đầy đủ của telc, được chấp nhận rộng cho mục đích định cư, nhập tịch và việc làm tại Đức. Trước khi luyện, phân biệt rõ ba cái tên dễ nhầm:</p>
+<div class="tbl"><table><thead><tr><th>Tên</th><th>Là gì</th><th>Có phải đề trong sách này?</th></tr></thead><tbody><tr><td>Zertifikat Deutsch / telc Deutsch B1</td><td>Kỳ thi B1 của telc — <strong>đề ta luyện</strong></td><td>Có</td></tr><tr><td>DTZ (Deutsch-Test für Zuwanderer A2–B1)<button class="spk" type="button" data-say="DTZ (Deutsch-Test für Zuwanderer A2–B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Kỳ thi A2–B1 cho người nhập cư, format và mục đích khác</td><td>Không</td></tr><tr><td>telc Deutsch A2·B1</td><td>Kỳ thi đánh giá dải A2–B1, không cấp chứng chỉ B1 thuần</td><td>Không</td></tr></tbody></table></div>
+<p>&gt; ⚠ <strong>Cảnh báo phiên bản:</strong> tên “Zertifikat Deutsch” từng gắn với một format chung cũ (và format Goethe-Zertifikat B1 hiện nay cũng khác): Lesen 5 Teil, Schreiben 3 bài trong 60 phút (thư riêng + bài forum + thư trang trọng). <strong>Đừng luyện theo tài liệu đó.</strong> Format hiện hành của telc Deutsch B1 — theo Übungstest chính thức — là <strong>Lesen + Sprachbausteine chung 90 phút</strong> và <strong>Schreiben = một email trong 30 phút</strong>. Mọi con số trong sách này đều theo format hiện hành đó.</p>
+<p>Kỳ thi có bản <strong>giấy, digital và hybrid</strong> tùy trung tâm. Sách này hướng dẫn theo bản giấy (vẫn phổ biến nhất ở Việt Nam). Trước khi luyện quy trình tô phiếu, hỏi trung tâm đăng ký tổ chức dạng nào.</p>
+<div class="tbl"><table><thead><tr><th>Phần</th><th>Teil · dạng</th><th>Số câu</th><th>Thời gian</th><th>Điểm</th></tr></thead><tbody><tr><td><strong>Lesen</strong> (câu 1–20)</td><td>Teil 1 · Globalverstehen: 5 đoạn ngắn, ghép đầu mục a–j</td><td>5</td><td>chung 90 phút với Sprach&amp;shy;baus&amp;shy;teine</td><td>25</td></tr><tr><td></td><td>Teil 2 · Detailverstehen: 1 bài báo, trắc nghiệm a/b/c</td><td>5</td><td>trong 90 phút chung</td><td>25</td></tr><tr><td></td><td>Teil 3 · Selektives Verstehen: 10 tình huống, ghép 12 mục a–l; tình huống không có mục phù hợp → tô x</td><td>10</td><td>trong 90 phút chung</td><td>25</td></tr><tr><td><strong>Sprachbausteine</strong> (câu 21–40)</td><td>Teil 1 · Grammatik: lá thư có chỗ trống, trắc nghiệm a/b/c</td><td>10</td><td>trong 90 phút chung</td><td>15</td></tr><tr><td></td><td>Teil 2 · Lexik: văn bản, điền từ từ khung a–o (15 từ, mỗi từ dùng một lần)</td><td>10</td><td>trong 90 phút chung</td><td>15</td></tr><tr><td><strong class="de">Hören</strong><button class="spk" type="button" data-say="Hören" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (câu 41–60)</td><td>Teil 1 · Globalverstehen: 5 văn bản ngắn, nghe <strong>1 lần</strong>, richtig/falsch</td><td>5</td><td>~30 phút chung, audio chạy liền</td><td>25</td></tr><tr><td></td><td>Teil 2 · Detailverstehen: 1 hội thoại/phát thanh, nghe <strong>2 lần</strong>, richtig/falsch</td><td>10</td><td>trong ~30 phút</td><td>25</td></tr><tr><td></td><td>Teil 3 · Selektives Verstehen: 5 thông báo ngắn, mỗi bài nghe <strong>2 lần</strong>, richtig/falsch</td><td>5</td><td>trong ~30 phút</td><td>25</td></tr><tr><td><strong>Schreiben</strong></td><td>1 Aufgabe: trả lời một email — thân mật hoặc bán trang trọng, xử lý <strong>4 Leitpunkte</strong> + dòng Betreff</td><td>1 bài</td><td>30 phút</td><td>45</td></tr><tr><td><strong>Sprechen</strong></td><td>Teil 1 · Einander kennenlernen: giới thiệu bản thân, hỏi–đáp với đối tác</td><td>—</td><td>~3 phút</td><td>15</td></tr><tr><td></td><td>Teil 2 · Über ein Thema sprechen: mỗi người một phiếu quan điểm, trình bày và thảo luận</td><td>—</td><td>~6 phút</td><td>30</td></tr><tr><td></td><td>Teil 3 · Gemeinsam etwas planen: cùng đối tác lên kế hoạch một việc</td><td>—</td><td>~6 phút</td><td>30</td></tr></tbody></table></div>
+<p>Cách đọc trọng số: <strong class="de">Hören và Lesen nặng nhất (25% mỗi phần)</strong><button class="spk" type="button" data-say="Hören và Lesen nặng nhất (25% mỗi phần)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>, Schreiben 15%, Sprachbausteine chỉ 10% — đừng dồn thời gian ôn ngữ pháp rời trong khi đọc–nghe chiếm nửa bài. Trong phần nói, <strong>Teil 2 và 3 nặng gấp đôi Teil 1</strong>: telc đo khả năng thảo luận và đàm phán, không chỉ giới thiệu bản thân.</p>
+<h4>Phân bổ 90 phút đầu (Lesen + Sprachbausteine)</h4>
+<p>Hai phần này <strong>dùng chung một khối 90 phút, không nghỉ giữa</strong> — không ai phân giờ hộ. Tỷ lệ luyện tập an toàn:</p>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Phút</th><th>Mục tiêu</th></tr></thead><tbody><tr><td>Lesen Teil 1</td><td>~15</td><td>nắm ý chính, không sa chi tiết</td></tr><tr><td>Lesen Teil 2</td><td>~20</td><td>đọc kỹ, loại trừ đáp án</td></tr><tr><td>Lesen Teil 3</td><td>~25</td><td>quét nhu cầu, ghép thông tin</td></tr><tr><td>Sprachbausteine 1–2</td><td>~25</td><td>cấu trúc trước, nghĩa sau</td></tr><tr><td>Kiểm tra + chuyển đáp án</td><td>~5</td><td>không để ô trống, không tô nhầm dòng</td></tr></tbody></table></div>
+<p>Khi đề khó bất thường: ưu tiên làm hết tất cả câu thay vì giữ cứng giờ từng Teil. Không có câu nào bị trừ điểm vì sai — <strong>không bao giờ để trống</strong>.</p>
+<h4>Quy tắc Antwortbogen S30 — đáp án đúng ghi sai chỗ vẫn mất điểm</h4>
+<ul><li>Trang đáp án của khối Lesen/Sprachbausteine <strong>được thu sau 90 phút</strong>; trang nghe thu sau Hören; bài viết thu sau 30 phút. <strong>Không đợi đến phút 150 mới chuyển đáp án.</strong></li><li>Phần nghe: ô <strong>PLUS (+)</strong> nghĩa là <em>richtig</em>, ô <strong>MINUS (−)</strong> nghĩa là <em>falsch</em>.</li><li>Câu chưa chắc: đánh dấu trong đề nhưng <strong>vẫn tô một đáp án tạm</strong> trên phiếu.</li><li>Schreiben: viết bài hoàn chỉnh <strong>lên Antwortbogen</strong>, không phải giấy nháp. Chữ tay phải đủ rõ để người chấm đọc được.</li><li>Bản thật của phiếu ở tr. 22–27 của Übungstest, hướng dẫn tô ở tr. 28 — in ra luyện trước ngày thi thử.</li></ul>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Diễn biến</th><th>Điểm cần nhớ</th></tr></thead><tbody><tr><td>Viết — 90'</td><td>Làm Lesen 3 Teil + Sprachbausteine 2 Teil trong một khối, không nghỉ</td><td>Tự phân giờ; thu trang đáp án khi hết 90'</td></tr><tr><td>Viết — ~30'</td><td>Hören: audio chạy <strong>liền một lần</strong>, không dừng giữa chừng</td><td>Teil 1 chỉ nghe một lượt — quyết định ngay rồi đi tiếp</td></tr><tr><td>Viết — 30'</td><td>Schreiben: viết tay một email lên phiếu</td><td>Đủ 4 Leitpunkte + Betreff + lời chào/kết đúng mức</td></tr><tr><td>Chuẩn bị nói — 20'</td><td>Nhận Aufgabenblätter, chuẩn bị trong phòng riêng</td><td>Không từ điển, không điện thoại, không trao đổi; chỉ ghi chú lên giấy được trung tâm <strong>đóng dấu</strong></td></tr><tr><td>Nói — ~15'</td><td>Thi theo cặp với một thí sinh khác, hai giám khảo quan sát</td><td>Đây là hội thoại: hỏi–đáp, phản hồi, thỏa thuận — không phải độc thoại</td></tr></tbody></table></div>
+<p>Phần khách quan chấm theo Lösungsschlüssel. Hai phần tự luận chấm theo rubric công khai trong Übungstest — người dạy nên đọc bản gốc một lần.</p>
+<p><strong>Schreiben</strong> (rubric tr. 36–38): hai giám khảo được cấp phép chấm độc lập theo 3 tiêu chí, mỗi tiêu chí A/B/C/D = 5/3/1/0 điểm thô; tổng tối đa 15 ×3 = <strong>45 điểm</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Tiêu chí</th><th>Hỏi gì</th><th>Mất điểm khi</th></tr></thead><tbody><tr><td>I · Aufgabenbewältigung<button class="spk" type="button" data-say="I · Aufgabenbewältigung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Đủ 4 Leitpunkte chưa? (A = 4 ý, B = 3, C = 2, D = 0–1)</td><td>Thiếu ý, lạc đề; <em>Thema verfehlt</em> → cả 3 tiêu chí về D</td></tr><tr><td>II · Kommunikative Gestaltung</td><td>Đúng loại email, đúng người nhận, mở–thân–kết mạch rõ?</td><td>Lẫn du/Sie, ý rời rạc, thiếu Betreff/lời chào</td></tr><tr><td>III · Formale Richtigkeit</td><td>Lỗi có cản trở việc hiểu không?</td><td>Lỗi vị trí động từ, cách, hòa hợp chủ–vị ở chỗ trung tâm</td></tr></tbody></table></div>
+<p><strong>Sprechen</strong> (rubric tr. 34–35): chấm theo 4 tiêu chí — Ausdrucksfähigkeit, Aufgabenbewältigung, Formale Richtigkeit, Aussprache und Intonation. Teil 1 tối đa 15, Teil 2 và 3 mỗi phần 30.</p>
+<p>Chi tiết rubric đơn giản hóa để tự chấm nằm ở file 03 (viết) và 04 (nói).</p>
+<p>Sách này dạy format và chiến lược; bài đúng format nhiều nhất nằm ở tài liệu gốc. Chuẩn bị ngay từ tuần đầu:</p>
+<div class="tbl"><table><thead><tr><th>Vật liệu</th><th>Mức</th><th>Lấy ở đâu</th></tr></thead><tbody><tr><td>Gói telc Übungstest (PDF + MP3), miễn phí</td><td><strong>Bắt buộc</strong></td><td>https://www.telc.net/fileadmin/user_upload/mock_exams/Deutsch/telc_deutsch_b1.zip — mở `telc_deutsch_b1_zd_uebungstest_1.pdf`</td></tr><tr><td>Khóa DW <em>Deine Deutschprüfung B1 — telc Deutsch B1</em>, miễn phí</td><td><strong>Bắt buộc</strong></td><td>https://learngerman.dw.com/de/telc-deutsch-b1-zertifikat-deutsch/c-74939169</td></tr><tr><td>DW Checkliste für den Prüfungstag (PDF, in được)</td><td>Khuyến nghị</td><td>https://static.dw.com/downloads/73949062/deine-deutschpruefung-b1-telc-deutsch-b1-checkliste-pruefungstag%20.pdf</td></tr><tr><td>Một sách luyện in (telc Prüfungstraining, Klett Mit Erfolg, Hueber Prüfung Express)</td><td>Khuyến nghị — nguồn Đề B</td><td>Tra trên trang telc/Klett/Hueber — xem file 07</td></tr><tr><td>Bút chì B2, tẩy, gọt bút, đồng hồ bấm giờ, giấy A4 trắng</td><td>Bắt buộc cho thi thử</td><td>Đúng danh mục trong checklist DW</td></tr></tbody></table></div>
+<p>Bản đồ file Übungstest (dùng <strong>số trang in</strong> ở góc đề; trang in N = trang N+2 của file PDF):</p>
+<div class="tbl"><table><thead><tr><th>Trang in</th><th>Nội dung</th></tr></thead><tbody><tr><td>5</td><td>Tổng quan format</td></tr><tr><td>6–16</td><td>Đề: Lesen (6–11) · Sprachbausteine (12–13) · Hören (14–16)</td></tr><tr><td>17</td><td>Schreiben</td></tr><tr><td>18–21</td><td>Sprechen (Teil 1: 18 · Teil 2 vai A: 19, vai B: 20 · Teil 3: 21)</td></tr><tr><td>22–27</td><td>Antwortbogen S30 mẫu</td></tr><tr><td>28–40</td><td>Hướng dẫn tổ chức và chấm (rubric nói 34–35, rubric viết 36–38, điểm/Noten/thi lại 39–40)</td></tr><tr><td>41</td><td>Lösungsschlüssel<button class="spk" type="button" data-say="Lösungsschlüssel" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>42–43</td><td>Hörtexte (transcript phần nghe)</td></tr></tbody></table></div>
+<p>File MP3 (~25 phút) chạy liền cả ba Teil nghe: mốc gần đúng ~0:00 Teil 1, ~6:30 Teil 2, ~15:00 Teil 3.</p>
+<p>Nguyên tắc xuyên suốt sách: <strong>luôn giữ hai đề hoàn chỉnh chưa dùng để học từng phần</strong> — vì điểm làm trên đề đã nhớ không phải điểm đo.</p>
+<ul><li><strong>Đề A</strong> = Übungstest chính thức trong gói ZIP → thi thử lần 1.</li><li><strong>Đề B</strong> = một Modelltest hoàn chỉnh trong sách luyện trả phí → thi thử lần 2 (không có sách: ghép năm bài <em>Unser Test für dich</em> của DW).</li><li>Trong giai đoạn luyện từng dạng, chỉ <strong>mở đề để xem</strong> format, số câu, phiếu, rubric — chưa làm. Luyện bằng bài DW và bài tự soạn trong sách này.</li></ul>
+<p>Kỳ thi thử mô phỏng 1:1: phần viết đủ 150 phút liên tục (không điện thoại, không từ điển, audio không dừng), phần nói 20 phút chuẩn bị + ~15 phút ghi âm. Quy trình chi tiết và phiếu ghi điểm ở file 06–07.</p>
+<ul><li><strong>Đỗ không cần hoàn hảo.</strong> 60% mỗi phần nghĩa là được sai tới 40%. Mục tiêu luyện là ổn định trên ngưỡng ở hai lần thi thử, không phải tuyệt đối.</li><li><strong>Đề kiểm tra mục tiêu đọc/nghe, không phải dịch.</strong> Teil 1 hỏi ý chính, Teil 2 hỏi chi tiết, Teil 3 hỏi thông tin chọn lọc — ai dịch từng chữ sẽ hết giờ.</li><li><strong>Viết/nói chấm theo nhiệm vụ.</strong> Một email bình thường đủ 4 ý đúng register ăn điểm hơn bài văn hay mà thiếu Leitpunkt. Trong nói, im lặng và độc thoại mất điểm; hỏi lại, phản hồi, thỏa thuận được điểm.</li><li><strong>Điểm mô phỏng không phải điểm telc.</strong> Người dạy B2 không phải giám khảo được cấp phép — phiếu điểm mock dùng để phát hiện lỗi và quyết định đăng ký, không hứa kết quả chính thức.</li><li><strong>Không có nguồn nào biết trước đề thật.</strong> Sách này và các nguồn trên luyện đúng format — mọi bài tập trong file 01–06 là <em>bài luyện theo format, không phải đề thật</em>.</li></ul>
+<p>Luyện thi chỉ hiệu quả khi nền đã đủ. Trước tuần luyện đầu, kiểm tra nhanh các điểm ngữ pháp đề hay chạm — yếu điểm nào quay lại Sách 1 đúng bài đó:</p>
+<div class="tbl"><table><thead><tr><th>Đề hay kiểm tra</th><th>Ôn ở Grammatik</th></tr></thead><tbody><tr><td>Ba cách, cách sau giới từ</td><td>Bài 13, 19–21, 27</td></tr><tr><td>Vị trí động từ, khung câu</td><td>Bài 06, 18, 30</td></tr><tr><td>Từ nối và trật tự vế</td><td>Bài 29, 34–35, 65, 67</td></tr><tr><td>Thì quá khứ dùng trong thư/bài kể</td><td>Bài 22–23, 31–32, 53</td></tr><tr><td>Konjunktiv II lịch sự (email bán trang trọng, đề xuất)</td><td>Bài 47, 56</td></tr><tr><td>Passiv, Relativsätze, đuôi tính từ</td><td>Bài 58–59, 63–64, 36–37</td></tr><tr><td>Động từ/tính từ + giới từ cố định</td><td>Bài 43</td></tr></tbody></table></div>
+<p>Lộ trình của sách: file <strong>01–04</strong> đi từng kỹ năng (format → chiến lược → bài luyện có giải thích), file <strong>05</strong> Sprachbausteine nâng độ khó B1 (học viên đã quen format này qua các bài ôn trong Sách 1), file <strong>06</strong> một bộ luyện tổng rút gọn, file <strong>07</strong> kế hoạch 4 tuần cuối ghép với Sách 1–2. Mỗi phần có thẻ “cho người dạy” — đọc trước buổi dạy tương ứng.</p>
+<ul><li>☐ Hai lần thi thử đều đạt ≥135/225 viết và ≥45/75 nói (trượt cùng một phần hai lần → chưa đăng ký vội).</li><li>☐ Đã hỏi trung tâm: hình thức thi (giấy/digital/hybrid), ngày, lệ phí, thủ tục thi lại từng phần.</li><li>☐ Đã in và tô thử Antwortbogen S30 ít nhất một lần.</li><li>☐ Đã luyện nói với ít nhất một người học Đức khác ngoài người dạy (thi thật theo cặp với người lạ).</li><li>☐ Đồ ngày thi theo checklist DW: giấy tờ tùy thân, bút chì B2, tẩy, gọt bút.</li></ul></div><div class="section-label">✏️ Bài tập</div>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

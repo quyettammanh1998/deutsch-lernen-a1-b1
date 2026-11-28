@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 06 · Arbeit und Beruf — công việc, nghề nghiệp và xin việc</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="chu-de-05-suc-khoe-bac-si.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Chủ đề 06 · Arbeit und Beruf — công việc, nghề nghiệp và xin việc</span>
+    <a class="navbtn nav-next" href="chu-de-07-hoc-tap-truong-khoa-hoc.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Chủ đề 06 · Arbeit und Beruf — công việc, nghề nghiệp và xin việc</h1>
+    <p class="intro">Nói về nghề khi làm quen, đọc tin tuyển dụng, gọi điện hỏi vị trí, phỏng vấn xin việc, viết email cho công ty — chủ đề xuất hiện trong cả ba phần thi nói–viết–đọc của telc B1 và trong mọi cuộc small talk ở Đức.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> A1–B1 · <strong>Ngữ pháp hay gặp trong chủ đề:</strong> động từ + giới từ cố định (Bài 43) · động từ phản thân (Bài 33, 42) · seit, vor + Dativ (Bài 52) · Konjunktiv II lịch sự (Bài 47) · um … zu, damit (Bài 65) · als, wenn, nachdem, bevor (Bài 54)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Nghề nghiệp và nơi làm việc<ul><li>Beruf, Arbeit, Job; Firma, Büro, Abteilung</li><li>Chef, Kollege, Mitarbeiter; Feierabend, Schicht, Pause</li></ul></li><li>Điều kiện làm việc<ul><li>Vertrag, Gehalt, Arbeitszeit, Urlaub, Überstunden</li><li>Teilzeit/Vollzeit, Homeoffice, Kündigung</li></ul></li><li>Tìm việc và ứng tuyển<ul><li>Stelle, Anzeige, Bewerbung, Lebenslauf, Zeugnis</li><li>Vorstellungsgespräch, Erfahrung, Stärke, Zusage/Absage</li></ul></li><li>Học nghề và phát triển<ul><li>Ausbildung, Praktikum, Studium, Abschluss</li><li>Weiterbildung, Kurs, Zertifikat, Karriere</li></ul></li><li>Các nghề thông dụng<ul><li>Verkäufer/-in, Koch/Köchin, Lehrer/-in… (nam -er/-eur, nữ -in)</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><p>Khoảng 70 từ chọn lọc theo tần suất trong telc B1 — danh từ kèm mạo từ và số nhiều, động từ bất quy tắc kèm dạng chia; mục (B1) là từ chỉ có trong danh sách B1.</p>
+<h4>1.1 Nghề nghiệp và nơi làm việc — Beruf und Arbeitsplatz</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>die Arbeit, -en</td><td>công việc</td><td><strong>Die Arbeit beginnt um acht Uhr.</strong> — Công việc bắt đầu 8 giờ.</td></tr><tr><td>arbeiten (hat gearbeitet)</td><td>làm việc</td><td><strong class="de">Wo arbeiten Sie?</strong><button class="spk" type="button" data-say="Wo arbeiten Sie?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh/chị làm ở đâu?</td></tr><tr><td>der Beruf, -e</td><td>nghề nghiệp</td><td><strong class="de">Was ist Ihr Beruf?</strong><button class="spk" type="button" data-say="Was ist Ihr Beruf?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nghề của anh/chị là gì?</td></tr><tr><td>der Job, -s</td><td>việc (thân mật)</td><td><strong class="de">Er sucht einen neuen Job.</strong><button class="spk" type="button" data-say="Er sucht einen neuen Job." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy tìm việc mới.</td></tr><tr><td>die Firma, -en</td><td>công ty</td><td><strong class="de">Die Firma hat 50 Mitarbeiter.</strong><button class="spk" type="button" data-say="Die Firma hat 50 Mitarbeiter." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Công ty có 50 nhân viên.</td></tr><tr><td>der Betrieb, -e (B1)</td><td>xí nghiệp</td><td><strong>Der Betrieb sucht neue Azubis.</strong> — Xí nghiệp tìm học viên nghề.</td></tr><tr><td>das Büro, -s<button class="spk" type="button" data-say="das Büro, -s" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>văn phòng</td><td><strong class="de">Im Büro sprechen alle Deutsch.</strong><button class="spk" type="button" data-say="Im Büro sprechen alle Deutsch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ở văn phòng ai cũng nói tiếng Đức.</td></tr><tr><td>die Abteilung, -en (B1)</td><td>phòng ban</td><td><strong class="de">Sie arbeitet in einer anderen Abteilung.</strong><button class="spk" type="button" data-say="Sie arbeitet in einer anderen Abteilung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy làm phòng khác.</td></tr><tr><td>der Arbeitsplatz, -¨e</td><td>chỗ làm việc</td><td><strong class="de">Mein Arbeitsplatz ist im dritten Stock.</strong><button class="spk" type="button" data-say="Mein Arbeitsplatz ist im dritten Stock." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chỗ tôi ở tầng ba.</td></tr><tr><td>der Chef, -s / die Chefin, -nen<button class="spk" type="button" data-say="der Chef, -s / die Chefin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sếp</td><td><strong class="de">Unsere Chefin ist sehr nett.</strong><button class="spk" type="button" data-say="Unsere Chefin ist sehr nett." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Sếp nữ rất dễ thương.</td></tr><tr><td>der Kollege, -n / die Kollegin, -nen<button class="spk" type="button" data-say="der Kollege, -n / die Kollegin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đồng nghiệp</td><td><strong>Meine Kollegin hilft mir oft.</strong> — Đồng nghiệp hay giúp tôi. (N-Dekl.)</td></tr><tr><td>der Mitarbeiter, - / die Mitarbeiterin, -nen<button class="spk" type="button" data-say="der Mitarbeiter, - / die Mitarbeiterin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhân viên</td><td><strong class="de">Die Mitarbeiter sind freundlich.</strong><button class="spk" type="button" data-say="Die Mitarbeiter sind freundlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nhân viên thân thiện.</td></tr><tr><td>der/die Angestellte, -n (B1)<button class="spk" type="button" data-say="der/die Angestellte, -n (B1)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhân viên (văn phòng, công chức)</td><td><strong class="de">Er ist Angestellter bei einer Bank.</strong><button class="spk" type="button" data-say="Er ist Angestellter bei einer Bank." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy là nhân viên ngân hàng.</td></tr><tr><td>der Feierabend, -e</td><td>giờ tan làm</td><td><strong class="de">Wann hast du Feierabend?</strong><button class="spk" type="button" data-say="Wann hast du Feierabend?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Mấy giờ bạn tan làm?</td></tr><tr><td>die Schicht, -en</td><td>ca làm việc</td><td><strong class="de">Die Schicht war anstrengend.</strong><button class="spk" type="button" data-say="Die Schicht war anstrengend." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ca làm vất vả.</td></tr><tr><td>pünktlich<button class="spk" type="button" data-say="pünktlich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đúng giờ</td><td><strong class="de">Bitte kommen Sie pünktlich.</strong><button class="spk" type="button" data-say="Bitte kommen Sie pünktlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đến đúng giờ nhé.</td></tr><tr><td>arbeitslos</td><td>thất nghiệp</td><td><strong class="de">Er ist seit einem Jahr arbeitslos.</strong><button class="spk" type="button" data-say="Er ist seit einem Jahr arbeitslos." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy thất nghiệp một năm rồi.</td></tr></tbody></table></div>
+<h4>1.2 Điều kiện và hợp đồng — Vertrag und Arbeitszeit</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>der (Arbeits)vertrag, -¨e</td><td>hợp đồng (lao động)</td><td><strong class="de">Der Vertrag läuft zwei Jahre.</strong><button class="spk" type="button" data-say="Der Vertrag läuft zwei Jahre." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hợp đồng có hạn hai năm.</td></tr><tr><td>das Gehalt, -¨er<button class="spk" type="button" data-say="das Gehalt, -¨er" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>lương</td><td><strong class="de">Das Gehalt kommt am Monatsende.</strong><button class="spk" type="button" data-say="Das Gehalt kommt am Monatsende." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Lương về cuối tháng.</td></tr><tr><td>verdienen (hat verdient)</td><td>kiếm (tiền)</td><td><strong class="de">Sie verdient gut in ihrem Job.</strong><button class="spk" type="button" data-say="Sie verdient gut in ihrem Job." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy kiếm được nhiều.</td></tr><tr><td>die Arbeitszeit, -en</td><td>giờ làm việc</td><td><strong>Meine Arbeitszeit ist flexibel.</strong> — Giờ làm của tôi linh hoạt.</td></tr><tr><td>die Teilzeit (Sg.) / die Vollzeit (Sg.)<button class="spk" type="button" data-say="die Teilzeit (Sg.) / die Vollzeit (Sg.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bán / toàn thời gian</td><td><strong class="de">Ich arbeite in Teilzeit, 20 Stunden pro Woche.</strong><button class="spk" type="button" data-say="Ich arbeite in Teilzeit, 20 Stunden pro Woche." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi làm bán thời gian.</td></tr><tr><td>die Überstunden (Pl.)<button class="spk" type="button" data-say="die Überstunden (Pl.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>giờ làm thêm</td><td><strong class="de">Wir machen viele Überstunden.</strong><button class="spk" type="button" data-say="Wir machen viele Überstunden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi làm thêm nhiều.</td></tr><tr><td>der Urlaub, -e</td><td>phép nghỉ</td><td><strong class="de">Ich habe 25 Tage Urlaub im Jahr.</strong><button class="spk" type="button" data-say="Ich habe 25 Tage Urlaub im Jahr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi có 25 ngày phép một năm.</td></tr><tr><td>die Kündigung, -en<button class="spk" type="button" data-say="die Kündigung, -en" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đơn/thông báo nghỉ việc</td><td><strong class="de">Die Kündigung kam gestern an.</strong><button class="spk" type="button" data-say="Die Kündigung kam gestern an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đơn nghỉ việc đến hôm qua.</td></tr><tr><td>kündigen (hat gekündigt)<button class="spk" type="button" data-say="kündigen (hat gekündigt)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nghỉ việc, chấm dứt HĐ</td><td><strong class="de">Er hat letzte Woche gekündigt.</strong><button class="spk" type="button" data-say="Er hat letzte Woche gekündigt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tuần trước anh ấy nghỉ việc.</td></tr><tr><td>der Stress (Sg.)</td><td>căng thẳng</td><td><strong class="de">Ich habe bei der Arbeit viel Stress.</strong><button class="spk" type="button" data-say="Ich habe bei der Arbeit viel Stress." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Việc nhiều áp lực.</td></tr><tr><td>anstrengend</td><td>vất vả, mệt</td><td><strong class="de">Der Tag war anstrengend.</strong><button class="spk" type="button" data-say="Der Tag war anstrengend." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôm nay mệt.</td></tr><tr><td>verantwortlich (B1)</td><td>chịu trách nhiệm</td><td><strong class="de">Sie ist für das Projekt verantwortlich.</strong><button class="spk" type="button" data-say="Sie ist für das Projekt verantwortlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy phụ trách dự án.</td></tr></tbody></table></div>
+<h4>1.3 Tìm việc và ứng tuyển — Jobsuche und Bewerbung</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>die Stelle, -n</td><td>vị trí việc làm</td><td><strong class="de">Die Stelle ist noch frei.</strong><button class="spk" type="button" data-say="Die Stelle ist noch frei." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Vị trí còn trống.</td></tr><tr><td>die (Stellen)anzeige, -n</td><td>tin tuyển dụng</td><td><strong>Ich lese jeden Tag Stellenanzeigen.</strong> — Tôi đọc tin tuyển mỗi ngày.</td></tr><tr><td>die Bewerbung, -en</td><td>đơn ứng tuyển</td><td><strong class="de">Die Bewerbung geht heute ab.</strong><button class="spk" type="button" data-say="Die Bewerbung geht heute ab." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôm nay gửi đơn.</td></tr><tr><td>sich bewerben um + Akk. (bewirbt sich, bewarb sich, hat sich beworben)</td><td>ứng tuyển</td><td><strong class="de">Er bewirbt sich um die Stelle.</strong><button class="spk" type="button" data-say="Er bewirbt sich um die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy ứng tuyển vị trí đó.</td></tr><tr><td>der Lebenslauf, -¨e</td><td>sơ yếu lý lịch</td><td><strong class="de">Der Lebenslauf ist eine Seite lang.</strong><button class="spk" type="button" data-say="Der Lebenslauf ist eine Seite lang." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — CV dài một trang.</td></tr><tr><td>das Vorstellungsgespräch, -e<button class="spk" type="button" data-say="das Vorstellungsgespräch, -e" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>buổi phỏng vấn</td><td><strong class="de">Das Vorstellungsgespräch ist am Dienstag.</strong><button class="spk" type="button" data-say="Das Vorstellungsgespräch ist am Dienstag." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Phỏng vấn thứ Ba.</td></tr><tr><td>sich vorstellen (hat sich vorgestellt)</td><td>tự giới thiệu</td><td><strong class="de">Darf ich mich vorstellen?</strong><button class="spk" type="button" data-say="Darf ich mich vorstellen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cho tôi giới thiệu.</td></tr><tr><td>die Erfahrung, -en</td><td>kinh nghiệm</td><td><strong>Ich habe zehn Jahre Erfahrung.</strong> — Tôi có 10 năm kinh nghiệm.</td></tr><tr><td>die Qualifikation, -en (B1)</td><td>trình độ chuyên môn</td><td><strong class="de">Für die Stelle braucht man diese Qualifikation.</strong><button class="spk" type="button" data-say="Für die Stelle braucht man diese Qualifikation." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Vị trí cần trình độ này.</td></tr><tr><td>die Kenntnisse (Pl.)</td><td>kiến thức</td><td><strong>Gute Deutschkenntnisse sind wichtig.</strong> — Tiếng Đức tốt rất quan trọng.</td></tr><tr><td>die Stärke, -n / die Schwäche, -n<button class="spk" type="button" data-say="die Stärke, -n / die Schwäche, -n" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>điểm mạnh / điểm yếu</td><td><strong class="de">Was sind Ihre Stärken?</strong><button class="spk" type="button" data-say="Was sind Ihre Stärken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Điểm mạnh của anh/chị?</td></tr><tr><td>die Zusage, -n / die Absage, -n<button class="spk" type="button" data-say="die Zusage, -n / die Absage, -n" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chấp nhận / từ chối</td><td><strong class="de">Ich habe eine Zusage bekommen!</strong><button class="spk" type="button" data-say="Ich habe eine Zusage bekommen!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi được nhận rồi!</td></tr></tbody></table></div>
+<h4>1.4 Học nghề và phát triển — Ausbildung und Weiterbildung</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>die Ausbildung, -en</td><td>đào tạo nghề</td><td><strong class="de">Er macht eine Ausbildung zum Koch.</strong><button class="spk" type="button" data-say="Er macht eine Ausbildung zum Koch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy học nghề bếp.</td></tr><tr><td>der/die Auszubildende, -n · der Azubi, -s<button class="spk" type="button" data-say="der/die Auszubildende, -n · der Azubi, -s" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>học viên nghề</td><td><strong class="de">Die Azubis lernen im Betrieb.</strong><button class="spk" type="button" data-say="Die Azubis lernen im Betrieb." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Học viên học tại xí nghiệp.</td></tr><tr><td>das Praktikum, Praktika</td><td>thực tập</td><td><strong>Das Praktikum dauert drei Monate.</strong> — Thực tập ba tháng.</td></tr><tr><td>der Abschluss, -¨e</td><td>tấm bằng, tốt nghiệp</td><td><strong class="de">Nach dem Abschluss suchte ich Arbeit.</strong><button class="spk" type="button" data-say="Nach dem Abschluss suchte ich Arbeit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tốt nghiệp xong tôi tìm việc.</td></tr><tr><td>die Weiterbildung, -en (B1)</td><td>học nâng cao</td><td><strong>Die Weiterbildung dauert sechs Monate.</strong> — Khóa nâng cao sáu tháng.</td></tr><tr><td>die Umschulung, -en (B1)</td><td>đào tạo lại nghề khác</td><td><strong class="de">Er macht eine Umschulung zum Koch.</strong><button class="spk" type="button" data-say="Er macht eine Umschulung zum Koch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy học chuyển nghề bếp.</td></tr><tr><td>der Kurs, -e</td><td>khóa học</td><td><strong class="de">Der Kurs beginnt im September.</strong><button class="spk" type="button" data-say="Der Kurs beginnt im September." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khóa học bắt đầu tháng 9.</td></tr><tr><td>das Zertifikat, -e</td><td>chứng chỉ</td><td><strong class="de">Ich brauche ein B1-Zertifikat.</strong><button class="spk" type="button" data-say="Ich brauche ein B1-Zertifikat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi cần chứng chỉ B1.</td></tr><tr><td>sich anmelden (hat sich angemeldet)</td><td>đăng ký</td><td><strong class="de">Ich melde mich für den Kurs an.</strong><button class="spk" type="button" data-say="Ich melde mich für den Kurs an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đăng ký khóa học.</td></tr><tr><td>das Ziel, -e</td><td>mục tiêu</td><td><strong class="de">Mein Ziel ist ein Job im Büro.</strong><button class="spk" type="button" data-say="Mein Ziel ist ein Job im Büro." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Mục tiêu của tôi là việc văn phòng.</td></tr><tr><td>die Karriere, -n (B1)</td><td>sự nghiệp</td><td><strong class="de">Sie möchte Karriere machen.</strong><button class="spk" type="button" data-say="Sie möchte Karriere machen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy muốn thăng tiến.</td></tr><tr><td>selbstständig<button class="spk" type="button" data-say="selbstständig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>làm tự do</td><td><strong class="de">Er ist seit zwei Jahren selbstständig.</strong><button class="spk" type="button" data-say="Er ist seit zwei Jahren selbstständig." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy làm tự do hai năm.</td></tr><tr><td>sich weiterentwickeln (hat sich weiterentwickelt, B1)</td><td>phát triển (bản thân)</td><td><strong class="de">Ich möchte mich beruflich weiterentwickeln.</strong><button class="spk" type="button" data-say="Ich möchte mich beruflich weiterentwickeln." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi muốn phát triển nghề.</td></tr></tbody></table></div>
+<h4>1.5 Các nghề thông dụng — Berufe</h4>
+<p>Nghề nam thường kết thúc <strong>-er/-eur</strong>; dạng nữ thêm <strong>-in</strong>. Sau <strong class="de">sein/werden</strong><button class="spk" type="button" data-say="sein/werden" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> hoặc <strong>als</strong>, nghề đứng <strong>không mạo từ</strong>: <em>Ich bin Verkäuferin. / Ich arbeite als Köchin.</em></p>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>der Verkäufer, - / die Verkäuferin, -nen<button class="spk" type="button" data-say="der Verkäufer, - / die Verkäuferin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhân viên bán hàng</td><td><strong class="de">Ich arbeite als Verkäuferin.</strong><button class="spk" type="button" data-say="Ich arbeite als Verkäuferin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi làm bán hàng.</td></tr><tr><td>der Koch, -¨e / die Köchin, -nen<button class="spk" type="button" data-say="der Koch, -¨e / die Köchin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đầu bếp</td><td><strong class="de">Der Koch arbeitet im Restaurant.</strong><button class="spk" type="button" data-say="Der Koch arbeitet im Restaurant." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đầu bếp làm nhà hàng.</td></tr><tr><td>der Kellner, - / die Kellnerin, -nen<button class="spk" type="button" data-say="der Kellner, - / die Kellnerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bồi bàn</td><td><strong class="de">Die Kellnerin bringt den Kaffee.</strong><button class="spk" type="button" data-say="Die Kellnerin bringt den Kaffee." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Nhân viên mang cà phê.</td></tr><tr><td>der Lehrer, - / die Lehrerin, -nen<button class="spk" type="button" data-say="der Lehrer, - / die Lehrerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>giáo viên</td><td><strong class="de">Meine Lehrerin kommt aus Hanoi.</strong><button class="spk" type="button" data-say="Meine Lehrerin kommt aus Hanoi." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô giáo tôi người Hà Nội.</td></tr><tr><td>der Krankenpfleger, - / die Krankenschwester, -n<button class="spk" type="button" data-say="der Krankenpfleger, - / die Krankenschwester, -n" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>(nam) điều dưỡng / y tá</td><td><strong class="de">Der Krankenpfleger arbeitet im Krankenhaus.</strong><button class="spk" type="button" data-say="Der Krankenpfleger arbeitet im Krankenhaus." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Điều dưỡng làm viện.</td></tr><tr><td>der Mechaniker, - / die Mechanikerin, -nen<button class="spk" type="button" data-say="der Mechaniker, - / die Mechanikerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thợ cơ khí</td><td><strong class="de">Der Mechaniker repariert das Auto.</strong><button class="spk" type="button" data-say="Der Mechaniker repariert das Auto." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Thợ sửa xe.</td></tr><tr><td>der Busfahrer, - / die Busfahrerin, -nen<button class="spk" type="button" data-say="der Busfahrer, - / die Busfahrerin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tài xế buýt</td><td><strong>Der Busfahrer wartet.</strong> — Tài xế chờ.</td></tr><tr><td>der Friseur, -e / die Friseurin, -nen<button class="spk" type="button" data-say="der Friseur, -e / die Friseurin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thợ cắt tóc</td><td><strong class="de">Die Friseurin schneidet mir die Haare.</strong><button class="spk" type="button" data-say="Die Friseurin schneidet mir die Haare." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Thợ cắt tóc cho tôi.</td></tr><tr><td>der Ingenieur, -e / die Ingenieurin, -nen<button class="spk" type="button" data-say="der Ingenieur, -e / die Ingenieurin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kỹ sư</td><td><strong class="de">Er ist Ingenieur bei Siemens.</strong><button class="spk" type="button" data-say="Er ist Ingenieur bei Siemens." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy là kỹ sư Siemens.</td></tr><tr><td>der Programmierer, - / die Programmiererin, -nen<button class="spk" type="button" data-say="der Programmierer, - / die Programmiererin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>lập trình viên</td><td><strong class="de">Die Programmiererin arbeitet im Homeoffice.</strong><button class="spk" type="button" data-say="Die Programmiererin arbeitet im Homeoffice." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Lập trình viên làm ở nhà.</td></tr><tr><td>der Sekretär, -e / die Sekretärin, -nen<button class="spk" type="button" data-say="der Sekretär, -e / die Sekretärin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thư ký</td><td><strong class="de">Die Sekretärin macht Termine.</strong><button class="spk" type="button" data-say="Die Sekretärin macht Termine." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Thư ký đặt lịch.</td></tr><tr><td>der Polizist, -en / die Polizistin, -nen<button class="spk" type="button" data-say="der Polizist, -en / die Polizistin, -nen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cảnh sát</td><td><strong>Der Polizist hilft uns.</strong> — Cảnh sát giúp chúng tôi. (N-Dekl.)</td></tr></tbody></table></div>
+<p>Cách ôn: làm thẻ từ (mặt Đức kèm der/die/das + số nhiều, mặt Việt), ôn lại vào ngày D+1, D+3, D+7 và D+14. Mỗi lượt ôn chọn ba từ và đặt câu về công việc thật của bạn — ưu tiên mẫu <strong>arbeiten als/bei</strong>, <strong>sich bewerben um</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Was machen Sie beruflich?<button class="spk" type="button" data-say="Was machen Sie beruflich?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị làm nghề gì?</td><td><strong class="de">Was machen Sie beruflich? — Ich bin Köchin.</strong><button class="spk" type="button" data-say="Was machen Sie beruflich? — Ich bin Köchin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi là đầu bếp.</td></tr><tr><td>arbeiten als + nghề</td><td>làm nghề</td><td><strong class="de">Ich arbeite als Verkäuferin.</strong><button class="spk" type="button" data-say="Ich arbeite als Verkäuferin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi làm bán hàng.</td></tr><tr><td>arbeiten bei + công ty</td><td>làm ở (công ty)</td><td><strong class="de">Sie arbeitet bei einer Bank.</strong><button class="spk" type="button" data-say="Sie arbeitet bei einer Bank." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy làm ở ngân hàng.</td></tr><tr><td>arbeiten seit + mốc</td><td>làm từ (thời điểm)</td><td><strong class="de">Er arbeitet seit 2020 hier.</strong><button class="spk" type="button" data-say="Er arbeitet seit 2020 hier." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy làm ở đây từ 2020.</td></tr><tr><td>Überstunden machen<button class="spk" type="button" data-say="Überstunden machen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>làm thêm giờ</td><td><strong class="de">Ich muss heute Überstunden machen.</strong><button class="spk" type="button" data-say="Ich muss heute Überstunden machen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Hôm nay phải tăng ca.</td></tr><tr><td>sich um eine Stelle bewerben</td><td>ứng tuyển vị trí</td><td><strong class="de">Er bewirbt sich um eine neue Stelle.</strong><button class="spk" type="button" data-say="Er bewirbt sich um eine neue Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy ứng tuyển chỗ mới.</td></tr><tr><td>sich für eine Stelle interessieren<button class="spk" type="button" data-say="sich für eine Stelle interessieren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>quan tâm vị trí</td><td><strong class="de">Ich interessiere mich für die Stelle als Koch.</strong><button class="spk" type="button" data-say="Ich interessiere mich für die Stelle als Koch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi quan tâm vị trí bếp.</td></tr><tr><td>sich auf das Gespräch freuen<button class="spk" type="button" data-say="sich auf das Gespräch freuen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mong chờ buổi gặp</td><td><strong class="de">Ich freue mich auf das Gespräch.</strong><button class="spk" type="button" data-say="Ich freue mich auf das Gespräch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi mong chờ buổi trao đổi.</td></tr><tr><td>auf eine Antwort warten<button class="spk" type="button" data-say="auf eine Antwort warten" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chờ hồi âm</td><td><strong class="de">Ich warte noch auf eine Antwort.</strong><button class="spk" type="button" data-say="Ich warte noch auf eine Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi vẫn đang chờ trả lời.</td></tr><tr><td>nach einer Stelle suchen<button class="spk" type="button" data-say="nach einer Stelle suchen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tìm việc</td><td><strong class="de">Sie sucht eine neue Stelle.</strong><button class="spk" type="button" data-say="Sie sucht eine neue Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Cô ấy tìm chỗ mới.</td></tr><tr><td>sich für den Kurs anmelden<button class="spk" type="button" data-say="sich für den Kurs anmelden" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đăng ký khóa học</td><td><strong class="de">Ich melde mich für den Kurs an.</strong><button class="spk" type="button" data-say="Ich melde mich für den Kurs an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đăng ký khóa.</td></tr><tr><td>Erfahrung haben als/in<button class="spk" type="button" data-say="Erfahrung haben als/in" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>có kinh nghiệm</td><td><strong class="de">Ich habe Erfahrung im Verkauf.</strong><button class="spk" type="button" data-say="Ich habe Erfahrung im Verkauf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi có kinh nghiệm bán hàng.</td></tr><tr><td>Stress bei der Arbeit haben<button class="spk" type="button" data-say="Stress bei der Arbeit haben" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>áp lực công việc</td><td><strong class="de">Ich habe bei der Arbeit viel Stress.</strong><button class="spk" type="button" data-say="Ich habe bei der Arbeit viel Stress." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Việc nhiều áp lực.</td></tr><tr><td>sich Sorgen um + Akk. machen</td><td>lo lắng về</td><td><strong>Ich mache mir Sorgen um meine Arbeit.</strong> — Tôi lo về công việc.</td></tr><tr><td>sich bei + Dat. über + Akk. beschweren<button class="spk" type="button" data-say="sich bei + Dat. über + Akk. beschweren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>khiếu nại (với ai/về gì)</td><td><strong class="de">Ich beschwere mich beim Chef über die Arbeitszeit.</strong><button class="spk" type="button" data-say="Ich beschwere mich beim Chef über die Arbeitszeit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi khiếu nại sếp về giờ làm.</td></tr><tr><td>Karriere machen / sich beruflich weiterentwickeln</td><td>thăng tiến / phát triển nghề</td><td><strong class="de">Ich möchte mich weiterentwickeln.</strong><button class="spk" type="button" data-say="Ich möchte mich weiterentwickeln." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi muốn phát triển hơn.</td></tr></tbody></table></div>
+<h4>3.1 Nói về nghề — small talk</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Hỏi nghề</td><td>Was machen Sie beruflich? / Was sind Sie von Beruf?<button class="spk" type="button" data-say="Was machen Sie beruflich? / Was sind Sie von Beruf?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị làm nghề gì?</td></tr><tr><td>Kể nghề</td><td>Ich arbeite als Verkäuferin. / Ich bin Köchin von Beruf.<button class="spk" type="button" data-say="Ich arbeite als Verkäuferin. / Ich bin Köchin von Beruf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi làm bán hàng. / Tôi là đầu bếp.</td></tr><tr><td>Hỏi công ty</td><td>Bei welcher Firma arbeiten Sie?<button class="spk" type="button" data-say="Bei welcher Firma arbeiten Sie?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị làm công ty nào?</td></tr><tr><td>Kể công ty + thời gian</td><td>Ich arbeite seit zwei Jahren bei der Firma …<button class="spk" type="button" data-say="Ich arbeite seit zwei Jahren bei der Firma …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi làm ở công ty … hai năm rồi.</td></tr><tr><td>Hỏi thâm niên</td><td>Wie lange arbeiten Sie schon dort?<button class="spk" type="button" data-say="Wie lange arbeiten Sie schon dort?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị làm ở đó bao lâu rồi?</td></tr><tr><td>Hỏi dạng việc</td><td>Arbeiten Sie in Vollzeit oder Teilzeit?<button class="spk" type="button" data-say="Arbeiten Sie in Vollzeit oder Teilzeit?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị làm toàn hay bán thời gian?</td></tr></tbody></table></div>
+<h4>3.2 Gọi điện hỏi vị trí tuyển</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Mở đầu, nêu lý do</td><td>Ich rufe wegen der Stelle als … an.<button class="spk" type="button" data-say="Ich rufe wegen der Stelle als … an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi gọi về vị trí …</td></tr><tr><td>Hỏi còn trống</td><td>Ist die Stelle noch frei?<button class="spk" type="button" data-say="Ist die Stelle noch frei?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Vị trí đó còn trống không?</td></tr><tr><td>Nêu quan tâm</td><td>Ich interessiere mich für die Stelle.<button class="spk" type="button" data-say="Ich interessiere mich für die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi quan tâm đến vị trí đó.</td></tr><tr><td>Đề xuất giờ rảnh</td><td>Ich hätte am Montag Zeit.<button class="spk" type="button" data-say="Ich hätte am Montag Zeit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Thứ Hai tôi rảnh.</td></tr><tr><td>Hỏi giờ phía kia</td><td>Passt Ihnen Dienstag um 10 Uhr?</td><td>Thứ Ba 10 giờ có tiện không?</td></tr><tr><td>Kết thúc</td><td>Vielen Dank für Ihre Hilfe. Auf Wiederhören.<button class="spk" type="button" data-say="Vielen Dank für Ihre Hilfe. Auf Wiederhören." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cảm ơn nhiều. Hẹn gặp lại.</td></tr></tbody></table></div>
+<h4>3.3 Trong buổi phỏng vấn — das Vorstellungsgespräch</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Mở đầu</td><td>Guten Tag, mein Name ist … / Darf ich mich vorstellen?<button class="spk" type="button" data-say="Guten Tag, mein Name ist … / Darf ich mich vorstellen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chào, tôi là … / Cho tôi tự giới thiệu.</td></tr><tr><td>Hỏi tự thuật</td><td>Erzählen Sie etwas über sich.<button class="spk" type="button" data-say="Erzählen Sie etwas über sich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị kể về mình đi.</td></tr><tr><td>Kể kinh nghiệm</td><td>Ich habe drei Jahre Erfahrung als …</td><td>Tôi có ba năm kinh nghiệm làm …</td></tr><tr><td>Hỏi động lực</td><td>Warum interessieren Sie sich für diese Stelle?<button class="spk" type="button" data-say="Warum interessieren Sie sich für diese Stelle?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Sao anh/chị quan tâm vị trí này?</td></tr><tr><td>Trả lời động lực</td><td>Ich interessiere mich für diese Stelle, weil …<button class="spk" type="button" data-say="Ich interessiere mich für diese Stelle, weil …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi quan tâm vì …</td></tr><tr><td>Hỏi điểm mạnh</td><td>Was sind Ihre Stärken?<button class="spk" type="button" data-say="Was sind Ihre Stärken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Điểm mạnh của anh/chị là gì?</td></tr><tr><td>Nêu điểm mạnh</td><td>Ich bin pünktlich und arbeite gern im Team.<button class="spk" type="button" data-say="Ich bin pünktlich und arbeite gern im Team." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi đúng giờ và thích làm nhóm.</td></tr><tr><td>Hỏi lại — giờ làm và tăng ca</td><td>Wann fängt die Arbeit an? / Wie sind die Arbeitszeiten?<button class="spk" type="button" data-say="Wann fängt die Arbeit an? / Wie sind die Arbeitszeiten?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Khi nào bắt đầu? / Giờ làm thế nào?</td></tr><tr><td>Kết thúc</td><td>Ich freue mich auf Ihre Antwort. Vielen Dank für das Gespräch.<button class="spk" type="button" data-say="Ich freue mich auf Ihre Antwort. Vielen Dank für das Gespräch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi mong hồi âm. Cảm ơn buổi trao đổi.</td></tr></tbody></table></div>
+<h4>3.4 Viết email hỏi/ứng tuyển — khung telc</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Chào trang trọng</td><td>Sehr geehrte Damen und Herren,<button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Kính gửi quý công ty,</td></tr><tr><td>Mở đầu — đã đọc tin</td><td>Ich habe Ihre Anzeige gelesen und interessiere mich für die Stelle als …<button class="spk" type="button" data-say="Ich habe Ihre Anzeige gelesen und interessiere mich für die Stelle als …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi đã đọc tin và quan tâm vị trí …</td></tr><tr><td>Giới thiệu hiện tại</td><td>Zurzeit arbeite ich als … / Ich habe … Jahre Erfahrung als …<button class="spk" type="button" data-say="Zurzeit arbeite ich als … / Ich habe … Jahre Erfahrung als …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Hiện tôi làm … / Tôi có … năm kinh nghiệm …</td></tr><tr><td>Câu hỏi — còn trống</td><td>Ist die Stelle noch frei?<button class="spk" type="button" data-say="Ist die Stelle noch frei?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Vị trí còn trống không?</td></tr><tr><td>Câu hỏi lịch sự</td><td>Könnten Sie mir bitte mehr Informationen schicken?<button class="spk" type="button" data-say="Könnten Sie mir bitte mehr Informationen schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị gửi thêm thông tin giúp tôi được không?</td></tr><tr><td>Mong hồi âm</td><td>Ich freue mich auf Ihre Antwort.<button class="spk" type="button" data-say="Ich freue mich auf Ihre Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi mong nhận hồi âm.</td></tr><tr><td>Kết thúc</td><td>Mit freundlichen Grüßen + tên</td><td>Trân trọng,</td></tr></tbody></table></div>
+<h4>3.5 Tại nơi làm việc — am Arbeitsplatz</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Hỏi giờ tan làm</td><td>Wann hast du Feierabend? — Um fünf.<button class="spk" type="button" data-say="Wann hast du Feierabend? — Um fünf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Mấy giờ tan làm? — 5 giờ.</td></tr><tr><td>Nói tăng ca</td><td>Ich muss heute Überstunden machen.<button class="spk" type="button" data-say="Ich muss heute Überstunden machen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Hôm nay tôi phải làm thêm.</td></tr><tr><td>Nhờ giải thích</td><td>Können Sie mir das bitte noch einmal erklären?<button class="spk" type="button" data-say="Können Sie mir das bitte noch einmal erklären?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị giải thích lại giúp tôi?</td></tr><tr><td>Xin nghỉ phép</td><td>Ich möchte am Freitag einen Tag Urlaub nehmen.<button class="spk" type="button" data-say="Ich möchte am Freitag einen Tag Urlaub nehmen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi muốn nghỉ thứ Sáu một ngày.</td></tr><tr><td>Xin lỗi đến muộn</td><td>Entschuldigung, ich komme zu spät — der Bus hatte Verspätung.<button class="spk" type="button" data-say="Entschuldigung, ich komme zu spät — der Bus hatte Verspätung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Xin lỗi tôi đến muộn — xe buýt trễ.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Ich bewerbe für die Stelle.</em><button class="spk" type="button" data-say="Ich bewerbe für die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich bewerbe mich um die Stelle.</strong><button class="spk" type="button" data-say="Ich bewerbe mich um die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich bewerben <strong>um</strong> + Akkusativ — học cả khối phản thân + giới từ.</td></tr><tr><td><em>Ich interessiere für die Stelle.</em><button class="spk" type="button" data-say="Ich interessiere für die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich interessiere mich für die Stelle.</strong><button class="spk" type="button" data-say="Ich interessiere mich für die Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich interessieren là động từ phản thân, phải có sich/mich.</td></tr><tr><td><em>Ich warte eine Antwort.</em><button class="spk" type="button" data-say="Ich warte eine Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich warte auf eine Antwort.</strong><button class="spk" type="button" data-say="Ich warte auf eine Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>warten <strong>auf</strong> + Akkusativ.</td></tr><tr><td><em>Ich arbeite in eine Firma.</em><button class="spk" type="button" data-say="Ich arbeite in eine Firma." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich arbeite bei einer Firma.</strong><button class="spk" type="button" data-say="Ich arbeite bei einer Firma." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>"Làm ở công ty" = bei + Dativ; in + Akkusativ là đi vào tòa nhà.</td></tr><tr><td><em>Ich bin eine Verkäuferin.</em><button class="spk" type="button" data-say="Ich bin eine Verkäuferin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich bin Verkäuferin.</strong> / <strong class="de">Ich arbeite als Verkäuferin.</strong><button class="spk" type="button" data-say="Ich bin Verkäuferin. / Ich arbeite als Verkäuferin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Sau sein/werden, nghề không có mạo từ; sau als cũng không.</td></tr><tr><td><em>Ich bin seit zwei Jahren Verkäuferin gewesen.</em><button class="spk" type="button" data-say="Ich bin seit zwei Jahren Verkäuferin gewesen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich bin/arbeite seit zwei Jahren als Verkäuferin.</strong><button class="spk" type="button" data-say="Ich bin/arbeite seit zwei Jahren als Verkäuferin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>seit + hiện tại cho trạng thái còn tiếp diễn.</td></tr><tr><td><em>Was ist Ihre Arbeit?</em><button class="spk" type="button" data-say="Was ist Ihre Arbeit?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Was machen Sie beruflich?</strong> / <strong class="de">Was sind Sie von Beruf?</strong><button class="spk" type="button" data-say="Was machen Sie beruflich? / Was sind Sie von Beruf?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Hỏi nghề bằng beruflich/von Beruf, không hỏi "die Arbeit".</td></tr><tr><td><em>der Kolleg / die Kollege</em><button class="spk" type="button" data-say="der Kolleg / die Kollege" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">der Kollege / die Kollegin</strong><button class="spk" type="button" data-say="der Kollege / die Kollegin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Kollege là danh từ nam yếu (den Kollegen); dạng nữ là Kollegin.</td></tr><tr><td><em>Ich muss Überstunden arbeiten.</em><button class="spk" type="button" data-say="Ich muss Überstunden arbeiten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich muss Überstunden machen.</strong><button class="spk" type="button" data-say="Ich muss Überstunden machen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cụm cố định: Überstunden machen.</td></tr><tr><td><em>Ich kündige meine Arbeit.</em><button class="spk" type="button" data-say="Ich kündige meine Arbeit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich kündige.</strong> / <strong class="de">Ich kündige meinen Vertrag.</strong><button class="spk" type="button" data-say="Ich kündige. / Ich kündige meinen Vertrag." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kündigen đi với Vertrag/hợp đồng hoặc đứng một mình, không nói "die Arbeit kündigen".</td></tr><tr><td><em>Mein Gehalt ist groß.</em><button class="spk" type="button" data-say="Mein Gehalt ist groß." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Das Gehalt ist hoch/gut.</strong><button class="spk" type="button" data-say="Das Gehalt ist hoch/gut." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Lương "cao" dùng hoch, không dùng groß.</td></tr><tr><td><em>Ich habe ein Interview am Dienstag.</em><button class="spk" type="button" data-say="Ich habe ein Interview am Dienstag." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich habe am Dienstag ein Vorstellungsgespräch.</strong><button class="spk" type="button" data-say="Ich habe am Dienstag ein Vorstellungsgespräch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Từ chuẩn cho phỏng vấn xin việc là Vorstellungsgespräch.</td></tr><tr><td><em>Ich suche für eine Stelle.</em><button class="spk" type="button" data-say="Ich suche für eine Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich suche eine Stelle.</strong> / <strong class="de">Ich suche nach einer Stelle.</strong><button class="spk" type="button" data-say="Ich suche eine Stelle. / Ich suche nach einer Stelle." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>suchen + Akkusativ trực tiếp, hoặc suchen nach + Dativ.</td></tr></tbody></table></div></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 1 · Mạo từ và dạng nữ của nghề</h3><p class="ex-instr"><strong>Phần A</strong> — điền mạo từ đúng (der / die / das):</p><div class="ex-body"><div class="ex-item"><span class="ex-no">01</span><span class="ex-text">___ Arbeit</span></div><div class="ex-item"><span class="ex-no">02</span><span class="ex-text">___ Beruf</span></div><div class="ex-item"><span class="ex-no">03</span><span class="ex-text">___ Firma</span></div><div class="ex-item"><span class="ex-no">04</span><span class="ex-text">___ Büro</span></div><div class="ex-item"><span class="ex-no">05</span><span class="ex-text">___ Gehalt</span></div><div class="ex-item"><span class="ex-no">06</span><span class="ex-text">___ Stelle</span></div><div class="ex-item"><span class="ex-no">07</span><span class="ex-text">___ Bewerbung</span></div><div class="ex-item"><span class="ex-no">08</span><span class="ex-text">___ Lebenslauf</span></div><div class="ex-item"><span class="ex-no">09</span><span class="ex-text">___ Vertrag</span></div><div class="ex-item"><span class="ex-no">10</span><span class="ex-text">___ Praktikum</span></div><div class="ex-item"><span class="ex-no">01</span><span class="ex-text">der Koch → ___</span></div><div class="ex-item"><span class="ex-no">02</span><span class="ex-text">der Verkäufer → ___</span></div><div class="ex-item"><span class="ex-no">03</span><span class="ex-text">der Lehrer → ___</span></div><div class="ex-item"><span class="ex-no">04</span><span class="ex-text">der Friseur → ___</span></div><div class="ex-item"><span class="ex-no">05</span><span class="ex-text">der Polizist → ___</span></div><p><strong>Phần B</strong> — viết dạng nữ của nghề:</p></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;um&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;bei&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;auf&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;für&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;als&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;seit&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 7, &quot;answers&quot;: [&quot;auf&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 8, &quot;answers&quot;: [&quot;an&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 2 · Điền giới từ đúng</h3><p class="ex-instr">Điền: <strong class="de">um · für · auf · bei · als · seit · an</strong><button class="spk" type="button" data-say="um · für · auf · bei · als · seit · an" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (một giới từ dùng hai lần).</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Ich bewerbe mich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Stelle als Koch. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Sie arbeitet <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> einer Bank. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Er wartet noch <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> eine Antwort. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Ich interessiere mich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> diese Stelle. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Er arbeitet <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Verkäufer. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Ich arbeite <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> zwei Jahren bei der Firma. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="7"><span class="ex-no">07</span><span class="ex-text">Sie freut sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> das Gespräch. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="8"><span class="ex-no">08</span><span class="ex-text">Er erinnert sich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> den Termin. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Trả lời câu hỏi cá nhân</h3><p class="ex-instr">Trả lời miệng hoặc viết 1–2 câu cho mỗi câu — dùng từ vựng của chủ đề.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Was machen Sie beruflich?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich arbeite als Verkäuferin. / Ich bin zurzeit arbeitslos und lerne Deutsch.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Seit wann arbeiten/lernen Sie dort?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich arbeite seit zwei Jahren dort. / Ich lerne seit vier Monaten im Kurs.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Welche Stärke haben Sie bei der Arbeit oder im Kurs?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich bin pünktlich und arbeite gern im Team.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Für welche Stelle interessieren Sie sich?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich interessiere mich für die Stelle als Kellner im Café Zentrum.</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Was ist Ihr Ziel im Beruf? (Gợi ý khung: <strong class="de">Ich möchte …, um … zu …</strong><button class="spk" type="button" data-say="Ich möchte …, um … zu …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich möchte eine Weiterbildung machen, um ein Zertifikat zu bekommen.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Viết đoạn ngắn — email hỏi vị trí tuyển</h3><p class="ex-instr">Bạn đọc tin tuyển: <em>„Café Zentrum sucht Kellner/in — Vollzeit, sofort"</em>. Viết email 50–80 từ gửi quán: chào trang trọng, nêu vị trí bạn quan tâm, một kinh nghiệm của bạn, hỏi vị trí còn trống không và hỏi về giờ làm, kết thúc lịch sự. Dùng ít nhất <strong>bốn cụm Redemittel</strong> ở mục 3.4.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">(mẫu — 55 từ) &gt; Sehr geehrte Damen und Herren, ich habe Ihre Anzeige gelesen und interessiere mich für die Stelle als Kellner. Zurzeit arbeite ich als Verkäufer und habe zwei Jahre Erfahrung im Service. Ist die Stelle noch frei? Könnten Sie mir bitte etwas zu den Arbeitszeiten sagen? Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Mai Nguyen <em>Tự kiểm: có Sehr geehrte Damen und Herren + Mit freundlichen Grüßen? có vị trí + kinh nghiệm + câu hỏi còn trống + câu hỏi giờ làm? sich bewerben/sich interessieren có sich đi kèm và giới từ đúng?</em> --- <em>Nguồn: nén từ Kapitel 16 (Arbeit und Bewerbung), Kapitel 26 (Arbeitswelt und Ziele), Kapitel 11 (Schicht, Praktikum trong tiểu sử) và Kapitel 22 (Stress, Überstunden, sich beschweren) của giáo trình v2; bổ sung từ vựng tần suất cao trong phạm vi telc B1.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1 A:</strong><button class="spk" type="button" data-say="Übung 1 A:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 die · 02 der · 03 die · 04 das · 05 das · 06 die · 07 die · 08 der · 09 der · 10 das</p>
+<p><strong class="de">Übung 1 B:</strong><button class="spk" type="button" data-say="Übung 1 B:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 die Köchin · 02 die Verkäuferin · 03 die Lehrerin · 04 die Friseurin · 05 die Polizistin</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 um · 02 bei · 03 auf · 04 für · 05 als · 06 seit · 07 auf · 08 an</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (mẫu trả lời)</p>
+<ul><li>01 Ich arbeite als Verkäuferin. / Ich bin zurzeit arbeitslos und lerne Deutsch.</li><li>02 Ich arbeite seit zwei Jahren dort. / Ich lerne seit vier Monaten im Kurs.</li><li>03 Ich bin pünktlich und arbeite gern im Team.</li><li>04 Ich interessiere mich für die Stelle als Kellner im Café Zentrum.</li><li>05 Ich möchte eine Weiterbildung machen, um ein Zertifikat zu bekommen.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (mẫu — 55 từ)</p>
+<p>&gt; Sehr geehrte Damen und Herren, ich habe Ihre Anzeige gelesen und interessiere mich für die Stelle als Kellner. Zurzeit arbeite ich als Verkäufer und habe zwei Jahre Erfahrung im Service. Ist die Stelle noch frei? Könnten Sie mir bitte etwas zu den Arbeitszeiten sagen? Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Mai Nguyen</p>
+<p><em>Tự kiểm: có Sehr geehrte Damen und Herren + Mit freundlichen Grüßen? có vị trí + kinh nghiệm + câu hỏi còn trống + câu hỏi giờ làm? sich bewerben/sich interessieren có sich đi kèm và giới từ đúng?</em></p>
+<p><em>Nguồn: nén từ Kapitel 16 (Arbeit und Bewerbung), Kapitel 26 (Arbeitswelt und Ziele), Kapitel 11 (Schicht, Praktikum trong tiểu sử) và Kapitel 22 (Stress, Überstunden, sich beschweren) của giáo trình v2; bổ sung từ vựng tần suất cao trong phạm vi telc B1.</em></p></div></details><footer class="colophon"><p>Nguồn: nén từ Kapitel 16 (Arbeit und Bewerbung), Kapitel 26 (Arbeitswelt und Ziele), Kapitel 11 (Schicht, Praktikum trong tiểu sử) và Kapitel 22 (Stress, Überstunden, sich beschweren) của giáo trình v2; bổ sung từ vựng tần suất cao trong phạm vi telc B1.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

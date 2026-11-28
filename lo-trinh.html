@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lộ trình học tiếng Đức A1–B1 trong 12 tuần cho người Việt chuẩn bị thi telc Deutsch B1.">
+<title>Lộ trình 12 tuần · Giáo trình tiếng Đức A1–B1</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+
+
+/* ---- thanh điều hướng trang mục lục ---- */
+.flagline{height:4px;background:linear-gradient(90deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%)}
+.index-topbar{max-width:980px; gap:12px}
+.brand{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
+  color:var(--ink); text-decoration:none; font-weight:750; font-size:15px;
+  letter-spacing:.1px; white-space:nowrap;
+}
+.brand-mark{
+  width:22px; height:16px; border-radius:3px; overflow:hidden; flex:0 0 auto;
+  background:linear-gradient(180deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%);
+  box-shadow:inset 0 0 0 1px #00000022;
+}
+.topnav{margin-left:auto; display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav .navbtn{text-decoration:none}
+.navbtn.nav-current{color:var(--de); border-color:#b8ccfb; background:var(--accent-soft); font-weight:700}
+.wrap-wide{max-width:980px}
+
+/* ---- trang chủ ---- */
+.home-hero{
+  position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);
+  gap:22px; align-items:stretch; margin:16px 0 22px;
+}
+.home-hero-main,.home-hero-side{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 4px);
+  box-shadow:0 2px 10px #00000008;
+}
+.home-hero-main{padding:30px 30px 28px; position:relative}
+.home-hero-main:before{
+  content:""; position:absolute; inset:0 auto 0 0; width:6px; border-radius:18px 0 0 18px;
+  background:linear-gradient(180deg,#111 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66% 100%);
+}
+.home-hero-side{padding:20px; display:flex; flex-direction:column; justify-content:center}
+.hero-kicker{
+  display:inline-flex; align-items:center; gap:8px; margin:0 0 12px;
+  color:var(--de); background:var(--accent-soft); border:1px solid #c9dafc;
+  border-radius:999px; padding:4px 11px; font-size:13.5px; font-weight:700;
+}
+.home-hero h1{font-size:clamp(30px,5.2vw,48px); line-height:1.13; margin:0 0 14px; letter-spacing:-.8px}
+.lead{font-size:18px; line-height:1.62; color:var(--ink-soft); margin:0 0 18px; max-width:62ch}
+.hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 0}
+.action-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:11px; padding:10px 16px; text-decoration:none; font-weight:750; font-size:15px;
+  border:1px solid transparent;
+}
+.action-primary{background:var(--accent); color:#fff}
+.action-primary:active{filter:brightness(.92)}
+.action-secondary{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.action-secondary:active{background:var(--accent-soft)}
+.panel-label{font-size:13px; font-weight:800; letter-spacing:.8px; color:var(--ink-soft); text-transform:uppercase; margin:0 0 12px}
+.stat-list{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.stat{
+  background:#f9f8f4; border:1px solid var(--line); border-radius:13px; padding:13px 12px;
+}
+.stat strong{display:block; font-size:24px; line-height:1.1; color:var(--de)}
+.stat span{display:block; margin-top:4px; color:var(--ink-soft); font-size:13.2px; line-height:1.35}
+.section-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0 14px}
+.big-card{
+  position:relative; display:flex; flex-direction:column; min-height:230px;
+  background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:19px 18px 17px; color:inherit; text-decoration:none;
+  box-shadow:0 1px 2px #0000000a; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.big-card:hover{transform:translateY(-2px); border-color:#b8ccfb; box-shadow:0 7px 20px #1d4ed812}
+.card-icon{
+  width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--accent-soft); color:var(--de); font-weight:850; font-size:14px; letter-spacing:.4px;
+  border:1px solid #c9dafc; margin-bottom:14px;
+}
+.big-card h2{font-size:21px; line-height:1.25; margin:0 0 8px; color:var(--ink)}
+.big-card p{color:var(--ink-soft); font-size:14.8px; margin:0 0 14px}
+.card-meta{margin-top:auto; display:flex; flex-wrap:wrap; gap:6px}
+.pill{
+  display:inline-flex; align-items:center; border-radius:999px; padding:2px 9px;
+  background:#f0efe9; color:var(--ink-soft); font-size:12.5px; font-weight:700;
+}
+.card-arrow{position:absolute; right:17px; top:16px; color:var(--accent); font-size:23px; line-height:1}
+.roadmap-card{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:16px;
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:calc(var(--radius) + 2px);
+  color:inherit; text-decoration:none; padding:18px; margin:6px 0 22px;
+  box-shadow:0 1px 2px #00000008;
+}
+.roadmap-card:hover{border-color:#dfc586}
+.roadmap-card h2{margin:0 0 5px; font-size:20px}
+.roadmap-card p{margin:0; color:var(--ink-soft); font-size:14.8px}
+.roadmap-card .card-arrow{position:static; color:var(--accent); font-size:23px}
+.roadmap-badge{
+  width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:#fff; border:1px solid #eadfc8; color:#9a6700; font-weight:850;
+}
+.howto-home{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:18px 20px; margin:0 0 20px;
+}
+.howto-home h2{font-size:19px; margin:0 0 10px}
+.step-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; counter-reset:step}
+.step{background:#f9f8f4; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:14px; color:var(--ink-soft)}
+.step strong{display:block; color:var(--ink); margin-bottom:3px}
+.step:before{
+  counter-increment:step; content:counter(step); display:inline-flex; width:22px; height:22px;
+  align-items:center; justify-content:center; border-radius:50%; margin-bottom:8px;
+  background:var(--accent-soft); color:var(--de); font-size:12px; font-weight:800;
+}
+.site-note{color:var(--ink-soft); font-size:13.5px; margin:18px 2px 0}
+
+/* ---- đầu trang mục lục ---- */
+.page-hero{margin:14px 2px 18px}
+.breadcrumb{font-size:13.5px; color:var(--ink-soft); margin:0 0 7px}
+.breadcrumb a{text-decoration:none}
+.page-hero h1{font-size:clamp(28px,4vw,38px); line-height:1.2; margin:0 0 8px; letter-spacing:-.4px}
+.page-hero .lead{font-size:16.5px; margin-bottom:0}
+.hero-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:13px}
+.toc-tools{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:10px 12px; margin:0 0 18px; box-shadow:0 1px 2px #00000008;
+}
+.search-wrap{flex:1 1 270px; position:relative}
+.search-wrap input{
+  width:100%; font:inherit; font-size:15px; border:1px solid #c6cdd9; border-radius:10px;
+  padding:9px 12px 9px 36px; outline:none; background:#fff; color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.search-icon{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--ink-soft); font-size:15px}
+.search-count{font-size:13px; color:var(--ink-soft); white-space:nowrap}
+.group-jump{display:flex; flex-wrap:wrap; gap:5px; flex:2 1 420px}
+.group-jump a{
+  font-size:12.8px; text-decoration:none; color:var(--ink-soft); background:#f0efe9;
+  border-radius:999px; padding:3px 9px; white-space:nowrap;
+}
+.group-jump a:hover{color:var(--de); background:var(--accent-soft)}
+
+/* ---- mục lục ngữ pháp ---- */
+.toc-group{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:16px 16px 12px; margin:0 0 15px; box-shadow:0 1px 2px #00000008;
+  scroll-margin-top:72px;
+}
+.group-head{display:flex; gap:14px; align-items:flex-start; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:11px; margin-bottom:8px}
+.group-title-line{display:flex; align-items:center; gap:9px}
+.group-number{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--accent-soft); color:var(--de); border:1px solid #c9dafc; font-size:12px; font-weight:850;
+}
+.group-head h2{font-size:19px; line-height:1.3; margin:0}
+.group-head p{font-size:14px; color:var(--ink-soft); margin:6px 0 0}
+.group-count{flex:0 0 auto; color:var(--ink-soft); background:#f0efe9; padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:750}
+.lesson-list{display:grid; grid-template-columns:1fr 1fr; gap:2px 12px}
+.lesson-link{
+  display:flex; align-items:center; gap:10px; min-width:0; padding:9px 7px;
+  border-radius:11px; color:inherit; text-decoration:none; border:1px solid transparent;
+}
+.lesson-link:hover{background:#f8f9ff; border-color:#dfe8fd}
+.lesson-num{
+  flex:0 0 auto; min-width:34px; text-align:center; color:var(--de); font-weight:800; font-size:13px;
+  background:var(--accent-soft); border-radius:8px; padding:3px 5px;
+}
+.lesson-main{min-width:0; flex:1}
+.lesson-title{display:block; color:var(--ink); font-weight:650; font-size:14.8px; line-height:1.35}
+.lesson-sub{display:block; color:var(--ink-soft); font-size:12.7px; line-height:1.3; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lesson-arrow{flex:0 0 auto; color:#a5adbb; font-size:19px}
+.lesson-link:hover .lesson-arrow{color:var(--accent)}
+.lesson-link.is-hidden,.toc-group.is-hidden,.review-card.is-hidden{display:none}
+.review-group{background:#fffdf5; border-color:#eadfc8}
+.review-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px}
+.review-card{
+  display:block; color:inherit; text-decoration:none; background:#fff; border:1px solid #eadfc8;
+  border-radius:12px; padding:12px;
+}
+.review-card:hover{border-color:#dfc586; background:#fffdf8}
+.review-card strong{display:block; font-size:14.8px; margin-bottom:4px}
+.review-card span{display:block; color:var(--ink-soft); font-size:12.8px; line-height:1.35}
+.inline-note{
+  margin:10px 0 0; color:var(--ink-soft); font-size:13.5px;
+  background:#fff; border:1px dashed #eadfc8; border-radius:10px; padding:8px 10px;
+}
+
+/* ---- mục lục từ vựng / luyện thi ---- */
+.vocab-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.vocab-card{
+  display:block; color:inherit; text-decoration:none; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:16px; box-shadow:0 1px 2px #00000008;
+}
+.vocab-card:hover{border-color:#b8ccfb; box-shadow:0 5px 15px #1d4ed810}
+.vocab-num{font-size:12px; color:var(--de); font-weight:850; letter-spacing:.6px; text-transform:uppercase}
+.vocab-card h2{font-size:18px; line-height:1.32; margin:5px 0 5px; color:var(--ink)}
+.vocab-card p{font-size:14px; color:var(--ink-soft); margin:0}
+.exam-list{display:grid; gap:10px}
+.exam-card{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:13px;
+  color:inherit; text-decoration:none; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px 15px; box-shadow:0 1px 2px #00000008;
+}
+.exam-card:hover{border-color:#b8ccfb; box-shadow:0 5px 15px #1d4ed810}
+.exam-num{
+  width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:12px;
+  background:var(--accent-soft); color:var(--de); font-weight:850; border:1px solid #c9dafc;
+}
+.exam-card h2{font-size:17.5px; line-height:1.3; margin:0 0 3px}
+.exam-card p{font-size:14px; color:var(--ink-soft); margin:0}
+.exam-arrow{color:var(--accent); font-size:22px}
+
+/* ---- trang lộ trình ---- */
+.frontmatter-box{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0 20px;
+}
+.frontmatter-box summary{cursor:pointer; font-weight:700; padding:11px 0; font-size:15px}
+.frontmatter-body{border-top:1px dashed var(--line); padding:8px 0 14px}
+.roadmap-body{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:8px 20px 22px; box-shadow:0 1px 2px #00000008;
+}
+.roadmap-body h2{font-size:23px; margin:25px 0 9px; padding-top:4px}
+.roadmap-body h3{font-size:19px; margin:21px 0 7px}
+.roadmap-body h4{font-size:16.5px; margin:18px 0 5px}
+.roadmap-body table{font-size:14px}
+.roadmap-body th,.roadmap-body td{padding:7px 8px}
+
+.site-footer{
+  margin:28px 2px 0; padding-top:14px; border-top:1px solid var(--line);
+  color:var(--ink-soft); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+
+@media (max-width:820px){
+  .home-hero{grid-template-columns:1fr}
+  .section-grid{grid-template-columns:1fr}
+  .step-grid{grid-template-columns:1fr 1fr}
+  .lesson-list{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .index-topbar{flex-wrap:wrap; row-gap:6px}
+  .brand{width:100%}
+  .topnav{width:100%; margin-left:0; flex-wrap:wrap; overflow-x:visible}
+  .topnav .navbtn{flex:1 1 auto; justify-content:center; font-size:13px; padding:5px 7px}
+  .home-hero-main{padding:23px 20px 22px}
+  .stat-list{grid-template-columns:1fr 1fr}
+  .step-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr}
+  .roadmap-card{grid-template-columns:auto minmax(0,1fr)}
+  .roadmap-card .card-arrow{display:none}
+  .group-head{display:block}
+  .group-count{display:inline-flex; margin-top:8px}
+  .toc-tools{display:block}
+  .search-wrap{margin-bottom:9px}
+  .group-jump{margin-top:8px}
+  .roadmap-body{padding:4px 12px 18px}
+}
+
+</style>
+</head>
+<body>
+<div class="flagline"></div>
+<header class="topbar">
+  <div class="topbar-inner index-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>Deutsch A1–B1</span></a>
+    <nav class="topnav" aria-label="Điều hướng chính"><a class="navbtn" href="index.html">Trang chủ</a><a class="navbtn" href="ngu-phap/index.html">Ngữ pháp</a><a class="navbtn" href="tu-vung/index.html">Từ vựng</a><a class="navbtn" href="luyen-thi/index.html">Luyện thi</a><span class="navbtn nav-current" aria-current="page">Lộ trình</span></nav>
+  </div>
+</header>
+<main class="wrap wrap-wide">
+  <section class="page-hero">
+    <p class="breadcrumb"><a href="index.html">Trang chủ</a> / Lộ trình</p>
+    <h1>Lộ trình A1–B1 trong 12 tuần</h1>
+    <p class="lead">Cuốn điều phối của cả bộ sách: chẩn đoán đầu vào, khung học 4–5 giờ/ngày, bảng 12 tuần và các mốc kiểm tra để biết khi nào sẵn sàng thi telc Deutsch B1.</p>
+    <div class="hero-meta"><span class="pill">12 tuần</span><span class="pill">5 buổi/tuần</span><span class="pill">4–5 giờ/ngày</span><span class="pill">mục tiêu telc B1</span></div>
+  </section>
+  <details class="frontmatter-box">
+  <summary>Giới thiệu bộ sách và cách ba cuốn phối hợp</summary>
+  <div class="theory frontmatter-body"><p><em>A1 → B1 trong 12 tuần cho lớp kèm 1:1 — ba cuốn nội dung + cuốn lộ trình này kết nối chúng thành một lịch. Người học: người Việt trưởng thành (~40 tuổi), mục tiêu kỳ thi telc Deutsch B1. Người dạy: trình độ B2 trở lên, không cần soạn giáo án.</em></p>
+<h2>Bản đồ bộ sách</h2>
+<ul><li>Sách 0 · Lộ trình (cuốn này)<ul><li>chẩn đoán tuần 0, bảng 12 tuần</li><li>xếp 3 sách kia vào một lịch</li></ul></li><li>Sách 1 · Grammatik A1–B1<ul><li>72 bài ngữ pháp + 15 bài ôn format telc</li><li>xương của cả lộ trình</li></ul></li><li>Sách 2 · Từ vựng &amp; Redemittel<ul><li>14 chủ đề đời sống</li><li>cụm nói/viết theo tình huống</li></ul></li><li>Sách 3 · Luyện thi telc<ul><li>format + chiến lược 5 phần thi</li><li>đề luyện tổng + kế hoạch 4 tuần cuối</li></ul></li></ul>
+<h2>Bộ sách gồm những gì</h2>
+<div class="tbl"><table><thead><tr><th>Cuốn</th><th>Chứa gì</th><th>Vai trò</th><th>Dùng khi nào</th></tr></thead><tbody><tr><td><strong>Sách 0</strong> · Lộ trình 12 tuần</td><td>bản đồ kiến thức, chẩn đoán tuần 0, khung ngày 4–5 giờ, bảng 12 tuần, mốc kiểm tra 4/8/12</td><td>kim chỉ nam — xếp ba cuốn kia vào một lịch</td><td>mở đầu mỗi tuần, suốt 12 tuần</td></tr><tr><td><strong>Sách 1</strong> · Grammatik A1–B1</td><td>72 bài (mỗi bài một điểm, 4–5 trang) + 15 bài ôn đúng format Sprachbausteine/đọc hiểu</td><td>xương — quy tắc</td><td>tuần 1–10</td></tr><tr><td><strong>Sách 2</strong> · Từ vựng &amp; Redemittel</td><td>14 chủ đề × (từ vựng lõi + cụm hay dùng + Redemittel + bài tập)</td><td>thịt — lời để nói và viết</td><td>tuần 1–8, ôn lại tuần 9–12</td></tr><tr><td><strong>Sách 3</strong> · Luyện thi telc B1</td><td>tổng quan đề · chiến lược Lesen / Hören / Schreiben / Sprechen / Sprachbausteine · đề luyện tổng · kế hoạch 4 tuần cuối</td><td>đích — format và chiến lược thi</td><td>tuần 8–12</td></tr></tbody></table></div>
+<h2>Ai dùng, dùng thế nào</h2>
+<ul><li><strong>Người học</strong> (~40 tuổi, kèm 1:1, 5 buổi/tuần ~4–5 giờ/ngày): đọc trước phần quy tắc và từ vựng ở nhà; trong buổi làm bài tập và nói; giữ <strong>sổ lỗi ba cột</strong> (sai — đúng — vì sao) xuyên cả ba sách.</li><li><strong>Người dạy</strong> (B2+): không cần soạn — mỗi bài có sẵn quy tắc, bẫy người Việt, bài tập và đáp án; chỉ cần đi theo hàng của tuần trong bảng 12 tuần.</li></ul>
+<h2>Ba cuốn phối hợp ra sao</h2>
+<ul><li><strong>Tham chiếu chéo thống nhất:</strong> "Bài NN" = bài trong Sách 1 · "CĐ NN" = chủ đề trong Sách 2 · "file 0N" = file trong Sách 3. Cùng một hàng trong bảng tuần là cùng một chủ đề đang học.</li><li><strong>Chuỗi dùng:</strong> Sách 1 cho quy tắc → Sách 2 cho từ và cụm để dùng ngay quy tắc đó → bài ôn của Sách 1 rèn format thi từ tuần 1 → Sách 3 chỉ thêm chiến lược và bấm giờ.</li><li><strong>Nói không có buổi riêng:</strong> 10–15 phút mở đầu mỗi buổi kèm, chủ đề lấy từ Sách 2 của tuần đó.</li><li><strong>Chữa lỗi trong giai đoạn luyện thi:</strong> lỗi trong đề luyện → tra bảng chữa lỗi ở file 07 Sách 3 → quay về đúng một bài của Sách 1/2, không ôn tràn lan.</li></ul>
+<h2>Bắt đầu từ đâu</h2>
+<p>1. Buổi đầu tiên: làm chẩn đoán tuần 0 trong `lo-trinh.md` → quyết định điểm vào (A1 đầu / A1 yếu / đầu A2).<br>
+2. Mở hàng tuần 1 của bảng 12 tuần; dạy song song Sách 1 + Sách 2 đúng hàng đó.<br>
+3. Cuối mỗi tuần: làm lại bài ôn của tuần; cuối tuần 4 · 8 · 12 đối chiếu mốc kiểm tra.</p>
+<p><em>Bộ sách viết riêng cho người Việt: giải thích tiếng Việt, ví dụ song ngữ, bẫy đặc trưng của người Việt. Mọi tham chiếu Bài/CĐ/file là cố định trong cả bộ — đổi số bài ở một sách thì phải sửa cả cuốn này.</em></p></div>
+</details>
+  <article class="theory roadmap-body"><p><em>12 tuần cho lớp kèm 1:1 — 5 buổi/tuần, ~4–5 giờ/ngày, người học ~40 tuổi, mục tiêu telc Deutsch B1. Cuốn này chỉ xếp lịch: nói rõ tuần nào học bài gì trong Sách 1 (Grammatik, </em><em>Bài NN</em><em>), chủ đề gì trong Sách 2 (Từ vựng &amp; Redemittel, </em><em>CĐ NN</em><em>) và file gì trong Sách 3 (Luyện thi telc, </em><em>file 0N</em><em>). Không chứa nội dung dạy — nội dung nằm ở ba sách kia.</em></p>
+<h2>Bản đồ kiến thức</h2>
+<ul><li>Xương · tuần 1–8<ul><li>~8 bài Grammatik mỗi tuần → hết Bài 62</li><li>14 chủ đề từ vựng xong trong tuần 8</li><li>kỹ năng lồng theo chủ đề tuần đó</li></ul></li><li>Chuyển dần · tuần 8–10<ul><li>Sách 3 file 00–06: format + chiến lược từng phần thi</li><li>khép nốt 72 bài + 15 bài ôn</li></ul></li><li>Luyện thi · tuần 10–12<ul><li>khối Lesen + Sprachbausteine đúng 90 phút</li><li>thi thử Đề A (tuần 11) rồi Đề B (tuần 12)</li></ul></li><li>Nhịp mỗi ngày 4–5 giờ<ul><li>ngữ pháp mới · từ vựng · kỹ năng · ôn cũ</li><li>nói 10–15 phút đầu mỗi buổi kèm</li></ul></li><li>Mốc đo<ul><li>tuần 0: chẩn đoán chọn điểm vào</li><li>chốt cuối tuần 4 · 8 · 12</li></ul></li></ul>
+<h2>Nguyên tắc xếp lịch</h2>
+<ul><li><strong>Ngữ pháp là xương, từ vựng là thịt, kỹ năng đi kèm.</strong> Ngày 1–4: hai bài Grammatik + chủ đề từ vựng của tuần; ngày 5: bài ôn + tự kiểm tra. Kỹ năng không có buổi riêng — nói 10–15 phút mở đầu mỗi buổi kèm; nghe/đọc/viết xoay theo ngày và luôn gắn chủ đề tuần đó.</li><li><strong>Bài ôn = tập format thi từ tuần 1.</strong> 15 bài ôn của Sách 1 đã là Sprachbausteine + đọc hiểu thu nhỏ đúng độ khó hiện tại — sang Sách 3 chỉ cần học chiến lược và bấm giờ, không học lại format.</li><li><strong>Tuần 1–8 nền là chính (~80% giờ); tuần 9–12 đảo trọng số:</strong> Sách 3 là chính, ngữ pháp còn 10 bài dồn vào tuần 9–10 rồi chỉ còn chữa lỗi theo bảng file 07.</li><li><strong>Chủ đề từ vựng xếp gần ngữ pháp tuần đó:</strong> giới từ ↔ đi lại, phản thân ↔ sức khỏe và tả người, Konj II lịch sự ↔ thư từ/mời, Passiv ↔ hành chính — học quy tắc xong có ngay lời để dùng.</li><li><strong>Nhịp người 40 tuổi:</strong> tối đa 2 bài mới/ngày nhưng đều đặn; từ vựng ôn theo nhịp lặp (sau buổi → 1 ngày → 3 ngày → 1 tuần → 2 tuần); sổ lỗi 3 cột (sai — đúng — vì sao) bắt buộc từ tuần 1.</li><li><strong>Không bỏ bài ôn để đuổi kịp bài mới.</strong> Trễ thì dồn bài mới, giữ nguyên bài ôn — bài ôn là chỗ đo thật.</li></ul>
+<p>Ba giai đoạn tóm tắt:</p>
+<div class="tbl"><table><thead><tr><th>Giai đoạn</th><th>Tuần</th><th>Trọng số giờ</th><th>Đầu ra cuối giai đoạn</th></tr></thead><tbody><tr><td>Xây nền</td><td>1–8</td><td>~80% Sách 1+2 · ~20% kỹ năng</td><td>hết Bài 62, hết 14 chủ đề, quen format bài ôn</td></tr><tr><td>Chuyển</td><td>9–10</td><td>~50% khép B1 · ~50% Sách 3</td><td>hết 72 bài + 15 ôn, học xong chiến lược 5 phần</td></tr><tr><td>Luyện thi</td><td>11–12</td><td>~90% Sách 3 + chữa lỗi</td><td>hai phiếu thi thử và quyết định đăng ký</td></tr></tbody></table></div>
+<h2>Chuẩn bị trước tuần 1</h2>
+<ul><li>☐ In/bản mềm đủ 3 sách + cuốn này; mở sẵn bảng tuần để đánh dấu tiến độ.</li><li>☐ Một <strong>sổ lỗi</strong> riêng (vở hoặc bảng tính), ba cột: sai — đúng — vì sao.</li><li>☐ Đồng hồ bấm giờ; thiết bị ghi âm cho phần nói (điện thoại là đủ).</li><li>☐ Nguồn nghe A1–A2: DW Nicos Weg hoặc audio kèm Sách 2 — chọn một nguồn chính, dùng xuyên suốt.</li><li>☐ Đánh dấu lịch: tuần 8 cần tải gói telc Übungstest (Đề A) + khóa DW Deine Deutschprüfung B1 (link ở file 00 Sách 3); quyết định nguồn Đề B — đặt sách luyện trả phí sớm vì phải chờ.</li><li>☐ Ngày thi dự kiến: hỏi trung tâm về hình thức (giấy/digital/hybrid), lệ phí, thủ tục thi lại từng phần — hỏi sớm, quyết định đăng ký thì để sau mock 2.</li></ul>
+<h2>Tuần 0 — chẩn đoán đầu vào (1 buổi ~90', trước tuần 1)</h2>
+<p>Dùng chính sách làm đề chẩn đoán — không cần đề ngoài. Học viên làm <strong>không học trước</strong>:</p>
+<div class="tbl"><table><thead><tr><th>Bước</th><th>Việc</th><th>Đo gì</th></tr></thead><tbody><tr><td>1 (~25')</td><td>Làm Ôn 01–05, Teil A + C</td><td>chia động từ, sein/haben, câu hỏi, mạo từ</td></tr><tr><td>2 (~25')</td><td>Làm Ôn 06–10, Teil A + C</td><td>danh từ/giống, phủ định, ba cách cơ bản</td></tr><tr><td>3 (~25')</td><td>Làm Ôn 11–15, Teil A + C</td><td>đại từ theo cách, modal, khung câu</td></tr><tr><td>4 (~15')</td><td>Nói tự giới thiệu 3 phút + hỏi–đáp</td><td>trôi chảy, vốn từ, phát âm</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Kết quả</th><th>Chẩn đoán</th><th>Vào lịch thế nào</th></tr></thead><tbody><tr><td>&lt; 50% cả ba bài ôn</td><td>A1 đầu</td><td>Học từ Bài 01, giữ nguyên lịch 12 tuần; cân nhắc +1 tuần đệm trước Sách 3</td></tr><tr><td>50–80%, sai rải</td><td><strong>A1 yếu</strong></td><td>Bài 01–05 gộp thành 2 ngày ôn nhanh (sai điểm nào mở đúng bài đó), từ Bài 06 học bình thường → lời ~3 ngày dồn cho tuần 10–12</td></tr><tr><td>≥ 80%, kể cả Ôn 11–15, nói trôi 3'</td><td><strong>đầu A2</strong></td><td>Bỏ qua Bài 01–12, vào thẳng Bài 13 (ba cách) — lời ~2 tuần → vào Sách 3 sớm từ tuần 6–7 hoặc kéo dài giai đoạn luyện thi</td></tr></tbody></table></div>
+<p>Nguyên tắc chung: <strong>điểm nào đúng chắc trong bài ôn chẩn đoán thì bài tương ứng chỉ đọc lướt</strong>, không bỏ hẳn — mở lại khi sổ lỗi báo sau này.</p>
+<h2>Khung một ngày (4–5 giờ) — áp dụng cho mọi tuần</h2>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Thời lượng</th><th>Việc</th></tr></thead><tbody><tr><td>Ngữ pháp mới</td><td>~90'</td><td>1–2 bài theo tuần: đọc bản đồ + trang trái (trước buổi) → chốt quy tắc với người dạy → làm trang phải → chấm, ghi sổ lỗi</td></tr><tr><td>Từ vựng &amp; Redemittel</td><td>~60'</td><td>chủ đề tuần: quét bảng từ vựng lõi → cụm hay dùng → đóng vai tình huống → Übung 1–3</td></tr><tr><td>Kỹ năng</td><td>~60'</td><td>xoay theo nhịp bảng dưới; tuần 8 trở đi đổi thành bài theo file Sách 3</td></tr><tr><td>Ôn cũ</td><td>~30'</td><td>sổ lỗi + từ vựng tuần trước theo nhịp lặp + làm lại bài ôn đến hạn</td></tr></tbody></table></div>
+<p>Nhịp 5 ngày (xê dịch được, giữ nguyên ngày 5):</p>
+<div class="tbl"><table><thead><tr><th>Ngày</th><th>Trọng tâm kỹ năng</th></tr></thead><tbody><tr><td>1</td><td>nghe — hội thoại/audio chủ đề tuần (DW Nicos Weg, audio Sách 2)</td></tr><tr><td>2</td><td>nói + viết — đóng vai tình huống chủ đề, viết tin nhắn/email ngắn</td></tr><tr><td>3</td><td>đọc — văn bản chủ đề tuần + Teil B của bài ôn</td></tr><tr><td>4</td><td>nghe + nói — nghe lại bài đã đọc transcript, nói kể/tả theo chủ đề</td></tr><tr><td>5</td><td><strong>tự kiểm tra</strong> — làm lại bài ôn của tuần bấm giờ, chấm, chốt sổ lỗi</td></tr></tbody></table></div>
+<p>Tuần có 7–8 bài mới: ngày 1–4 mỗi ngày 2 bài. Tuần ít bài (3, 6, 10): ngày dư dồn cho kỹ năng hoặc ôn trước bài khó.</p>
+<h2>Bảng 12 tuần</h2>
+<h3>Nhìn một lượt</h3>
+<div class="tbl"><table><thead><tr><th>Tuần</th><th>Sách 1 · bài</th><th>Sách 1 · ôn</th><th>Sách 2 · chủ đề</th><th>Sách 3 · file</th><th>Giai đoạn</th></tr></thead><tbody><tr><td>1</td><td>01–08</td><td>01–05</td><td>01 + 09</td><td>—</td><td>A1</td></tr><tr><td>2</td><td>09–16</td><td>06–10 · 11–15</td><td>02 + 03</td><td>—</td><td>A1</td></tr><tr><td>3</td><td>17–23</td><td>16–20</td><td>04 + 08</td><td>—</td><td><strong>hết A1</strong></td></tr><tr><td>4</td><td>24–31</td><td>21–25 · 26–30</td><td>05</td><td>—</td><td>A2 · mốc 1</td></tr><tr><td>5</td><td>32–39</td><td>31–35</td><td>10 + 06</td><td>—</td><td>A2</td></tr><tr><td>6</td><td>40–46</td><td>36–40 · 41–45</td><td>07 + 14</td><td>—</td><td><strong>hết A2</strong></td></tr><tr><td>7</td><td>47–54</td><td>46–50</td><td>11 + 12</td><td>—</td><td>B1</td></tr><tr><td>8</td><td>55–62</td><td>51–55 · 56–60</td><td>13</td><td>00–02</td><td>B1 · mốc 2</td></tr><tr><td>9</td><td>63–69</td><td>61–65</td><td>ôn chủ đề yếu</td><td>03–05</td><td>B1 + chiến lược</td></tr><tr><td>10</td><td>70–72</td><td>66–70 · 71–72</td><td>ôn chủ đề yếu</td><td>06 + khối 90'</td><td><strong>hết sách</strong></td></tr><tr><td>11</td><td>—</td><td>chữa lỗi mock</td><td>theo sổ lỗi</td><td>07 · Đề A</td><td>thi thử 1</td></tr><tr><td>12</td><td>—</td><td>chữa lỗi mock</td><td>theo sổ lỗi</td><td>07 · Đề B</td><td>thi thử 2 · mốc 3</td></tr></tbody></table></div>
+<h3>Từng tuần chi tiết</h3>
+<h4>Tuần 1 — câu đầu tiên: giới thiệu bản thân</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 01–08: đại từ &amp; xưng hô du/ihr/Sie · chia hiện tại · đổi nguyên âm · sein/haben · man &amp; es · câu kể V2 · W-Frage · câu hỏi có/không. Ôn 01–05</td></tr><tr><td>Sách 2</td><td>CĐ 01 Persönliches/Familie · CĐ 09 Zeit/Wetter</td></tr><tr><td>Kỹ năng</td><td>nói tự giới thiệu 4–5 câu (nhịp Sprechen Teil 1) · nghe hội thoại A1 chậm · đọc hồ sơ/thẻ ngắn · viết điền form, thẻ tự giới thiệu</td></tr><tr><td>Cuối tuần</td><td>làm lại Ôn 01–05 bấm giờ · tự kể lại bản đồ Bài 06–08 · nói 2' giới thiệu không nhìn giấy</td></tr></tbody></table></div>
+<h4>Tuần 2 — danh từ, mạo từ và ba cách</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 09–16: danh từ &amp; giống der/die/das · mạo từ, nhóm ein/mein/kein · phủ định nicht/kein · welcher/dieser · ba cách N–A–D · đại từ theo cách · Modalverben · động từ tách. Ôn 06–10 + 11–15</td></tr><tr><td>Sách 2</td><td>CĐ 02 Wohnen · CĐ 03 Essen/Trinken</td></tr><tr><td>Kỹ năng</td><td>tả phòng/nhà · đóng vai gọi món–trả tiền · nghe hội thoại quán ăn · đọc thực đơn, quảng cáo · viết tin nhắn mời ăn</td></tr><tr><td>Cuối tuần</td><td>Ôn 06–10 + 11–15 · đếm lỗi cách (den/dem) trong sổ lỗi · nói 3' tả căn nhà của mình</td></tr></tbody></table></div>
+<h4>Tuần 3 — giới từ và quá khứ · <strong>hết A1</strong></h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 17–23: mệnh lệnh · khung câu Satzklammer · giới từ +Dat · giới từ +Akk · giới từ thời gian am/im/ins · Perfekt haben · Perfekt sein, war/hatte. Ôn 16–20 → hết A1</td></tr><tr><td>Sách 2</td><td>CĐ 04 Einkaufen · CĐ 08 Verkehr/Reisen</td></tr><tr><td>Kỹ năng</td><td>hỏi đường, mua vé, hỏi giá–đổi trả · nghe thông báo ga/bến · kể lại chuyến đi bằng Perfekt · viết bưu thiếp/tin nhắn kể cuối tuần</td></tr><tr><td>Cuối tuần</td><td>Ôn 16–20 · viết 8 câu kể cuối tuần — đúng haben/sein · mini-test tổng A1</td></tr></tbody></table></div>
+<h4>Tuần 4 — cách nâng và nối câu · <strong>mốc 1</strong></h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 24–31: mạo từ sở hữu đủ 3 cách · động từ chỉ +Dativ · hai tân ngữ &amp; thứ tự · Wechselpräpositionen · wo/wohin/woher · und/aber/denn · trạng ngữ đầu câu đảo vị · Präteritum modal. Ôn 21–25 + 26–30</td></tr><tr><td>Sách 2</td><td>CĐ 05 Gesundheit</td></tr><tr><td>Kỹ năng</td><td>đóng vai đặt hẹn bác sĩ, tả triệu chứng · nghe hội thoại phòng khám · đọc thư/thông báo ngắn · viết email thân mật 50–80 từ (xin nghỉ ốm, hỏi thăm)</td></tr><tr><td>Cuối tuần</td><td>Ôn 21–25 + 26–30 · <strong>mốc kiểm tra 1</strong> — đối chiếu bảng mốc cuối file</td></tr></tbody></table></div>
+<h4>Tuần 5 — kể quá khứ và mệnh đề phụ</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 32–39: chọn Perfekt/war/Präteritum · động từ phản thân · weil/denn · dass/wenn/deshalb/sonst · đuôi tính từ sau der · sau ein/kein/mein · số thứ tự &amp; ngày · so sánh hơn/nhất. Ôn 31–35</td></tr><tr><td>Sách 2</td><td>CĐ 10 Freizeit/Hobbys · CĐ 06 Arbeit/Beruf</td></tr><tr><td>Kỹ năng</td><td>kể cuối tuần/kỳ nghỉ bằng cả ba thì · nói về công việc &amp; lịch hẹn · đọc tin rao, đoạn báo A2 · viết email kể trải nghiệm</td></tr><tr><td>Cuối tuần</td><td>Ôn 31–35 · nói 3–4' kể chuyện có weil/dass, không script</td></tr></tbody></table></div>
+<h4>Tuần 6 — vị trí, phản thân, từ ghép · <strong>hết A2</strong></h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 40–46: am schnellsten/der schnellste · liegen–legen, stehen–stellen · phản thân Akk/Dat · động từ + giới từ cố định · wo(r)-/da(r)- · tiền tố tách–không–biến đổi · từ ghép &amp; hậu tố đoán giống. Ôn 36–40 + 41–45 → hết A2</td></tr><tr><td>Sách 2</td><td>CĐ 07 Ausbildung · CĐ 14 Menschen/Beziehungen</td></tr><tr><td>Kỹ năng</td><td>tả người quen (ngoại hình, tính cách — đuôi tính từ, so sánh) · hỏi đăng ký khóa học · đọc giới thiệu trường–khóa · viết email hỏi thông tin</td></tr><tr><td>Cuối tuần</td><td>Ôn 36–40 + 41–45 · tự test tổng A2: làm lại các Teil C sai nhiều nhất</td></tr></tbody></table></div>
+<h4>Tuần 7 — giả định lịch sự và câu phức</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 47–54: Konj II lịch sự könnten/würden &amp; câu hỏi gián tiếp · nguyên mẫu không zu · nguyên mẫu có zu &amp; dấu phẩy · um/ohne/statt…zu · TEKAMOLO · seit/vor/in +Dat · Präteritum động từ mạnh · mệnh đề thời gian als/wenn/nachdem/bevor. Ôn 46–50</td></tr><tr><td>Sách 2</td><td>CĐ 11 Medien/Kommunikation · CĐ 12 Feste/Einladungen</td></tr><tr><td>Kỹ năng</td><td>viết email bán trang trọng đầu tiên (könnten/würden) · mời–đề xuất–từ chối lịch sự (nhịp Sprechen Teil 3) · nghe cuộc gọi điện · đọc thư mời</td></tr><tr><td>Cuối tuần</td><td>Ôn 46–50 · viết một email bán trang trọng đủ 4 ý</td></tr></tbody></table></div>
+<h4>Tuần 8 — thời gian, bị động, hành chính · <strong>mốc 2</strong></h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 55–62: Plusquamperfekt · Konj II ước &amp; lời khuyên · Konj II quá khứ · Passiv hiện tại &amp; các thời · Passiv modal, ba vai trò werden, Futur I · lassen · Genitiv &amp; N-Deklination · tính từ làm danh từ. Ôn 51–55 + 56–60</td></tr><tr><td>Sách 2</td><td>CĐ 13 Ämter/Dienstleistungen → <strong>hết 14 chủ đề</strong></td></tr><tr><td>Sách 3</td><td>file 00 Tổng quan · file 01 Lesen · file 02 Hören — đọc chiến lược, mỗi phần làm một bài DW</td></tr><tr><td>Cuối tuần</td><td>Ôn 51–55 + 56–60 · <strong>mốc kiểm tra 2</strong> — đối chiếu bảng mốc</td></tr></tbody></table></div>
+<h4>Tuần 9 — câu phức nâng · chiến lược sản xuất</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 63–69: mệnh đề quan hệ · quan hệ + giới từ, dessen/deren · damit/um…zu/indem · trục thời gian nâng cao · từ nối cặp sowohl/weder · je…desto · giới từ Genitiv. Ôn 61–65</td></tr><tr><td>Sách 3</td><td>file 03 Schreiben · file 04 Sprechen · file 05 Sprachbausteine</td></tr><tr><td>Kỹ năng</td><td>email đúng khung 30' theo rubric 3 tiêu chí · nói Teil 2–3 có ghi âm, tự chấm · Sprachbausteine theo chiến lược file 05</td></tr><tr><td>Cuối tuần</td><td>Ôn 61–65 · một email bấm giờ tự chấm + người dạy chấm</td></tr></tbody></table></div>
+<h4>Tuần 10 — khép B1 · mini-mock</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 1</td><td>Bài 70–72: đuôi tính từ không mạo từ · Partizip I/II làm tính từ · falls/bis/solange/sodass. Ôn 66–70 + 71–72 → <strong>hết 72 bài + 15 ôn</strong></td></tr><tr><td>Sách 2</td><td>không chủ đề mới — ôn lại 2 chủ đề yếu nhất theo sổ lỗi</td></tr><tr><td>Sách 3</td><td>file 06 đề luyện tổng + gộp tuần 1–2 của kế hoạch file 07: khối Lesen + Sprachbausteine đúng 90' · Hören audio không dừng · Schreiben 30'</td></tr><tr><td>Cuối tuần</td><td>chấm theo Teil, điền phiếu điểm · chốt tối đa 3 điểm yếu lớn cho 2 tuần cuối</td></tr></tbody></table></div>
+<h4>Tuần 11 — thi thử lần 1 (Đề A)</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 3</td><td>file 07 tuần 3: Schriftliche 150' liên tục bằng Đề A (Übungstest telc) · Mündliche 20' chuẩn bị + ~15' ghi âm · buổi chấm riêng</td></tr><tr><td>Sách 1 + 2</td><td>ôn nền đúng chỗ theo bảng chữa lỗi file 07 mục 7.2 — mỗi nhóm lỗi chỉ mở lại một bài</td></tr><tr><td>Nói</td><td>giữ nhịp 10–15'/buổi, ưu tiên Teil yếu nhất</td></tr><tr><td>Cuối tuần</td><td>điền cột Mock 1 · so ngưỡng 135/225 viết + 45/75 nói</td></tr></tbody></table></div>
+<h4>Tuần 12 — thi thử lần 2 (Đề B) · giảm tải</h4>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Nội dung</th></tr></thead><tbody><tr><td>Sách 3</td><td>file 07 tuần 4: lặp đúng quy trình với Đề B · so hai phiếu điểm · quyết định theo mục 6.2 file 07</td></tr><tr><td>Sách 1 + 2</td><td>chỉ ôn sổ lỗi — không bài format mới, không đề mới</td></tr><tr><td>Nói</td><td>nói nhẹ 10'/ngày giữ nhịp, không phân tích nữa</td></tr><tr><td>Cuối tuần</td><td><strong>mốc kiểm tra 3</strong> — quyết định đăng ký · checklist ngày thi · 2 ngày cuối chỉ ôn nhẹ</td></tr></tbody></table></div>
+<h2>Ôn từ vựng tuần 9–12 — theo độ hay vào đề</h2>
+<div class="tbl"><table><thead><tr><th>Ưu tiên</th><th>Chủ đề</th><th>Vì</th></tr></thead><tbody><tr><td>cao</td><td>CĐ 11 thư từ · CĐ 12 mời/lễ hội · CĐ 05 sức khỏe · CĐ 06 công việc</td><td>Schreiben email 4 ý · Sprechen Teil 2–3 (thảo luận, lên kế hoạch)</td></tr><tr><td>trung</td><td>CĐ 01 bản thân · CĐ 13 hành chính · CĐ 08 đi lại · CĐ 10 sở thích</td><td>Sprechen Teil 1 · Lesen Teil 3 ghép mục · Hören thông báo</td></tr><tr><td>theo sổ lỗi</td><td>các chủ đề còn lại</td><td>bổ sung từ cho Lesen/Hören chung</td></tr></tbody></table></div>
+<p>Sau tuần 8 không còn chủ đề mới; ôn theo sổ lỗi, ưu tiên chủ đề đề telc hay đụng theo thứ tự bảng trên. Cách ôn một chủ đề cũ: 15' quét lại bảng từ vựng lõi (che cột nghĩa tự kiểm) → 10' đọc lại Redemittel → nói/viết một đoạn ngắn dùng cụm đó. Không học lại từng từ.</p>
+<h2>Mốc kiểm tra cuối tuần 4 · 8 · 12</h2>
+<div class="tbl"><table><thead><tr><th>Mốc</th><th>Học viên phải làm được</th></tr></thead><tbody><tr><td><strong>Cuối tuần 4</strong> (hết Bài 31, đang A2)</td><td>nói 3' không script về bản thân–nhà ở–sức khỏe · viết email thân mật 50–80 từ đủ ý · làm lại Ôn 26–30 Teil A ≥ 70% · nghe hội thoại A1–A2 hiểu ý chính. <strong>Trượt:</strong> ôn lại đúng bài đáp án chỉ ra; không đi tiếp khi cách còn lỗi nhiều</td></tr><tr><td><strong>Cuối tuần 8</strong> (hết Bài 62, hết 14 chủ đề, đọc file 00–02)</td><td>kể được format đề telc B1 từng phần · viết email bán trang trọng đủ 4 ý đúng register trong 30' · Ôn 56–60 ≥ 65% · đã tô thử Antwortbogen</td></tr><tr><td><strong>Cuối tuần 12</strong> (hai lần thi thử)</td><td>cả hai phiếu ≥ 135/225 viết <strong>và</strong> ≥ 45/75 nói → đăng ký/giữ ngày thi · trượt cùng một phần hai lần → lùi ngày, quay lại chu trình chữa lỗi (file 07 mục 8.2) — thi lại được riêng một phần</td></tr></tbody></table></div>
+<h2>Khi lệch lịch</h2>
+<p>Trễ hay lệch kế hoạch là chuyện thường — tra đúng tình huống. Hai nguyên tắc giữ xuyên suốt: không cắt bài ôn, không thêm giờ.</p>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Xử lý</th></tr></thead><tbody><tr><td>trễ 1–3 bài trong một tuần</td><td>dồn vào tuần 10 (vốn chỉ 3 bài mới); không cắt bài ôn</td></tr><tr><td>chẩn đoán thấp hơn kỳ vọng</td><td>học đủ từ Bài 01; thêm 1 tuần đệm trước Sách 3 hoặc lùi mục tiêu ngày thi</td></tr><tr><td>ngày thi cố định sớm hơn 12 tuần</td><td>giữ nguyên tuần 1–8; rút gọn Sách 3 theo file 07 mục 8.1 — vẫn bắt buộc ít nhất một lần thi thử đủ 150'</td></tr><tr><td>bắt buộc phải cắt bài</td><td>đọc lướt Bài 66, 68, 70, 71 (ít ảnh hưởng trực tiếp đến Sprachbausteine/Schreiben); không bao giờ cắt ba cách, vị trí động từ, từ nối, Konj II</td></tr><tr><td>một kỹ năng yếu rõ</td><td>thay khối kỹ năng 60' của ngày bằng phần đó — không thêm giờ, không hy sinh ôn cũ</td></tr><tr><td>quá tải</td><td>giảm còn 1 bài mới/ngày trong tuần đó, giữ ngày 5 tự kiểm tra — chậm một tuần rẻ hơn đổ vỡ ở tuần 9</td></tr></tbody></table></div>
+<p><em>Văn ngắn, bảng là chính. Tham chiếu "Bài NN" → Sách 1, "CĐ NN" → Sách 2, "file 0N" → Sách 3. Hai nguồn ngoài bắt buộc chuẩn bị từ tuần 8: gói telc Übungstest (Đề A) và khóa DW Deine Deutschprüfung B1 — link trong file 00 Sách 3.</em></p></article>
+  <footer class="site-footer">
+  <span>Giáo trình tiếng Đức A1–B1 cho người Việt · telc Deutsch B1</span>
+  <span>HTML tĩnh · chạy trên GitHub Pages</span>
+</footer>
+</main>
+
+</body>
+</html>

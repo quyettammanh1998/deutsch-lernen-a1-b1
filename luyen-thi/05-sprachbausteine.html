@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachbausteine</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="04-sprechen.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Sprachbausteine</span>
+    <a class="navbtn nav-next" href="06-de-luyen-tong.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Sprachbausteine</h1>
+    <p class="intro">Hai Teil kiểm tra ngữ pháp và từ vựng trong văn bản — chiến lược làm bài, bẫy hay gặp và ba bài luyện đúng format với đáp án giải thích. Học viên đã quen format này qua Teil A và Teil C của các bài ôn trong Sách 1; phần này nhắc lại cơ chế và nâng lên độ khó B1 thật.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Vị trí trong đề<ul><li>câu 21–40 · chung 90 phút với Lesen</li><li>30/225 điểm — nhẹ nhưng "ăn điểm nhanh"</li></ul></li><li>Teil 1 · Grammatik<ul><li>lá thư + 10 chỗ trống, mỗi chỗ chọn a/b/c</li><li>cấu trúc trước · nghĩa sau</li></ul></li><li>Teil 2 · Lexik<ul><li>văn bản + 10 chỗ trống, khung 15 từ a–o</li><li>mỗi từ dùng một lần · 5 từ dư làm nhiễu</li></ul></li><li>Quy trình 5 bước<ul><li>đọc mạch · xếp loại chỗ trống · câu chắc trước · loại trừ chéo · đọc lại</li></ul></li><li>Bẫy của người Việt<ul><li>cụm quen sai cấu trúc · giới từ dịch từ Việt · đảo vị trí động từ</li></ul></li><li>Luyện &amp; sổ lỗi<ul><li>3 bài luyện · sổ lỗi 5 nhóm · mục tiêu ≥7/10 mỗi Teil</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><div class="tbl"><table><thead><tr><th></th><th>Teil 1 · Grammatik</th><th>Teil 2 · Lexik</th></tr></thead><tbody><tr><td>Văn bản</td><td>một lá thư, thân mật hoặc bán trang trọng</td><td>một văn bản: thư, thông báo hoặc bài viết ngắn</td></tr><tr><td>Nhiệm vụ</td><td>10 chỗ trống, mỗi chỗ chọn a/b/c</td><td>10 chỗ trống, chọn từ khung 15 từ a–o</td></tr><tr><td>Số câu</td><td>21–30</td><td>31–40</td></tr><tr><td>Kiểm tra chính</td><td>cách, vị trí động từ, từ nối, thì, dạng từ</td><td>giới từ, từ nối, trạng từ, đại từ, cụm cố định</td></tr><tr><td>Điểm</td><td>15</td><td>15</td></tr><tr><td>Đề mẫu trong Übungstest</td><td>trang in 12</td><td>trang in 13</td></tr><tr><td>Đáp án chính thức</td><td>Lösungsschlüssel tr. 41<button class="spk" type="button" data-say="Lösungsschlüssel tr. 41" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Lösungsschlüssel tr. 41<button class="spk" type="button" data-say="Lösungsschlüssel tr. 41" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p>Bốn điều cần nhớ trước khi luyện:</p>
+<ul><li>Hai Teil này <strong>dùng chung khối 90 phút với Lesen</strong> — không ai phân giờ hộ. Tỷ lệ an toàn: khoảng <strong>25 phút</strong> cho cả phần (12' Teil 1 + 11' Teil 2 + 2' đọc lại).</li><li>Đáp án đi vào <strong>dải 21–40</strong> của trang Antwortbogen khối Lesen/Sprachbausteine — trang này <strong>bị thu sau 90 phút</strong>, không đợi đến cuối buổi viết.</li><li>Khác với bài ôn Sách 1: cùng format nhưng độ khó B1 thật — văn bản dài hơn khoảng một rưỡi, có đủ hiện tượng B1 (Konj II quá khứ, Passiv, Relativsatz có giới từ, giới từ + Genitiv, N-Deklination, câu hỏi gián tiếp) và nhiễu tinh hơn.</li><li>Trọng số chỉ 30/225 — nhẹ nhất cả bài, nhưng mỗi câu xử lý nhanh nên đây là <strong>điểm rẻ nhất</strong>: phần gom điểm để bù cho Lesen biến động. Đừng dồn quá 28 phút vào đây.</li></ul>
+<p>&gt; ⚠ <strong>Làm phần này trước hay sau Lesen?</strong> Không có quy định — trong 90 phút chung, tự chọn thứ tự. Hai trường phái: theo thứ tự đề (Lesen trước) hoặc Sprachbausteine trước để khởi động và gom điểm nhanh khi đầu còn tỉnh. Cái nào cũng được, miễn đặt <strong>trần cứng ~25–28 phút</strong> và chừa 5 phút cuối chuyển đáp án. Quyết định một lần trong luyện tập rồi giữ nguyên đến ngày thi.</p>
+<p>Năm bước này áp dụng cho cả hai dạng — luyện đến mức tự động:</p>
+<p>1. <strong>Đọc mạch một lần, chưa điền</strong> (1–2 phút): ai viết, viết cho ai, chuyện gì, xưng hô du hay Sie. Mạch văn là công cụ phân biệt hai phương án gần nghĩa về sau.<br>
+2. <strong>Điểm danh chỗ trống</strong> (~1 phút): lướt qua 10 chỗ, đánh dấu chỗ "thấy ngay loại từ" (giới từ + cách, tiền tố động từ tách…) và chỗ mơ hồ.<br>
+3. <strong>Làm câu chắc trước</strong>: mỗi câu theo micro-quy trình ở mục 3–4. Tô ngay đáp án chắc vào phiếu, không ôm dở.<br>
+4. <strong>Câu khó bằng loại trừ chéo</strong>: Teil 2 — mỗi từ một lần nên câu chắc "khóa" từ, câu mơ hồ chỉ còn ít ứng viên; Teil 1 — so từng phương án với cấu trúc câu, một phương án chỉ đúng khi đúng <strong>cả cấu trúc lẫn nghĩa</strong>.<br>
+5. <strong>Đọc lại toàn văn thành một mạch</strong> (~2 phút) rồi rà phiếu: chỗ đã điền phải làm câu chạy trơn; dải 21–40 không để trống — không có trừ điểm cho câu sai.</p>
+<h4>3.1 Đề trông như thế nào</h4>
+<p>Một lá thư khoảng 120–180 từ — thư bạn bè (du) hoặc thư cho người quen/cơ quan (Sie) — với 10 chỗ trống đánh số 21–30. Lời chào và kết thư thường in sẵn, không phải chỗ trống. Mỗi chỗ có ba phương án a/b/c, trong đó thường có một phương án sai cấu trúc rõ (loại ngay) và hai phương án cần so nghĩa.</p>
+<h4>3.2 Micro-quy trình cho từng câu</h4>
+<p>1. <strong>Che ba phương án</strong>, đọc câu và tự hỏi: chỗ trống này thiếu <em>loại</em> từ gì? (bảng 3.3)<br>
+2. <strong>Mở phương án, loại trừ bằng cấu trúc</strong>: sai cách sau giới từ, sai vị trí động từ, sai dạng/đuôi → gạch.<br>
+3. <strong>Còn hai phương án</strong> → so nghĩa trong mạch thư (während/bevor/nachdem chỉ khác nhau ở trục thời gian; trotzdem/deshalb/übrigens chỉ khác vai trò mạch).<br>
+4. <strong>Đọc lại nguyên câu</strong> với đáp án đã chọn — câu phải trơn về cấu trúc và hợp lý về nghĩa. Chưa chắc thì tô tạm + đánh dấu trong đề, không dừng lâu.</p>
+<h4>3.3 Bảng tra: nhìn chỗ trống → đoán đề hỏi gì → ôn bài nào</h4>
+<div class="tbl"><table><thead><tr><th>Dấu hiệu quanh chỗ trống</th><th>Đề đang hỏi</th><th>Ôn Grammatik</th></tr></thead><tbody><tr><td>chỗ trống sau giới từ (mit ___, für ___, während ___)</td><td>cách của danh từ/đại từ theo sau</td><td>Bài 13, 19–21, 27, 69</td></tr><tr><td>chỗ trống ở vị trí động từ hoặc cuối câu</td><td>vị trí động từ V2, khung câu, động từ tách, Partizip II</td><td>Bài 06, 16, 18, 22–23</td></tr><tr><td>chỗ trống đầu vế hoặc giữa hai vế</td><td>từ nối + trật tự (weil/dass/deshalb/obwohl/sobald)</td><td>Bài 29, 34–35, 54, 65, 67, 72</td></tr><tr><td>chỗ trống là một dạng động từ</td><td>thì và thể: Präteritum, Plusquamperfekt, Konj II, Passiv</td><td>Bài 31–32, 47, 53, 55–59</td></tr><tr><td>chỗ trống đứng trước danh từ</td><td>mạo từ, đuôi tính từ, Genitiv, N-Deklination</td><td>Bài 24, 36–37, 61, 70</td></tr><tr><td>chỗ trống thay cho danh từ đã có</td><td>đại từ theo cách, đại từ quan hệ, da(r)-/wo(r)-</td><td>Bài 14, 44, 63–64</td></tr><tr><td>chỗ trống trong cụm cố định</td><td>động từ/tính từ + giới từ, động từ phản thân</td><td>Bài 33, 42–43</td></tr><tr><td>chỗ trống trước nguyên mẫu</td><td>có/không zu; um/ohne/statt … zu</td><td>Bài 48–50</td></tr></tbody></table></div>
+<h4>3.4 Ba lỗi cần nhắc trước mỗi lần làm</h4>
+<ul><li><strong>Không chọn theo "âm thanh quen".</strong> <em>„weil ich habe"</em> nghe quen nhưng sai trật tự — kiểm tra vị trí động từ trước, nghĩa sau.</li><li><strong>Giới từ đúng nghĩa vẫn có thể sai</strong> nếu cách đi sau nó không khớp (<em>„mit meinen Freund"</em> đúng nghĩa, sai cách — phải <em>„mit meinem Freund"</em>).</li><li><strong>Từ nối đúng nghĩa vẫn có thể sai</strong> nếu trật tự vế sau nó không khớp (denn + V2 ≠ weil + cuối vế).</li></ul>
+<h4>4.1 Đề trông như thế nào</h4>
+<p>Một văn bản khoảng 100–150 từ (thư, thông báo, bài giới thiệu dịch vụ) với 10 chỗ trống 31–40. Phía trên hoặc bên cạnh là <strong>khung a–o: 15 từ đã ở đúng dạng cần dùng</strong> — không chia, không biến đổi. Mỗi từ dùng nhiều nhất một lần; <strong>5 từ là từ dư</strong> cố tình làm nhiễu.</p>
+<h4>4.2 Quy trình "chia khung"</h4>
+<p>1. Đọc toàn văn một lần, chưa điền — nắm mạch và register.<br>
+2. <strong>Chia khung theo loại từ</strong> (~2 phút): ghi cạnh mỗi từ trong khung một ký hiệu — P = giới từ, K = từ nối, A = trạng từ/tiểu từ, D = đại từ/quan hệ/sở hữu, W = từ nội dung (động/tính/danh). Khung 15 từ thường chỉ có 1–3 từ mỗi loại → chỗ trống loại nào chỉ thử từ loại đó.<br>
+3. Ghi loại từ cần ở lề từng chỗ trống.<br>
+4. <strong>Điền câu chắc trước, gạch từ đã dùng trong khung</strong> — câu mơ hồ sẽ chỉ còn 1–2 ứng viên.<br>
+5. Đọc lại mạch; chỗ nào "đúng cục bộ nhưng lệch mạch" phải xem lại. Và <strong>đừng nhét nốt 5 từ dư</strong> — sau khi điền đủ 10 chỗ, trong khung còn từ là đúng thiết kế.</p>
+<h4>4.3 Khung thường chứa nhóm từ nào</h4>
+<div class="tbl"><table><thead><tr><th>Nhóm</th><th>Nhận ra chỗ trống bằng</th><th>Ví dụ từ trong khung</th></tr></thead><tbody><tr><td>giới từ</td><td>theo sau là danh từ/đại từ, hoặc đứng trong cụm cố định</td><td>für, bei, seit, über, wegen<button class="spk" type="button" data-say="für, bei, seit, über, wegen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>từ nối</td><td>nối hai vế hoặc mở vế phụ (nhìn vị trí động từ)</td><td>weil, dass, obwohl, damit, denn</td></tr><tr><td>trạng từ/tiểu từ</td><td>đứng giữa câu, bổ nghĩa cho động từ hoặc cả câu</td><td>noch, schon, erst, nur, sogar<button class="spk" type="button" data-say="noch, schon, erst, nur, sogar" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>đại từ/quan hệ/sở hữu</td><td>đứng trước danh từ hoặc mở vế quan hệ</td><td>die, das, ihre, sich, es<button class="spk" type="button" data-say="die, das, ihre, sich, es" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>từ nội dung theo chủ đề</td><td>khớp nghĩa mạch văn; hay nằm trong cụm cố định</td><td>stattfinden, nachzahlen, geplant</td></tr></tbody></table></div>
+<h4>4.4 Hai kiểu nhiễu đặc trưng</h4>
+<ul><li><strong>Cùng loại từ:</strong> ba giới từ cho một chỗ trống — chọn theo cụm cố định và cách đi sau (<em>„bedanke mich ___ Ihre Mühe"</em> → für, không phải über).</li><li><strong>Nửa của cặp nối:</strong> đề đã có <em>einerseits/entweder/sowohl/je</em> thì chỗ trống tương ứng gần như chắc chắn là nửa kia (<em>andererseits/oder/als auch/desto</em>) — nếu nửa kia nằm trong khung, đó là điểm chắc.</li></ul>
+<div class="tbl"><table><thead><tr><th>Bẫy</th><th>Nó trông như</th><th>Thoát bằng</th></tr></thead><tbody><tr><td>Cụm quen nhưng sai trật tự</td><td><em>„…, weil ich habe…"</em> hay <em>„deshalb ich kann"</em><button class="spk" type="button" data-say="…, weil ich habe…&quot; hay „deshalb ich kann" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Kiểm tra vị trí động từ <strong>trước khi</strong> chọn từ nối/trạng từ: weil → cuối vế, deshalb → V2</td></tr><tr><td>Giới từ dịch từ tiếng Việt</td><td>"trên xe buýt" → <em>auf dem Bus</em> (đúng: <em>im Bus</em>); "trong lúc vắng mặt" → <em>bei meiner Abwesenheit</em> (đúng: <em>während</em>)</td><td>Học giới từ theo cụm như từ vựng (Bài 19–21, 43, 69); không dịch từng giới từ</td></tr><tr><td>freuen auf/über<button class="spk" type="button" data-say="freuen auf/über" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><em>„freue mich über die Party morgen"</em><button class="spk" type="button" data-say="freue mich über die Party morgen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>auf + Akk = sắp tới; über + Akk = đang/đã xảy ra — nhìn thời điểm trong mạch (Bài 43)</td></tr><tr><td>Đuôi tính từ để trống</td><td><em>„mit frisch_ Brot"</em></td><td>Quy một chiều: giống → cách → số → loại mạo từ (Bài 36–37, 70)</td></tr><tr><td>kein trước tính từ</td><td><em>„das ist kein nötig"</em><button class="spk" type="button" data-say="das ist kein nötig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kein chỉ phủ định danh từ; trước tính từ/trạng từ/động từ → nicht (Bài 11)</td></tr><tr><td>helfen + tân ngữ trực tiếp</td><td><em>„ich helfe dich"</em></td><td>Nhóm động từ Dativ: helfen dir, danken dir, antworten dir (Bài 25)</td></tr><tr><td>Hai tân ngữ sai thứ tự</td><td><em>„ich gebe das Buch dir"</em> nhưng <em>„ich gebe dir es"</em></td><td>Danh từ: Dativ trước Akkusativ; đại từ: Akkusativ trước Dativ (Bài 26)</td></tr></tbody></table></div>
+<p><strong>Mục tiêu điểm.</strong> Phần này chỉ 30/225 nhưng là điểm "rẻ" nhất toàn bài — mỗi câu xử lý trong khoảng một phút. Đặt mục tiêu luyện ổn định <strong>≥7/10 mỗi Teil</strong> (tổng ≥21–24/30) để tạo đệm cho Lesen biến động; đỗ viết cần 135/225 cộng dồn, không có ngưỡng riêng từng Teil.</p>
+<p><strong>Kịch bản ba buổi.</strong></p>
+<div class="tbl"><table><thead><tr><th>Buổi</th><th>Việc làm</th><th>Điểm cần nhấn</th></tr></thead><tbody><tr><td>1 — chẩn đoán Teil 1</td><td>Học viên làm Bài luyện 1 trong 12 phút bấm giờ, tự chấm bằng đáp án</td><td>Với mỗi câu sai chỉ hỏi: "chỗ trống thiếu loại từ gì? dấu hiệu nào quyết định?" — bắt học viên tự nêu quy tắc, không giảng lại ngữ pháp</td></tr><tr><td>2 — Teil 2</td><td>Trước khi làm Bài luyện 2: chia khung theo loại từ trong 2 phút (mục 4.2), rồi làm trong 10–12 phút</td><td>Khen đúng chỗ học viên loại trừ được bằng "mỗi từ một lần"; chỉ ra chỗ bị nhiễu bởi từ cùng loại</td></tr><tr><td>3 — ghép lại</td><td>Bài luyện 3 trong <strong>25 phút liên tục</strong>, chuyển đáp án vào dải 21–40 của phiếu (in trang Antwortbogen khối Lesen/Sprachbausteine, tr. 22–27 của Übungstest)</td><td>Đây là mini-mock cho kỳ thi thử ở file 06 — không dừng, không tra từ, đúng nhịp phòng thi</td></tr></tbody></table></div>
+<p><strong>Sổ lỗi năm nhóm.</strong> Mỗi câu sai ghi một dòng theo nhóm: ① cách sau giới từ/động từ · ② vị trí động từ–khung câu · ③ cụm cố định · ④ từ nối–trật tự vế · ⑤ chọn từ theo nghĩa. Lỗi nào lặp hai lần → dừng luyện đề, quay lại đúng bài Grammatik (bảng 3.3) rồi mới luyện tiếp.</p>
+<p><strong>Luyện thêm đúng format (miễn phí, DW).</strong> Bài <em>Vorbereitung: Sprachbausteine</em>: https://learngerman.dw.com/de/vorbereitung-sprachbausteine/l-73102270 — và <em>Unser Test für dich: Sprachbausteine</em> đúng format 20 câu: https://learngerman.dw.com/de/unser-test-f%C3%BCr-dich-sprachbausteine/l-73101104 — chỉ làm <em>Unser Test</em> <strong>một lần</strong>, sau Bài luyện 3, như một đợt đo nữa trước thi thử.</p>
+<p><strong>Với người học hay "cảm".</strong> Cấm chọn theo âm thanh quen: bắt ghi ra lề "loại từ + dấu hiệu quyết định" cho ba câu đầu mỗi bài, đến khi thành thói quen.</p>
+<p>Ba bài dưới đây <strong>tự soạn theo format</strong> — không phải đề thật. Làm bằng bút chì, bấm giờ, ghi đáp án vào dải 21–40 trên một tờ phiếu giả lập (hoặc trang Antwortbogen in từ Übungstest). Độ khó nhắm tương đương đề thật B1.</p>
+<h4>Bài luyện 1 · Teil 1 — lá thư, 10 câu a/b/c (12 phút)</h4>
+<p>Đọc thư của An cho Lan và chọn a, b hoặc c cho mỗi chỗ trống 21–30.</p>
+<p><strong>Liebe Lan,</strong></p>
+<p><strong class="de">danke für deine Nachricht! Ja, ich bin letzte Woche endlich in die neue Wohnung gezogen. Sie liegt (21)___ Stadtzentrum, nur fünf Minuten von der U-Bahn. Die Wohnung ist kleiner (22)___ meine alte, aber dafür ist sie viel heller. (23)___ ich umgezogen bin, habe ich eine Woche lang nur Kisten ausgepackt — das war ziemlich anstrengend. Jetzt hängen schon Bilder an (24)___ Wand und es fühlt sich langsam wie ein Zuhause an.</strong></p>
+<p><strong class="de">Mein Deutschkurs hat auch schon angefangen. Er findet dreimal pro Woche (25)___ und macht mir wirklich Spaß. Unsere Lehrerin erklärt alles sehr geduldig. Wenn ich früher mehr Zeit (26)___, hätte ich schon viel früher einen Kurs gemacht. Nächste Woche müssen wir eine kleine Präsentation halten — ich freue mich schon (27)___, obwohl ich ein bisschen nervös bin.</strong></p>
+<p><strong class="de">(28)___ hast du eigentlich schon überlegt, ob du mich besuchen kommst? Ich würde mich sehr freuen, (29)___ du im Mai Zeit hast. Wir könnten zusammen an den See fahren und ich zeige dir die Stadt. Sag mir einfach Bescheid, (30)___ du dich entschieden hast!</strong></p>
+<p><strong class="de">Viele Grüße</strong><button class="spk" type="button" data-say="Viele Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>An</strong></p>
+<div class="tbl"><table><thead><tr><th></th><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>21</td><td>ins</td><td>im</td><td>am</td></tr><tr><td>22</td><td>als</td><td>wie</td><td>so</td></tr><tr><td>23</td><td>Während<button class="spk" type="button" data-say="Während" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Bevor</td><td>Nachdem</td></tr><tr><td>24</td><td>der</td><td>die</td><td>dem</td></tr><tr><td>25</td><td>aus</td><td>an</td><td>statt</td></tr><tr><td>26</td><td>hätte gehabt<button class="spk" type="button" data-say="hätte gehabt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gehabt hätte<button class="spk" type="button" data-say="gehabt hätte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hatte</td></tr><tr><td>27</td><td>davon</td><td>dafür<button class="spk" type="button" data-say="dafür" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>darauf</td></tr><tr><td>28</td><td>Trotzdem</td><td>Übrigens<button class="spk" type="button" data-say="Übrigens" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Deshalb</td></tr><tr><td>29</td><td>ob</td><td>als</td><td>wenn</td></tr><tr><td>30</td><td>sobald</td><td>bevor</td><td>während<button class="spk" type="button" data-say="während" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<h4>Bài luyện 2 · Teil 2 — văn bản, 10 chỗ trống, khung a–o (10 phút)</h4>
+<p>Điền vào chỗ trống 31–40 trong thư của Minh Tran gửi trường dạy, bằng từ trong khung. Mỗi từ chỉ dùng một lần; có 5 từ không cần dùng.</p>
+<div class="tbl"><table><thead><tr><th>a) auf</th><th>b) denn</th><th>c) deshalb</th><th>d) für</th><th>e) kürzlich</th></tr></thead><tbody><tr><td>f) mit</td><td>g) nach</td><td>h) nachzahlen</td><td>i) noch</td><td>j) um</td></tr><tr><td>k) seit</td><td>l) über<button class="spk" type="button" data-say="l) über" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>m) vor</td><td>n) weil</td><td>o) zu</td></tr></tbody></table></div>
+<p><strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<p><strong class="de">seit drei Monaten besuche ich den Deutschkurs B1.2 an Ihrer Sprachschule. Leider hat mein Arbeitgeber (31)___ entschieden, meine Arbeitszeiten zu ändern. (32)___ kann ich den Kurs am Vormittag nicht mehr besuchen. Ich schreibe Ihnen, (33)___ Sie zu fragen: Ist es möglich, in den Abendkurs zu wechseln?</strong></p>
+<p><strong class="de">Meiner Information (34)___ findet der Abendkurs montags und mittwochs von 18 bis 20 Uhr statt. Diese Zeiten passen mir sehr gut, (35)___ ich erst um 17 Uhr Feierabend habe. Außerdem möchte ich (36)___ fragen, ob ich wegen der Änderung etwas (37)___ muss.</strong></p>
+<p><strong class="de">Ich bedanke mich schon jetzt (38)___ Ihre Mühe und freue mich (39)___ eine baldige Antwort. Ich wünsche Ihnen alles Gute und verbleibe (40)___ freundlichen Grüßen</strong><br>
+<strong>Minh Tran</strong></p>
+<h4>Bài luyện 3 · Thi thử mini — cả phần trong 25 phút</h4>
+<p>Không nghỉ giữa hai Teil: Teil 1 mục tiêu ~12 phút, Teil 2 ~11 phút, chừa ~2 phút đọc lại mạch và rà đáp án. Đây là đợt diễn tập trước cho thi thử 150 phút ở file 06.</p>
+<h5>Teil 1 · lá thư (câu 21–30)</h5>
+<p>Đọc thư của Minh Tran gửi Frau Berg — người hàng xóm sẽ tưới cây giúp — và chọn a, b hoặc c.</p>
+<p><strong>Sehr geehrte Frau Berg,</strong></p>
+<p><strong class="de">herzlichen Dank, dass Sie (21)___ meiner Abwesenheit meine Blumen gießen möchten. Ich fahre am Freitag früh los und komme erst (22)___ zwei Wochen zurück. Der Schlüssel liegt auf dem kleinen Tisch im Flur — ich habe ihn gestern dort (23)___, damit Sie ihn leicht finden.</strong></p>
+<p><strong class="de">Die Blumen im Wohnzimmer brauchen nur zweimal pro Woche Wasser, aber die auf dem Balkon müssen Sie jeden Tag gießen, (24)___ es sehr warm ist. Falls es regnet, brauchen Sie natürlich nichts zu tun. Die Gießkanne (25)___ im Keller neben der Tür — da ist es schön kühl. Und machen Sie (26)___ bitte keine Sorgen, wenn einmal eine Pflanze vertrocknet — das ist wirklich nicht schlimm.</strong></p>
+<p><strong class="de">Könnten Sie mir noch kurz sagen, (27)___ der Schlüssel auch für den Keller passt? Und falls Sie einmal nicht kommen können: Sagen Sie mir bitte rechtzeitig Bescheid, (28)___ ich noch jemand anderen fragen kann. Ich weiß sehr gut, (29)___ viel Arbeit das ist — deshalb bringe ich Ihnen ein schönes Geschenk aus Vietnam mit. (30)___ Ihre Hilfe hätte ich das alles gar nicht planen können!</strong></p>
+<p><strong class="de">Vielen Dank noch einmal und bis bald!</strong><button class="spk" type="button" data-say="Vielen Dank noch einmal und bis bald!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Ihre Minh Tran</strong></p>
+<div class="tbl"><table><thead><tr><th></th><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>21</td><td>wegen</td><td>während<button class="spk" type="button" data-say="während" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>trotz</td></tr><tr><td>22</td><td>in</td><td>nach</td><td>seit</td></tr><tr><td>23</td><td>gelegen</td><td>gelegt</td><td>gestellt</td></tr><tr><td>24</td><td>als</td><td>wenn</td><td>bevor</td></tr><tr><td>25</td><td>stellt</td><td>steigt</td><td>steht</td></tr><tr><td>26</td><td>sich</td><td>dich</td><td>es</td></tr><tr><td>27</td><td>dass</td><td>ob</td><td>wenn</td></tr><tr><td>28</td><td>sodass</td><td>dass</td><td>damit</td></tr><tr><td>29</td><td>wie</td><td>was</td><td>dass</td></tr><tr><td>30</td><td>Trotz</td><td>Ohne</td><td>Mit</td></tr></tbody></table></div>
+<h5>Teil 2 · thông báo (câu 31–40)</h5>
+<p>Điền vào chỗ trống 31–40 trong thông báo của một trung tâm khu phố, bằng từ trong khung. Mỗi từ chỉ dùng một lần; có 5 từ không cần dùng.</p>
+<div class="tbl"><table><thead><tr><th>a) auf</th><th>b) bei</th><th>c) das</th><th>d) die</th><th>e) es</th></tr></thead><tbody><tr><td>f) findet</td><td>g) für<button class="spk" type="button" data-say="g) für" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>h) hatte</td><td>i) ist</td><td>j) keine</td></tr><tr><td>k) mit</td><td>l) nicht</td><td>m) sehr</td><td>n) sich</td><td>o) wäre<button class="spk" type="button" data-say="o) wäre" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p><strong>Liebe Nachbarinnen und Nachbarn,</strong></p>
+<p><strong class="de">ab nächster Woche öffnet unser Stadtteiltreff wieder seine Türen — und zwar (31)___ einem größeren Angebot als früher. Sehr dankbar sind wir (32)___ die Hilfe der vielen Freiwilligen — ohne sie (33)___ das nicht möglich gewesen.</strong></p>
+<p><strong class="de">Jeden Dienstag (34)___ jetzt ein Sprachcafé statt, bei dem man Deutsch in gemütlicher Runde üben kann und (35)___ schon mehr als zwanzig Teilnehmer hat. Wer gern kocht, kann (36)___ bei unserem Kochteam melden — wir suchen noch Leute, (37)___ gern mit anderen kochen. Auch ein Computerkurs für Anfänger (38)___ geplant; er beginnt im nächsten Monat.</strong></p>
+<p><strong class="de">Alle Angebote sind kostenlos und eine Anmeldung ist (39)___ nötig — kommen Sie einfach vorbei! Wir freuen uns (40)___ Ihren Besuch!</strong><button class="spk" type="button" data-say="Alle Angebote sind kostenlos und eine Anmeldung ist (39)___ nötig — kommen Sie einfach vorbei! Wir freuen uns (40)___ Ihren Besuch!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p></div><div class="section-label">✏️ Bài tập</div><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p>Đối chiếu chỉ sau khi làm xong. Mỗi câu sai ghi một dòng vào sổ lỗi theo 5 nhóm ở mục 6; cột cuối ghi bài Grammatik cần ôn nếu lỗi lặp lại.</p>
+<h4>Bài luyện 1 — Teil 1</h4>
+<div class="tbl"><table><thead><tr><th>Câu</th><th>Đáp án</th><th>Vì sao · ôn lại</th></tr></thead><tbody><tr><td>21</td><td>b — im</td><td>„in dem Stadtzentrum": vị trí tĩnh → in + Dativ; ins = hướng đi, am = an dem không hợp. Bài 27</td></tr><tr><td>22</td><td>a — als</td><td>so sánh hơn + als; wie chỉ cho ngang bằng (so … wie). Bài 39</td></tr><tr><td>23</td><td>c — Nachdem</td><td>việc chuyển nhà xảy ra trước: nachdem + Perfekt (bin umgezogen), vế chính Perfekt. Bài 66</td></tr><tr><td>24</td><td>a — der</td><td>an der Wand: vị trí tĩnh → Wechselpräposition + Dativ; die Wand → der. Bài 27</td></tr><tr><td>25</td><td>c — statt</td><td>stattfinden tách, tiền tố đứng cuối câu; ausfinden/anfinden không tồn tại. Bài 16</td></tr><tr><td>26</td><td>b — gehabt hätte<button class="spk" type="button" data-say="b — gehabt hätte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Konj II quá khứ: vế phụ „gehabt hätte", hätte cuối; „hatte" sai dạng/thời. Bài 57</td></tr><tr><td>27</td><td>c — darauf</td><td>sich freuen auf + Akk cho việc sắp tới; da(r)- đứng thay giới từ + đại từ. Bài 43, 44</td></tr><tr><td>28</td><td>b — Übrigens<button class="spk" type="button" data-say="b — Übrigens" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mở chủ đề mới trong thư; trotzdem/deshalb cần tiền cảnh nhượng bộ/nguyên nhân không có ở đây</td></tr><tr><td>29</td><td>c — wenn</td><td>điều kiện tương lai đi với würde; als = quá khứ một lần, ob = câu hỏi gián tiếp. Bài 54</td></tr><tr><td>30</td><td>a — sobald</td><td>„báo ngay khi quyết định xong" + Perfekt vế phụ; bevor = trước khi (ngược nghĩa). Bài 66</td></tr></tbody></table></div>
+<h4>Bài luyện 2 — Teil 2</h4>
+<div class="tbl"><table><thead><tr><th>Câu</th><th>Đáp án</th><th>Vì sao · ôn lại</th></tr></thead><tbody><tr><td>31</td><td>e — kürzlich<button class="spk" type="button" data-say="e — kürzlich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>„vừa mới quyết định" đi với Perfekt; vor cần cụm thời gian (vor einer Woche)</td></tr><tr><td>32</td><td>c — deshalb</td><td>trạng từ hệ quả đứng đầu câu mới → đảo chủ–vị (kann ich); denn nối V2 trong cùng câu. Bài 30, 35</td></tr><tr><td>33</td><td>j — um</td><td>um … zu + nguyên mẫu = mục đích („viết để hỏi"); zu không đứng một mình trước Sie. Bài 50</td></tr><tr><td>34</td><td>g — nach</td><td>cụm cố định „Meiner Information nach" = theo thông tin của tôi; nach đứng sau danh từ. Bài 19</td></tr><tr><td>35</td><td>n — weil</td><td>vế phụ động từ cuối (habe); denn đòi vế chính „ich habe". Bài 34</td></tr><tr><td>36</td><td>i — noch</td><td>tiểu từ „thêm nữa" mở ý mới sau Außerdem; schon/erst lệch nghĩa mạch. Bài 46</td></tr><tr><td>37</td><td>h — nachzahlen</td><td>„trả thêm tiền"; động từ tách đứng cuối vế phụ sau ob … muss. Bài 45</td></tr><tr><td>38</td><td>d — für<button class="spk" type="button" data-say="d — für" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sich bedanken für + Akkusativ. Bài 43</td></tr><tr><td>39</td><td>a — auf</td><td>sich freuen auf + Akk (thư trả lời sắp tới); über = việc đã/đang xảy ra. Bài 43</td></tr><tr><td>40</td><td>f — mit</td><td>„mit freundlichen Grüßen" — kết thư trang trọng cố định</td></tr></tbody></table></div>
+<p>Từ trong khung không dùng: <strong class="de">b) denn · k) seit · l) über · m) vor · o) zu</strong><button class="spk" type="button" data-say="b) denn · k) seit · l) über · m) vor · o) zu" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — đúng thiết kế, đừng cố nhét.</p>
+<h4>Bài luyện 3 — Teil 1</h4>
+<div class="tbl"><table><thead><tr><th>Câu</th><th>Đáp án</th><th>Vì sao · ôn lại</th></tr></thead><tbody><tr><td>21</td><td>b — während<button class="spk" type="button" data-say="b — während" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>„trong lúc vắng mặt": während + Genitiv (meiner Abwesenheit); wegen = nguyên nhân, trotz = nhượng bộ. Bài 69</td></tr><tr><td>22</td><td>a — in</td><td>„sau hai tuần nữa" tính từ bây giờ → in + Dativ; nach = hướng/sau (khác cấu trúc), seit = từ mốc quá khứ. Bài 52</td></tr><tr><td>23</td><td>b — gelegt</td><td>legen (đặt nằm, có tân ngữ ihn) → Partizip II gelegt; gelegen = đã nằm, không có tân ngữ. Bài 41</td></tr><tr><td>24</td><td>b — wenn</td><td>điều kiện lặp „mỗi khi trời nóng"; als chỉ quá khứ một lần, bevor ngược nghĩa thời gian. Bài 54</td></tr><tr><td>25</td><td>c — steht</td><td>vật đứng → stehen (không tân ngữ); stellt = đặt đứng (cần tân ngữ), steigt = lên. Bài 41</td></tr><tr><td>26</td><td>a — sich</td><td>sich keine Sorgen machen = đừng lo; phản thân của Sie luôn là sich. Bài 33, 42</td></tr><tr><td>27</td><td>b — ob</td><td>câu hỏi gián tiếp có/không → ob + động từ cuối. Bài 47</td></tr><tr><td>28</td><td>c — damit</td><td>mục đích („báo để tôi kịp hỏi người khác"); sodass = hệ quả khách quan, không phải ý định. Bài 65, 72</td></tr><tr><td>29</td><td>a — wie</td><td>câu hỏi gián tiếp với wie: „ich weiß, wie viel Arbeit das ist". Bài 47</td></tr><tr><td>30</td><td>b — Ohne</td><td>ohne + danh từ = điều kiện không có thật → Konj II (hätte … können). Bài 20, 57</td></tr></tbody></table></div>
+<h4>Bài luyện 3 — Teil 2</h4>
+<div class="tbl"><table><thead><tr><th>Câu</th><th>Đáp án</th><th>Vì sao · ôn lại</th></tr></thead><tbody><tr><td>31</td><td>k — mit</td><td>mit + Dativ „với một dịch vụ lớn hơn"; bei/ohne lệch nghĩa cụm. Bài 19</td></tr><tr><td>32</td><td>g — für<button class="spk" type="button" data-say="g — für" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>dankbar für + Akk „biết ơn về việc gì". Bài 43</td></tr><tr><td>33</td><td>o — wäre<button class="spk" type="button" data-say="o — wäre" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Konj II quá khứ „wäre … gewesen" = đã không thể (nếu không có); hatte không ghép được gewesen. Bài 57</td></tr><tr><td>34</td><td>f — findet</td><td>stattfinden tách, chia ở vị trí 2 (Dienstag ist nur Angabe). Bài 16</td></tr><tr><td>35</td><td>c — das</td><td>đại từ quan hệ trung tính chỉ das Sprachcafé, chủ ngữ của vế quan hệ; es không mở được vế quan hệ. Bài 63</td></tr><tr><td>36</td><td>n — sich</td><td>sich melden = đăng ký/liên hệ; phản thân trước bei unserem Kochteam. Bài 33</td></tr><tr><td>37</td><td>d — die</td><td>đại từ quan hệ số nhiều chỉ Leute (die … kochen); das = số ít trung tính. Bài 63</td></tr><tr><td>38</td><td>i — ist</td><td>Passiv hiện tại: ist geplant = đang được lên kế hoạch. Bài 58</td></tr><tr><td>39</td><td>l — nicht</td><td>phủ định tính từ/cụm „không cần" → nicht; keine chỉ đi với danh từ. Bài 11</td></tr><tr><td>40</td><td>a — auf</td><td>sich freuen auf + Akk (lượt ghé sắp tới). Bài 43</td></tr></tbody></table></div>
+<p>Từ trong khung không dùng: <strong class="de">b) bei · e) es · h) hatte · j) keine · m) sehr</strong><button class="spk" type="button" data-say="b) bei · e) es · h) hatte · j) keine · m) sehr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — đúng thiết kế, đừng cố nhét. Lưu ý bẫy điển hình: câu 36 có <em>bei</em> in sẵn trong câu nên nhiều người nhét <em>bei</em> vào chỗ trống — chỗ trống thực ra cần phản thân <em>sich</em>.</p>
+<p><em>Ghi chú cuối: cả ba bài luyện bám format Sprachbausteine của telc Deutsch B1 — bài luyện theo format, không phải đề thật; lỗi lặp lại quay về đúng bài Grammatik ở cột giải thích.</em></p></div></details><footer class="colophon"><p>Ghi chú cuối: cả ba bài luyện bám format Sprachbausteine của telc Deutsch B1 — bài luyện theo format, không phải đề thật; lỗi lặp lại quay về đúng bài Grammatik ở cột giải thích.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

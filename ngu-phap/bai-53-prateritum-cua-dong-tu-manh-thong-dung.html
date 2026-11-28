@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 53 · Präteritum của động từ mạnh thông dụng</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="bai-52-seit-vor-in-dativ-noi-ve-thoi-gian.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 53 · Präteritum của động từ mạnh thông dụng</span>
+    <a class="navbtn nav-next" href="bai-54-menh-de-thoi-gian-als-wenn-nachdem-bevor.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 53 · Präteritum của động từ mạnh thông dụng</h1>
+    <p class="intro">Đọc báo, truyện hay lịch sử tiếng Đức, bạn gặp dạng quá khứ của văn viết: fuhr, kam, gab, las. Bài này học cách nhận và chia Präteritum của động từ thường — trọng tâm là động từ mạnh đổi nguyên âm gốc.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> B1 · <strong>Cần biết trước:</strong> Perfekt với haben/sein (Bài 22–23), war/hatte (Bài 23), Präteritum của Modalverben (Bài 31), chọn Perfekt hay Präteritum khi kể (Bài 32), động từ tách (Bài 16)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Präteritum — dạng quá khứ của văn viết<ul><li>báo chí, truyện, tiểu sử, lịch sử</li><li>war/hatte/Modalverben: dùng cả khi nói</li></ul></li><li>Ba nhóm động từ<ul><li>yếu: gốc + te (machte)</li><li>mạnh: đổi nguyên âm gốc (fuhr)</li><li>hỗn hợp: đổi nguyên âm + đuôi te (dachte)</li></ul></li><li>Chia ngôi động từ mạnh<ul><li>ich/er không đuôi · du -st · wir/sie -en · ihr -t</li></ul></li><li>Vị trí trong câu<ul><li>vị trí 2 như mọi động từ chia; động từ tách vẫn tách</li></ul></li><li>Bảng động từ mạnh thông dụng<ul><li>nhóm theo kiểu đổi nguyên âm để dễ nhớ</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Đoạn báo về một vụ việc nhỏ:</p>
+<ul><li><strong class="de">„Gestern Abend fuhr ein Zug nach Bingen mit Verspätung ab. Ein Reisender kam zu spät, nahm aber noch Platz und gab dem Schaffner sein Ticket. Er las während der Fahrt eine Zeitung."</strong> — Tối qua một chuyến tàu đi Bingen khởi hành muộn. Một hành khách đến trễ, vẫn kịp vào chỗ và đưa vé cho nhân viên soát vé. Trên đường anh ấy đọc báo.</li></ul>
+<p><em>fuhr, kam, nahm, gab, las</em> — toàn động từ mạnh ở Präteritum. Trong hội thoại hàng ngày người ta nói <em>ist gefahren, hat gelesen</em>; văn viết trang trọng dùng Präteritum.</p>
+<h4>1. Khi nào gặp Präteritum</h4>
+<p>Ôn lại Bài 32: khi <strong>nói</strong>, sein/haben/Modalverben dùng Präteritum (war, hatte, konnte), động từ thường dùng Perfekt (habe gemacht, bin gefahren). Khi <strong>đọc</strong> báo chí, truyện, tiểu sử, CV, lịch sử — văn viết dùng Präteritum cho <strong>mọi</strong> động từ: <em>machte, schrieb, arbeitete, fuhr, kam</em>.</p>
+<p>Mục tiêu bài này: đọc hiểu trơn tru và chia được Präteritum của các động từ thông dụng — chủ yếu cho kỹ năng đọc/viết, không phải để nói hàng ngày.</p>
+<h4>2. Ba nhóm động từ</h4>
+<div class="tbl"><table><thead><tr><th>Nhóm</th><th>Cách tạo</th><th>Ví dụ</th></tr></thead><tbody><tr><td>động từ yếu</td><td>gốc + <strong>te</strong></td><td>machen → mach<strong>te</strong> · lernen → lern<strong>te</strong> · arbeiten → arbeit<strong>ete</strong></td></tr><tr><td>động từ mạnh</td><td><strong>đổi nguyên âm gốc</strong>, không đuôi -te</td><td>fahren → <strong>fuhr</strong> · kommen → <strong>kam</strong> · geben → <strong>gab</strong></td></tr><tr><td>động từ hỗn hợp</td><td>đổi nguyên âm + đuôi <strong>te</strong></td><td>bringen → brach<strong>te</strong> · denken → dach<strong>te</strong> · kennen → kann<strong>te</strong></td></tr></tbody></table></div>
+<ul><li>Động từ yếu có gốc kết thúc -t/-d/-m/-n sau phụ âm thêm <strong>-e-</strong> đệm: <em>arbeiten → arbeitete, reden → redete, öffnen → öffnete</em>.</li><li>Động từ hỗn hợp (gemischte Verben) nhớ theo nhóm gia đình: <strong>bringen→brachte, denken→dachte, kennen→kannte, nennen→nannte, wissen→wusste</strong> — nguyên âm đổi và đuôi -te cùng lúc.</li><li>Modalverben (Bài 31) cũng là dạng hỗn hợp mất Umlaut: <em>können→konnte, müssen→musste</em>.</li></ul>
+<h4>3. Chia ngôi động từ mạnh</h4>
+<p>Đuôi chia giống động từ yếu, <strong class="de">trừ ngôi ich và er/sie/es: trần gốc, không đuôi</strong><button class="spk" type="button" data-say="trừ ngôi ich và er/sie/es: trần gốc, không đuôi" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>:</p>
+<div class="tbl"><table><thead><tr><th>Ngôi</th><th>mạnh: fahren</th><th>yếu: machen</th><th>hỗn hợp: bringen</th></tr></thead><tbody><tr><td>ich</td><td>fuhr</td><td>machte</td><td>brachte</td></tr><tr><td>du</td><td>fuhr<strong>st</strong></td><td>machte<strong>st</strong></td><td>brachte<strong>st</strong></td></tr><tr><td>er/sie/es<button class="spk" type="button" data-say="er/sie/es" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>fuhr</td><td>machte</td><td>brachte</td></tr><tr><td>wir</td><td>fuhr<strong>en</strong></td><td>machte<strong>n</strong></td><td>brachte<strong>n</strong></td></tr><tr><td>ihr</td><td>fuhr<strong>t</strong></td><td>machte<strong>t</strong></td><td>brachte<strong>t</strong></td></tr><tr><td>sie/Sie<button class="spk" type="button" data-say="sie/Sie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>fuhr<strong>en</strong></td><td>machte<strong>n</strong></td><td>brachte<strong>n</strong></td></tr></tbody></table></div>
+<p>Hai điểm dễ nhầm:</p>
+<ul><li><strong class="de">ich/er trần gốc:</strong><button class="spk" type="button" data-say="ich/er trần gốc:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> <em>er fuhr</em> — KHÔNG phải <em>er fuhrt</em>. Chữ -t ở ngôi er chỉ xuất hiện ở hiện tại (<em>er fährt</em>), không ở Präteritum động từ mạnh.</li><li><strong class="de">wir/sie -en, không phải -ten:</strong><button class="spk" type="button" data-say="wir/sie -en, không phải -ten:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> <em>wir fuhren</em> — KHÔNG phải <em>wir fuhrten</em>. Động từ mạnh không bao giờ có -te.</li></ul>
+<h4>4. Bảng động từ mạnh thông dụng</h4>
+<p>Nhóm theo kiểu đổi nguyên âm để dễ nhớ. Cột Partizip II để đối chiếu với Perfekt đã học.</p>
+<div class="tbl"><table><thead><tr><th>Kiểu đổi</th><th>nguyên mẫu</th><th>Präteritum</th><th>Partizip II</th></tr></thead><tbody><tr><td>ei → ie</td><td>bleiben</td><td>blieb</td><td>ist geblieben</td></tr><tr><td>ei → ie</td><td>schreiben</td><td>schrieb</td><td>hat geschrieben</td></tr><tr><td>e → a</td><td>geben</td><td>gab</td><td>hat gegeben</td></tr><tr><td>e → a</td><td>lesen</td><td>las</td><td>hat gelesen</td></tr><tr><td>e → a</td><td>sehen</td><td>sah</td><td>hat gesehen</td></tr><tr><td>e → a</td><td>essen</td><td>aß<button class="spk" type="button" data-say="aß" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hat gegessen</td></tr><tr><td>e → a</td><td>treffen</td><td>traf</td><td>hat getroffen</td></tr><tr><td>e → a</td><td>sprechen</td><td>sprach</td><td>hat gesprochen</td></tr><tr><td>e → a</td><td>nehmen</td><td>nahm</td><td>hat genommen</td></tr><tr><td>e → a</td><td>helfen</td><td>half</td><td>hat geholfen</td></tr><tr><td>i → a</td><td>beginnen</td><td>begann</td><td>hat begonnen</td></tr><tr><td>i → a</td><td>finden</td><td>fand</td><td>hat gefunden</td></tr><tr><td>i → a</td><td>sitzen</td><td>saß<button class="spk" type="button" data-say="saß" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hat gesessen</td></tr><tr><td>i → a</td><td>trinken</td><td>trank</td><td>hat getrunken</td></tr><tr><td>a → u</td><td>fahren</td><td>fuhr</td><td>ist gefahren</td></tr><tr><td>a → u</td><td>tragen</td><td>trug</td><td>hat getragen</td></tr><tr><td>a → ie</td><td>schlafen</td><td>schlief</td><td>hat geschlafen</td></tr><tr><td>a → ie</td><td>lassen</td><td>ließ<button class="spk" type="button" data-say="ließ" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>hat gelassen</td></tr><tr><td>ie → o</td><td>fliegen</td><td>flog</td><td>ist geflogen</td></tr><tr><td>ie → o</td><td>schließen<button class="spk" type="button" data-say="schließen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>schloss</td><td>hat geschlossen</td></tr><tr><td>e → u</td><td>werden</td><td>wurde</td><td>ist geworden</td></tr><tr><td>e → a</td><td>sterben</td><td>starb</td><td>ist gestorben</td></tr><tr><td>riêng</td><td>kommen</td><td>kam</td><td>ist gekommen</td></tr><tr><td>riêng</td><td>gehen</td><td>ging</td><td>ist gegangen</td></tr><tr><td>riêng</td><td>stehen</td><td>stand</td><td>hat gestanden</td></tr><tr><td>riêng</td><td>sein</td><td>war</td><td>ist gewesen</td></tr><tr><td>riêng</td><td>haben</td><td>hatte</td><td>hat gehabt</td></tr></tbody></table></div>
+<p>Học theo nhịp: <em>fahren–fuhr–gefahren · kommen–kam–gekommen · geben–gab–gegeben</em>. Với động từ lạ, tra bảng động từ bất quy tắc (Verbverzeichnis) — đây là phần phải thuộc dần, không có công thức.</p>
+<h4>5. Vị trí trong câu — khung câu không đổi</h4>
+<p>Präteritum là động từ chia bình thường: vị trí 2 trong câu kể, cuối câu trong mệnh đề phụ. <strong>Động từ tách vẫn tách</strong> như ở hiện tại (Bài 16):</p>
+<ul><li><strong class="de">Er stieg um 8 Uhr ein.</strong><button class="spk" type="button" data-say="Er stieg um 8 Uhr ein." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — động từ tách <em>einsteigen</em> → stieg … ein.</li><li><strong class="de">Der Zug fuhr pünktlich ab.</strong><button class="spk" type="button" data-say="Der Zug fuhr pünktlich ab." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — <em>abfahren</em> → fuhr … ab.</li><li><strong class="de">Sie verstand die Frage nicht.</strong><button class="spk" type="button" data-say="Sie verstand die Frage nicht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — <em>verstehen</em> không tách → verstand liền.</li><li><strong class="de">Ich weiß, dass er gestern kam.</strong><button class="spk" type="button" data-say="Ich weiß, dass er gestern kam." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — mệnh đề phụ: động từ chia cuối câu.</li></ul>
+<p>Modalverb vẫn đi với nguyên mẫu cuối câu (Bài 31): <strong class="de">Sie konnte nicht kommen.</strong><button class="spk" type="button" data-say="Sie konnte nicht kommen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>er fuhrt nach Berlin</em><button class="spk" type="button" data-say="er fuhrt nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">er fuhr nach Berlin</strong><button class="spk" type="button" data-say="er fuhr nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngôi er động từ mạnh trần gốc — không đuôi -t.</td></tr><tr><td><em>wir fuhrten nach Berlin</em><button class="spk" type="button" data-say="wir fuhrten nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">wir fuhren nach Berlin</strong><button class="spk" type="button" data-say="wir fuhren nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>động từ mạnh không có -te; wir/sie lấy -en.</td></tr><tr><td><em>ich fuhrt / ich fuhrte</em><button class="spk" type="button" data-say="ich fuhrt / ich fuhrte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>ich fuhr</strong></td><td>ngôi ich cũng trần gốc.</td></tr><tr><td><em>du fuhr nach Berlin</em><button class="spk" type="button" data-say="du fuhr nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">du fuhrst nach Berlin</strong><button class="spk" type="button" data-say="du fuhrst nach Berlin" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngôi du thêm -st.</td></tr><tr><td><em>er aufstand um 8 Uhr</em></td><td><strong class="de">er stand um 8 Uhr auf</strong><button class="spk" type="button" data-say="er stand um 8 Uhr auf" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>động từ tách vẫn tách ở Präteritum.</td></tr><tr><td><em>ich habe gefahren</em> (muốn nói "tôi đã lái")</td><td><strong>ich fuhr</strong> / <strong class="de">ich bin gefahren</strong><button class="spk" type="button" data-say="ich fuhr / ich bin gefahren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gefahren ≠ fuhr — Partizip II không tự đứng một mình; chọn một trong hai thì.</td></tr><tr><td><em>sie brachtes mit</em><button class="spk" type="button" data-say="sie brachtes mit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">sie brachte es mit</strong><button class="spk" type="button" data-say="sie brachte es mit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>brachte là dạng chia hoàn chỉnh, tân ngữ <em>es</em> là từ riêng.</td></tr><tr><td><em>er wuste es nicht</em><button class="spk" type="button" data-say="er wuste es nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">er wusste es nicht</strong><button class="spk" type="button" data-say="er wusste es nicht" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>wissen → wusste (hỗn hợp, hai chữ s).</td></tr><tr><td><em>ich machte meine Hausaufgaben</em> (khi kể chuyện miệng)</td><td><strong>ich habe meine Hausaufgaben gemacht</strong></td><td>khi nói, động từ thường vẫn dùng Perfekt (Bài 32).</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li><a href="https://www.schubert-verlag.de/aufgaben/uebungen_b1/b1_kap8_praeteritum.htm" target="_blank" rel="noopener">Schubert B1 „Ein Restaurantbesuch"</a>: điền Präteritum vào mẩu chuyện ăn nhà hàng.</li><li><strong class="de">Deutschtiger · Ngữ pháp B1 · „Präteritum" (k49)</strong><button class="spk" type="button" data-say="Deutschtiger · Ngữ pháp B1 · „Präteritum&quot; (k49)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>: bài tập chia động từ yếu/mạnh/hỗn hợp trong mẩu truyện của nhà báo Lorenz Bachmeier.</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;arbeitete&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;machten&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;Öffnetest&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;lernte&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;lachte&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 1 · Động từ yếu — chia nhanh</h3><p class="ex-instr">Điền Präteritum động từ yếu theo ngôi cho sẵn.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Ich <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">** gestern bis Mitternacht. <span class="hint">(arbeiten)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Wir <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">** die Hausaufgaben zusammen. <span class="hint">(machen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">** du das Fenster? <span class="hint">(öffnen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Sie <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">** Deutsch in Vietnam. <span class="hint">(lernen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Er <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">** laut über den Witz. <span class="hint">(lachen)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 2 · Bảng chia động từ mạnh</h3><p class="ex-instr">Điền đủ bảng Präteritum của <strong>kommen</strong> và <strong>helfen</strong>.
+| Ngôi | kommen | helfen |
+|---|---|---|
+| ich | | |
+| du | | |
+| er/sie/es | | |
+| wir | | |
+| ihr | | |
+| sie/Sie | | |</p><div class="ex-body"></div></section>
+<section class="excard" id="ex3" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;gab&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 10}]}"><h3 class="ex-title">Übung 3 · Nguyên mẫu → Präteritum (ngôi er)</h3><p class="ex-instr">Viết dạng er/sie/es-Präteritum. Cố không nhìn bảng trang trái.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">geben → <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> 02. lesen → <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> 03. fahren → <input type="text" class="blank" data-blank="2" autocomplete="off" autocapitalize="off" spellcheck="false"> 04. sitzen → <input type="text" class="blank" data-blank="3" autocomplete="off" autocapitalize="off" spellcheck="false"> 05. schreiben → <input type="text" class="blank" data-blank="4" autocomplete="off" autocapitalize="off" spellcheck="false"> 06. bringen → <input type="text" class="blank" data-blank="5" autocomplete="off" autocapitalize="off" spellcheck="false"> 07. wissen → <input type="text" class="blank" data-blank="6" autocomplete="off" autocapitalize="off" spellcheck="false"> 08. schlafen → <input type="text" class="blank" data-blank="7" autocomplete="off" autocapitalize="off" spellcheck="false"> 09. einsteigen → <input type="text" class="blank" data-blank="8" autocomplete="off" autocapitalize="off" spellcheck="false"> 10. finden → <input type="text" class="blank" data-blank="9" autocomplete="off" autocapitalize="off" spellcheck="false"> </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex4" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Viết lại theo văn báo — Perfekt → Präteritum</h3><p class="ex-instr">Viết lại mỗi câu ở Präteritum như trong bản tin.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Ich bin gestern nach Berlin gefahren.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Ich fuhr gestern nach Berlin.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Wir haben den Film gesehen.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Wir sahen den Film.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Er hat mir bei der Arbeit geholfen.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Er half mir bei der Arbeit.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Sie ist um 6 Uhr aufgestanden.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Sie stand um 6 Uhr auf.</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Der Zug ist mit Verspätung abgefahren.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Der Zug fuhr mit Verspätung ab.</div></details></div><div class="ex-item corr-item" data-item="6"><div class="corr-q"><span class="ex-no">06</span><span class="ex-text">Er hat das Angebot nicht verstanden.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Er verstand das Angebot nicht.</div></details></div></div></section>
+<section class="excard" id="ex5" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 5 · Điền vào mẩu truyện — Kevin und das Auto</h3><p class="ex-instr">Điền Präteritum. Chú ý động từ tách.
+Letzte Nacht (1)___ (gehen) Kevin auf die Straße. Dort (2)___ (sehen) er ein schönes Auto. Er (3)___ (denken) nicht lange nach: er (4)___ (einsteigen) und (5)___ (losfahren). Er (6)___ (fahren) sehr schnell durch die Stadt. Nach zwanzig Minuten (7)___ (kommen) eine Polizeistreife. Kevin (8)___ (haben) großes Glück — oder auch nicht, denn er (9)___ (sein) erst fünfzehn.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">(1) ging · (2) sah · (3) dachte · (4) stieg ein · (5) fuhr los · (6) fuhr · (7) kam · (8) hatte · (9) war</div></details></div></section>
+<section class="excard" id="ex6" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 6 · Vận dụng</h3><p class="ex-instr">Viết một mẩu truyện ngắn 5 câu ở Präteritum (như đoạn báo/truyện): dùng ít nhất 4 động từ mạnh khác nhau + 1 Modalverb (konnte/musste/wollte). Đánh dấu các dạng chia.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm: động từ mạnh ở dạng trần gốc hoặc đuôi đúng ngôi; không có -te ở động từ mạnh; động từ tách đã tách; Modalverb ở Präteritum với nguyên mẫu cuối câu. --- <em>Quy tắc và ví dụ nén từ Kapitel 21 · 4.1–4.2 của giáo trình v2 và bài „Präteritum" (k49) của Deutschtiger (Grammatik aktiv, tr. 118–120); Übung 5 chuyển thể từ mẩu truyện Kevin klaute ein Auto trong bản gốc.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 arbeitete · 02 machten · 03 Öffnetest · 04 lernte · 05 lachte</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<div class="tbl"><table><thead><tr><th>Ngôi</th><th>kommen</th><th>helfen</th></tr></thead><tbody><tr><td>ich</td><td>kam</td><td>half</td></tr><tr><td>du</td><td>kamst</td><td>halfst</td></tr><tr><td>er/sie/es<button class="spk" type="button" data-say="er/sie/es" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kam</td><td>half</td></tr><tr><td>wir</td><td>kamen</td><td>halfen</td></tr><tr><td>ihr</td><td>kamt</td><td>halft</td></tr><tr><td>sie/Sie<button class="spk" type="button" data-say="sie/Sie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>kamen</td><td>halfen</td></tr></tbody></table></div>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 gab · 02 las · 03 fuhr · 04 saß · 05 schrieb · 06 brachte · 07 wusste · 08 schlief · 09 stieg ein · 10 fand</p>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Ich fuhr gestern nach Berlin.</li><li>02 Wir sahen den Film.</li><li>03 Er half mir bei der Arbeit.</li><li>04 Sie stand um 6 Uhr auf.</li><li>05 Der Zug fuhr mit Verspätung ab.</li><li>06 Er verstand das Angebot nicht.</li></ul>
+<p><strong class="de">Übung 5:</strong><button class="spk" type="button" data-say="Übung 5:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (1) ging · (2) sah · (3) dachte · (4) stieg ein · (5) fuhr los · (6) fuhr · (7) kam · (8) hatte · (9) war</p>
+<p><strong class="de">Übung 6:</strong><button class="spk" type="button" data-say="Übung 6:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm: động từ mạnh ở dạng trần gốc hoặc đuôi đúng ngôi; không có -te ở động từ mạnh; động từ tách đã tách; Modalverb ở Präteritum với nguyên mẫu cuối câu.</p>
+<p><em>Quy tắc và ví dụ nén từ Kapitel 21 · 4.1–4.2 của giáo trình v2 và bài „Präteritum" (k49) của Deutschtiger (Grammatik aktiv, tr. 118–120); Übung 5 chuyển thể từ mẩu truyện Kevin klaute ein Auto trong bản gốc.</em></p></div></details><footer class="colophon"><p>Quy tắc và ví dụ nén từ Kapitel 21 · 4.1–4.2 của giáo trình v2 và bài „Präteritum" (k49) của Deutschtiger (Grammatik aktiv, tr. 118–120); Übung 5 chuyển thể từ mẩu truyện Kevin klaute ein Auto trong bản gốc.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

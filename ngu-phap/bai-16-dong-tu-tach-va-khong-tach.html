@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16 · Trennbare und untrennbare Verben</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="on-tap-bai-11-15.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 16 · Trennbare und untrennbare Verben</span>
+    <a class="navbtn nav-next" href="bai-17-menh-lenh-du-ihr-sie.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 16 · Trennbare und untrennbare Verben</h1>
+    <p class="intro">Động từ tách (aufstehen, anrufen, zumachen): tiền tố chạy xuống cuối câu khi động từ được chia — và cách nhận biết tiền tố nào tách, tiền tố nào không.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> A1 · <strong>Cần biết trước:</strong> chia động từ hiện tại (Bài 02–03), vị trí động từ trong câu kể và câu hỏi (Bài 06–08), Modalverben (Bài 15)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Động từ tách là gì<ul><li>tiền tố + động từ gốc; nguyên mẫu viết liền</li><li>chia trong câu: tiền tố về cuối câu</li></ul></li><li>Vị trí trong câu<ul><li>câu kể: V2 động từ chia, tiền tố cuối</li><li>câu hỏi: tiền tố vẫn cuối</li><li>với modal: nguyên mẫu viết liền, không tách</li></ul></li><li>Ba nhóm tiền tố<ul><li>luôn tách: ab-, an-, auf-, aus-, ein-, mit-, vor-, zu-…</li><li>không tách: be-, ver-, er-, ent-, ge-, miss-, zer-</li><li>biến đổi: durch-, über-, um-, unter-, wieder- (chỉ nhận biết)</li></ul></li><li>Trọng âm<ul><li>tách: nhấn tiền tố — <strong>AN</strong>rufen</li><li>không tách: nhấn thân — be<strong>SUCH</strong>en</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Buổi sáng trong nhà chung:</p>
+<ul><li><strong class="de">„Ich stehe um sechs Uhr auf."</strong><button class="spk" type="button" data-say="Ich stehe um sechs Uhr auf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi dậy lúc sáu giờ.</li><li><strong class="de">„Dann rufe ich meine Mutter an."</strong><button class="spk" type="button" data-say="Dann rufe ich meine Mutter an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Rồi tôi gọi điện cho mẹ.</li><li><strong class="de">„Am Abend muss ich noch einkaufen."</strong><button class="spk" type="button" data-say="Am Abend muss ich noch einkaufen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tối tôi còn phải đi mua đồ.</li></ul>
+<p>Ba động từ có tiền tố ở ba vị trí khác nhau: <em>auf</em> chạy xuống cuối, <em>an</em> chạy xuống cuối, nhưng <em>einkaufen</em> sau <em>muss</em> thì giữ nguyên. Bài này giải thích luật chơi đó — và cả những động từ <strong>không bao giờ tách</strong> như <em>besuchen, verstehen</em>.</p>
+<h4>1. Động từ tách là gì?</h4>
+<p>Động từ tách gồm một <strong class="de">tiền tố (Präfix)</strong><button class="spk" type="button" data-say="tiền tố (Präfix)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> ngắn + <strong>động từ gốc</strong>. Ở dạng nguyên mẫu — dạng trong từ điển — hai phần viết <strong>liền</strong>:</p>
+<div class="tbl"><table><thead><tr><th>Nguyên mẫu</th><th>= tiền tố + gốc</th><th>Nghĩa</th></tr></thead><tbody><tr><td>aufstehen</td><td>auf + stehen</td><td>dậy, thức dậy</td></tr><tr><td>anrufen</td><td>an + rufen</td><td>gọi điện</td></tr><tr><td>zumachen</td><td>zu + machen</td><td>đóng lại</td></tr><tr><td>aufmachen</td><td>auf + machen</td><td>mở ra</td></tr><tr><td>einkaufen</td><td>ein + kaufen</td><td>đi mua đồ</td></tr><tr><td>fernsehen</td><td>fern + sehen</td><td>xem tivi</td></tr><tr><td>stattfinden</td><td>statt + finden</td><td>diễn ra</td></tr></tbody></table></div>
+<p>Nhưng khi <strong>chia</strong> động từ trong câu chính, tiền tố <strong>tách ra</strong> khỏi động từ và chạy xuống <strong>cuối câu</strong>; phần động từ gốc chia bình thường ở vị trí 2 — đúng như mọi động từ đã học:</p>
+<ul><li><strong class="de">Ich stehe um sechs Uhr auf.</strong><button class="spk" type="button" data-say="Ich stehe um sechs Uhr auf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi dậy lúc sáu giờ.</li><li><strong>Chidinma ruft ihre Mutter jeden Sonntag an.</strong> — Chủ nhật nào Chidinma cũng gọi cho mẹ.</li><li><strong class="de">Herr Poulsen macht am Abend das Büro zu.</strong><button class="spk" type="button" data-say="Herr Poulsen macht am Abend das Büro zu." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ông Poulsen đóng văn phòng lại buổi tối.</li></ul>
+<p>Dù câu dài bao nhiêu, tiền tố luôn bị đẩy xuống <strong>tận cùng câu</strong>.</p>
+<h4>2. Trong câu hỏi, tiền tố vẫn ở cuối</h4>
+<ul><li>Câu hỏi có/không: động từ chia lên đầu, tiền tố giữ nguyên ở cuối — <strong class="de">Steht Amaru schon auf?</strong><button class="spk" type="button" data-say="Steht Amaru schon auf?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Amaru dậy chưa?</li><li>Câu hỏi W: động từ chia sau từ hỏi, tiền tố ở cuối — <strong class="de">Wann rufst du deine Mutter an?</strong><button class="spk" type="button" data-say="Wann rufst du deine Mutter an?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Khi nào bạn gọi cho mẹ?</li></ul>
+<h4>3. Với Modalverb: không tách nữa</h4>
+<p>Khi câu có động từ khuyết thiếu (Bài 15), động từ tách đứng <strong>nguyên mẫu viết liền ở cuối câu</strong> — đúng quy tắc "modal chia ở vị trí 2, nguyên mẫu ở cuối":</p>
+<div class="tbl"><table><thead><tr><th>Câu không modal</th><th>Câu có modal</th></tr></thead><tbody><tr><td>Amaru <strong>steht</strong> um sechs Uhr <strong>auf</strong>.<button class="spk" type="button" data-say="Amaru steht um sechs Uhr auf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Amaru <strong>muss</strong> um sechs Uhr <strong>aufstehen</strong>.</td></tr><tr><td>Chidinma <strong>ruft</strong> ihre Mutter <strong>an</strong>.</td><td>Chidinma <strong class="de">möchte</strong> ihre Mutter <strong>anrufen</strong>.<button class="spk" type="button" data-say="Chidinma möchte ihre Mutter anrufen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Herr Poulsen <strong>macht</strong> das Büro <strong>zu</strong>.<button class="spk" type="button" data-say="Herr Poulsen macht das Büro zu." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Herr Poulsen <strong>muss</strong> das Büro <strong>zumachen</strong>.<button class="spk" type="button" data-say="Herr Poulsen muss das Büro zumachen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p>So sánh kỹ hai cột — đây là chỗ người học sai nhiều nhất: có modal thì nguyên mẫu <strong>viết liền</strong>, không modal thì tiền tố <strong>tách ra</strong>.</p>
+<h4>4. Động từ không tách</h4>
+<p>Một nhóm tiền tố <strong>không bao giờ tách</strong> — động từ luôn viết liền ở mọi vị trí: <strong>be-, ver-, er-, ent-, emp-, ge-, miss-, zer-</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Động từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>besuchen</td><td>thăm, đi học</td><td><strong>Ich besuche meine Freundin.</strong> — Tôi thăm bạn tôi.</td></tr><tr><td>verstehen</td><td>hiểu</td><td><strong class="de">Verstehst du die Frage?</strong><button class="spk" type="button" data-say="Verstehst du die Frage?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn hiểu câu hỏi không?</td></tr><tr><td>bezahlen</td><td>trả tiền</td><td><strong class="de">Er bezahlt die Rechnung.</strong><button class="spk" type="button" data-say="Er bezahlt die Rechnung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Anh ấy trả hóa đơn.</td></tr><tr><td>gehören<button class="spk" type="button" data-say="gehören" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thuộc về</td><td><strong class="de">Das Buch gehört den Kindern.</strong><button class="spk" type="button" data-say="Das Buch gehört den Kindern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Quyển sách của bọn trẻ.</td></tr><tr><td>vereinbaren</td><td>thỏa thuận, hẹn</td><td><strong class="de">Wir vereinbaren einen Termin.</strong><button class="spk" type="button" data-say="Wir vereinbaren einen Termin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng tôi hẹn một lịch.</td></tr></tbody></table></div>
+<h4>5. Cách nhận biết: ba nhóm tiền tố</h4>
+<div class="tbl"><table><thead><tr><th>Nhóm</th><th>Tiền tố</th><th>Trọng âm</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Luôn tách</td><td>ab-, an-, auf-, aus-, bei-, ein-, her-, hin-, los-, mit-, nach-, vor-, weg-, zu-, zurück-<button class="spk" type="button" data-say="ab-, an-, auf-, aus-, bei-, ein-, her-, hin-, los-, mit-, nach-, vor-, weg-, zu-, zurück-" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nhấn tiền tố: <strong>AN</strong>fangen</td><td><strong class="de">Ich fange um acht an.</strong><button class="spk" type="button" data-say="Ich fange um acht an." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Không tách</td><td>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</td><td>nhấn thân: be<strong>SUCH</strong>en</td><td><strong class="de">Ich besuche eine Freundin.</strong><button class="spk" type="button" data-say="Ich besuche eine Freundin." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Biến đổi</td><td>durch-, über-, um-, unter-, wieder-<button class="spk" type="button" data-say="durch-, über-, um-, unter-, wieder-" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tùy nghĩa</td><td>xem ghi chú dưới</td></tr></tbody></table></div>
+<p>Mẹo: tiền tố tách được hầu như là từ có nghĩa riêng (giới từ, trạng từ: <em>auf, aus, mit, zu</em>); tiền tố không tách không đứng một mình được (<em>be-, ver-</em>).</p>
+<p>Nhóm <strong>biến đổi</strong> tạo cặp khác nghĩa — ví dụ kinh điển: <strong class="de">übersetzen</strong><button class="spk" type="button" data-say="übersetzen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tách = chở qua sông (<em>Der Techniker setzt das Gerät über</em>), không tách = dịch thuật (<em>Sie übersetzt den Text</em>). Ở A1 chỉ cần biết hiện tượng này tồn tại; phân tích kỹ học ở Bài 45. Còn hai điểm gặp sau: tiền tố viết liền lại trong mệnh đề <em>weil</em> (Bài 34); động từ tách trong mệnh lệnh — tiền tố vẫn ra cuối câu (Bài 17).</p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Ich aufstehe um sechs Uhr</em></td><td><strong class="de">Ich stehe um sechs Uhr auf</strong><button class="spk" type="button" data-say="Ich stehe um sechs Uhr auf" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tiền tố phải tách và xuống cuối câu.</td></tr><tr><td><em>Ich muss auf stehen</em><button class="spk" type="button" data-say="Ich muss auf stehen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich muss aufstehen</strong><button class="spk" type="button" data-say="Ich muss aufstehen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sau modal, nguyên mẫu viết liền ở cuối.</td></tr><tr><td><em>Ich möchte anruft meine Mutter</em><button class="spk" type="button" data-say="Ich möchte anruft meine Mutter" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich möchte meine Mutter anrufen</strong><button class="spk" type="button" data-say="Ich möchte meine Mutter anrufen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sau modal không chia động từ; anrufen nguyên dạng.</td></tr><tr><td><em>Rufst du mich an morgen?</em><button class="spk" type="button" data-say="Rufst du mich an morgen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Rufst du mich morgen an?</strong><button class="spk" type="button" data-say="Rufst du mich morgen an?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>tiền tố đứng tận cùng câu, sau mọi thành phần khác.</td></tr><tr><td><em>Ich suche meine Freundin be</em></td><td><strong>Ich besuche meine Freundin</strong></td><td>be- là tiền tố không tách, không bao giờ đứng riêng.</td></tr><tr><td>anRUfen (nhấn thân)</td><td><strong>AN</strong>rufen</td><td>động từ tách nhấn trọng âm vào tiền tố.</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li>[Schubert „Tagesablauf [2]"](https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap5_tagesablauf2.htm): đặt 9 câu hỏi „Wann …?" với động từ tách và không tách — làm cả bài.</li><li><strong>Deutschtiger · Ngữ pháp A1 · „Động từ tách" (k07)</strong>: bài tập tương tác có chấm điểm ngay.</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;auf&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;ein&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;an&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;zu&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;um&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 1 · Điền tiền tố</h3><p class="ex-instr">Điền tiền tố tách thích hợp vào cuối câu.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Amaru steht um sieben Uhr <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(aufstehen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Zsuzsanna steigt am Marktplatz <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(einsteigen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Chidinma ruft ihre Schwester <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(anrufen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Herr Poulsen macht das Fenster <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(zumachen)</span></span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Vasyl steigt am Hauptbahnhof <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false">. <span class="hint">(umsteigen)</span></span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 2 · Xếp câu</h3><p class="ex-instr">Viết thành câu hoàn chỉnh. Mẫu: <em>Amaru / aufstehen / um sechs Uhr → Amaru steht um sechs Uhr auf.</em></p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Zsuzsanna / einsteigen / in die Straßenbahn</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Zsuzsanna steigt in die Straßenbahn ein.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Chidinma / teilnehmen / am Deutschkurs</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Chidinma nimmt am Deutschkurs teil.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Herr Poulsen / anrufen / seine Kollegin</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Herr Poulsen ruft seine Kollegin an.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Vasyl / vorbereiten / das Werkzeug</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Vasyl bereitet das Werkzeug vor.</div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Amaru / aufstehen / schon / ? (câu hỏi có/không)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Steht Amaru schon auf?</div></details></div></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Viết lại với Modalverb</h3><p class="ex-instr">Viết lại câu với modal trong ngoặc. Mẫu: <em>Amaru steht um sechs Uhr auf. (müssen) → Amaru muss um sechs Uhr aufstehen.</em></p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Zsuzsanna steigt am Marktplatz ein. (wollen)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Zsuzsanna will am Marktplatz einsteigen.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Chidinma ruft ihre Mutter an. (möchten)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Chidinma möchte ihre Mutter anrufen.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Vasyl steigt am Hauptbahnhof um. (können)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Vasyl kann am Hauptbahnhof umsteigen.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Herr Poulsen macht das Büro zu. (müssen)</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Herr Poulsen muss das Büro zumachen.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="choice" data-exdata="{&quot;type&quot;: &quot;choice&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;correct&quot;: &quot;b&quot;, &quot;note&quot;: &quot;be- không tách&quot;}, {&quot;no&quot;: 2, &quot;correct&quot;: &quot;a&quot;, &quot;note&quot;: &quot;&quot;}, {&quot;no&quot;: 3, &quot;correct&quot;: &quot;b&quot;, &quot;note&quot;: &quot;einkaufen tách → ein ở cuối&quot;}, {&quot;no&quot;: 4, &quot;correct&quot;: &quot;b&quot;, &quot;note&quot;: &quot;be- không tách&quot;}, {&quot;no&quot;: 5, &quot;correct&quot;: &quot;a&quot;, &quot;note&quot;: &quot;sau modal nguyên mẫu viết liền&quot;}]}"><h3 class="ex-title">Übung 4 · Tách hay không tách?</h3><p class="ex-instr">Chọn câu đúng (a hoặc b).</p><div class="ex-body"><div class="ex-item choice-item" data-item="1"><div class="choice-q"><span class="ex-no">01</span><span class="ex-text">a) Ich suche morgen meine Freundin be. — b) Ich besuche morgen meine Freundin.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="b">b</button><button type="button" class="opt" data-val="a">a</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="2"><div class="choice-q"><span class="ex-no">02</span><span class="ex-text">a) Verstehst du die Regel? — b) Stehst du die Regel ver?</span></div><div class="choice-btns"><button type="button" class="opt" data-val="b">b</button><button type="button" class="opt" data-val="a">a</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="3"><div class="choice-q"><span class="ex-no">03</span><span class="ex-text">a) Ich einkaufe heute Abend. — b) Ich kaufe heute Abend ein.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="b">b</button><button type="button" class="opt" data-val="a">a</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="4"><div class="choice-q"><span class="ex-no">04</span><span class="ex-text">a) Er zahlt die Rechnung be. — b) Er bezahlt die Rechnung.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="b">b</button><button type="button" class="opt" data-val="a">a</button></div><div class="mc-why"></div></div><div class="ex-item choice-item" data-item="5"><div class="choice-q"><span class="ex-no">05</span><span class="ex-text">a) Wir können morgen mitkommen. — b) Wir kommen morgen mitkönnen.</span></div><div class="choice-btns"><button type="button" class="opt" data-val="b">b</button><button type="button" class="opt" data-val="a">a</button></div><div class="mc-why"></div></div></div><div class="ex-actions"><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex5" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 5 · Vận dụng</h3><p class="ex-instr">Viết 4 câu kể buổi sáng của bạn với ít nhất 3 động từ tách khác nhau (gợi ý: aufstehen, frühstücken — không tách, anfangen, losfahren, anrufen). Đổi một câu thành câu có modal. Đọc thành tiếng, chú ý trọng âm vào tiền tố.</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">tự kiểm: không modal → tiền tố ở cuối câu; có modal → nguyên mẫu liền ở cuối; trọng âm vào tiền tố. --- <em>Phần quy tắc rút từ Kapitel 03 · 4.3 và Kapitel 17 · 4.1 (ba nhóm tiền tố) của giáo trình v2; bài tập chọn lọc từ bài „Trennbare Verben" (k07) của Deutschtiger, vốn số hóa Grammatik aktiv. Nhóm tiền tố biến đổi chỉ giới thiệu ở mức nhận biết — phân tích đầy đủ ở Bài 45.</em></div></details></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 auf · 02 ein · 03 an · 04 zu · 05 um</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Zsuzsanna steigt in die Straßenbahn ein.</li><li>02 Chidinma nimmt am Deutschkurs teil.</li><li>03 Herr Poulsen ruft seine Kollegin an.</li><li>04 Vasyl bereitet das Werkzeug vor.</li><li>05 Steht Amaru schon auf?</li></ul>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Zsuzsanna will am Marktplatz einsteigen.</li><li>02 Chidinma möchte ihre Mutter anrufen.</li><li>03 Vasyl kann am Hauptbahnhof umsteigen.</li><li>04 Herr Poulsen muss das Büro zumachen.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 b (be- không tách) · 02 a · 03 b (einkaufen tách → ein ở cuối) · 04 b (be- không tách) · 05 a (sau modal nguyên mẫu viết liền)</p>
+<p><strong class="de">Übung 5:</strong><button class="spk" type="button" data-say="Übung 5:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm: không modal → tiền tố ở cuối câu; có modal → nguyên mẫu liền ở cuối; trọng âm vào tiền tố.</p>
+<p><em>Phần quy tắc rút từ Kapitel 03 · 4.3 và Kapitel 17 · 4.1 (ba nhóm tiền tố) của giáo trình v2; bài tập chọn lọc từ bài „Trennbare Verben" (k07) của Deutschtiger, vốn số hóa Grammatik aktiv. Nhóm tiền tố biến đổi chỉ giới thiệu ở mức nhận biết — phân tích đầy đủ ở Bài 45.</em></p></div></details><footer class="colophon"><p>Phần quy tắc rút từ Kapitel 03 · 4.3 và Kapitel 17 · 4.1 (ba nhóm tiền tố) của giáo trình v2; bài tập chọn lọc từ bài „Trennbare Verben" (k07) của Deutschtiger, vốn số hóa Grammatik aktiv. Nhóm tiền tố biến đổi chỉ giới thiệu ở mức nhận biết — phân tích đầy đủ ở Bài 45.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

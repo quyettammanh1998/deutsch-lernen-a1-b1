@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 68 · je … desto; einerseits … andererseits</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="bai-67-tu-noi-theo-cap-sowohl-als-auch-weder-no.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Bài 68 · je … desto; einerseits … andererseits</span>
+    <a class="navbtn nav-next" href="bai-69-gioi-tu-genitiv-wegen-trotz-innerhalb.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bài 68 · je … desto; einerseits … andererseits</h1>
+    <p class="intro">Hai mẫu câu B1: „je … desto/umso" nói hai mức độ thay đổi cùng nhau — „càng … càng …"; „einerseits … andererseits" trình bày hai mặt của một vấn đề.</p>
+    <p class="meta-line"><strong>Cấp độ:</strong> B1 · <strong>Cần biết trước:</strong> so sánh hơn và so sánh nhất (Bài 39–40), trạng ngữ lên đầu câu — đảo chủ–vị (Bài 30), mệnh đề phụ (Bài 34–35), từ nối theo cặp (Bài 67)</p>
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>je … desto/umso — tương quan tỷ lệ<ul><li>vế je = mệnh đề phụ: động từ chia cuối vế</li><li>vế desto = câu chính: động từ chia đứng ngay sau „desto + so sánh hơn"</li><li>cả hai vế bắt buộc dạng so sánh hơn (Komparativ)</li></ul></li><li>So sánh hơn bất quy tắc<ul><li>gut → besser · viel → mehr · gern → lieber</li><li>đổi nguyên âm: lang → länger · hoch → höher · jung → jünger</li></ul></li><li>desto = umso<ul><li>thay thế nhau được, chỉ ở vế thứ hai</li><li>không bao giờ đảo thành „umso … je"</li></ul></li><li>einerseits … andererseits<ul><li>một mặt … mặt khác</li><li>hai vế là câu chính bình thường, không phải mệnh đề phụ</li></ul></li><li>Bẫy hay gặp<ul><li>sai vị trí động từ trong vế desto</li><li>quên chia so sánh hơn ở một trong hai vế</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>Đọc tình huống</h4>
+<p>Bạn bàn với bạn về việc mua vé xem hòa nhạc:</p>
+<ul><li><strong class="de">Je früher wir die Karten kaufen, desto besser sind die Plätze.</strong><button class="spk" type="button" data-say="Je früher wir die Karten kaufen, desto besser sind die Plätze." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng mua vé sớm, chỗ càng tốt.</li><li><strong class="de">Je mehr Leute kommen, desto teurer werden die Karten.</strong><button class="spk" type="button" data-say="Je mehr Leute kommen, desto teurer werden die Karten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng nhiều người đến, vé càng đắt.</li></ul>
+<p>Hai mức độ thay đổi <strong>cùng nhau</strong>: một bên tăng thì bên kia cũng tăng. Tiếng Đức diễn tả quan hệ này bằng cặp <strong>je … desto</strong> (hoặc <strong>je … umso</strong>).</p>
+<h4>1. Cấu trúc tổng quát</h4>
+<div class="tbl"><table><thead><tr><th>Vế</th><th>Công thức</th><th>Vai trò câu</th></tr></thead><tbody><tr><td><strong>je</strong>-vế</td><td><strong>je + so sánh hơn + … + động từ chia</strong></td><td>mệnh đề phụ — động từ ở cuối vế (như sau <em>weil, dass</em>)</td></tr><tr><td><strong>desto/umso</strong>-vế</td><td><strong>desto + so sánh hơn + động từ chia + chủ ngữ + …</strong></td><td>câu chính — động từ chia đứng ngay sau cụm „desto + so sánh hơn"</td></tr></tbody></table></div>
+<p>Phân tích một câu mẫu:</p>
+<ul><li><strong class="de">Je länger du übst, desto besser wird dein Deutsch.</strong><button class="spk" type="button" data-say="Je länger du übst, desto besser wird dein Deutsch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><ul><li>`Je länger du übst` — vế je: „länger" (so sánh hơn của lang) ngay sau <em>je</em>, động từ <em>übst</em> ở <strong>cuối vế</strong>.</li><li>`desto besser wird dein Deutsch` — vế chính: cụm „desto besser" chiếm vị trí 1, động từ <em>wird</em> ở <strong>vị trí 2</strong>, rồi mới đến chủ ngữ <em>dein Deutsch</em>.</li></ul></li></ul>
+<p>Vế <strong>je</strong> hành xử y hệt mệnh đề phụ bạn đã học (Bài 34–35): động từ chia về cuối. Vế <strong>desto</strong> hành xử như khi một trạng ngữ lên đầu câu (Bài 30): chủ–vị đảo, động từ chia vẫn giữ vị trí 2.</p>
+<h4>2. Vị trí động từ — lỗi lớn nhất</h4>
+<p>Người học hay giữ thứ tự „chủ ngữ trước động từ" quen thuộc và viết sai vế desto:</p>
+<ul><li>Sai: ~~Je mehr du übst, desto dein Deutsch wird besser.~~</li><li>Đúng: <strong class="de">Je mehr du übst, desto besser wird dein Deutsch.</strong><button class="spk" type="button" data-say="Je mehr du übst, desto besser wird dein Deutsch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></li></ul>
+<p>Quy tắc: ngay sau <strong>desto/umso + so sánh hơn</strong> phải là <strong>động từ chia</strong>. Chủ ngữ, tân ngữ, trạng ngữ đi sau. Khi có modalverb thì modal chia đứng ngay đó, động từ chính nguyên mẫu vẫn ở cuối:</p>
+<ul><li><strong class="de">Je konzentrierter du bist, desto länger kannst du die Haltung halten.</strong><button class="spk" type="button" data-say="Je konzentrierter du bist, desto länger kannst du die Haltung halten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn càng tập trung, bạn giữ tư thế càng lâu. (<em>kannst</em> ngay sau „desto länger", <em>halten</em> cuối câu)</li><li><strong class="de">Je später die Vorstellung beginnt, desto weniger Zuschauer kommen.</strong><button class="spk" type="button" data-say="Je später die Vorstellung beginnt, desto weniger Zuschauer kommen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Buổi diễn càng bắt đầu muộn, càng ít khán giả đến. („desto + so sánh hơn" kèm danh từ <em>weniger Zuschauer</em>, động từ <em>kommen</em> vẫn ngay sau cụm đó)</li></ul>
+<h4>3. Cả hai vế đều phải ở dạng so sánh hơn</h4>
+<p>Tính từ/trạng từ sau <em>je</em> VÀ sau <em>desto/umso</em> đều bắt buộc <strong>Komparativ</strong> — không dùng dạng nguyên thể:</p>
+<ul><li>Sai: ~~Je ruhig du atmest, desto entspannt wirst du.~~</li><li>Đúng: <strong class="de">Je ruhiger du atmest, desto entspannter wirst du.</strong><button class="spk" type="button" data-say="Je ruhiger du atmest, desto entspannter wirst du." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Bạn thở càng đều, bạn càng thư giãn.</li></ul>
+<p>Vì cấu trúc này luôn cần Komparativ, các dạng bất quy tắc xuất hiện rất nhiều — ôn lại Bài 39:</p>
+<div class="tbl"><table><thead><tr><th>Nguyên thể</th><th>So sánh hơn</th><th>Ví dụ</th></tr></thead><tbody><tr><td>gut</td><td>besser</td><td><strong class="de">Je öfter du wiederholst, desto besser sprichst du.</strong><button class="spk" type="button" data-say="Je öfter du wiederholst, desto besser sprichst du." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng ôn thường xuyên, càng nói tốt.</td></tr><tr><td>viel</td><td>mehr</td><td><strong class="de">Je mehr du liest, desto größer wird dein Wortschatz.</strong><button class="spk" type="button" data-say="Je mehr du liest, desto größer wird dein Wortschatz." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng đọc nhiều, vốn từ càng lớn.</td></tr><tr><td>gern</td><td>lieber</td><td><strong class="de">Je lieber du übst, desto schneller lernst du.</strong><button class="spk" type="button" data-say="Je lieber du übst, desto schneller lernst du." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng thích luyện, càng học nhanh.</td></tr><tr><td>wenig</td><td>weniger</td><td><strong class="de">Je weniger Stress du hast, desto ruhiger schläfst du.</strong><button class="spk" type="button" data-say="Je weniger Stress du hast, desto ruhiger schläfst du." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng ít căng thẳng, càng ngủ yên.</td></tr><tr><td>lang</td><td>länger<button class="spk" type="button" data-say="länger" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Je länger der Kurs dauert, desto ruhiger wird die Gruppe.</strong><button class="spk" type="button" data-say="Je länger der Kurs dauert, desto ruhiger wird die Gruppe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Buổi học càng dài, cả nhóm càng tĩnh.</td></tr><tr><td>hoch</td><td>höher<button class="spk" type="button" data-say="höher" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Je höher man steigt, desto schwerer kann man atmen.</strong><button class="spk" type="button" data-say="Je höher man steigt, desto schwerer kann man atmen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Càng lên cao, càng khó thở.</td></tr></tbody></table></div>
+<h4>4. desto hay umso?</h4>
+<p><strong>desto</strong> và <strong>umso</strong> hoàn toàn tương đương — chỉ đứng ở vế thứ hai, thay thế nhau tự do:</p>
+<ul><li><strong class="de">Je mehr du dich dehnst, umso beweglicher wirst du.</strong><button class="spk" type="button" data-say="Je mehr du dich dehnst, umso beweglicher wirst du." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> = <strong>… desto beweglicher wirst du.</strong> — Càng giãn cơ nhiều, cơ thể càng dẻo.</li></ul>
+<p>Trong văn nói hàng ngày <em>desto</em> phổ biến hơn; <em>umso</em> nghe trang trọng hơn một chút, hay gặp trong văn viết. Tuyệt đối không đảo thành ~~umso … je~~.</p>
+<h4>5. Mẫu rút gọn trong lời nói</h4>
+<p>Khi ý nghĩa đã rõ trong ngữ cảnh, có thể lược cả động từ:</p>
+<ul><li><strong>Je schneller, desto besser.</strong> — Càng nhanh càng tốt.</li><li><strong>Je mehr, desto besser.</strong> — Càng nhiều càng tốt.</li></ul>
+<p>Trong bài thi viết B1, câu đầy đủ luôn an toàn và rõ hơn — mẫu rút gọn chủ yếu để nghe hiểu.</p>
+<h4>6. einerseits … andererseits — một mặt … mặt khác</h4>
+<p>Cặp này trình bày <strong>hai khía cạnh của một vấn đề</strong> (thường một thuận lợi, một bất lợi):</p>
+<ul><li><strong class="de">Einerseits ist das Musical sehr bekannt, andererseits sind die Karten teuer.</strong><button class="spk" type="button" data-say="Einerseits ist das Musical sehr bekannt, andererseits sind die Karten teuer." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một mặt vở nhạc kịch rất nổi tiếng, mặt khác vé lại đắt.</li><li><strong class="de">Einerseits möchte ich das Konzert sehen, andererseits ist der Weg zu weit.</strong><button class="spk" type="button" data-say="Einerseits möchte ich das Konzert sehen, andererseits ist der Weg zu weit." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Một mặt tôi muốn xem concert, mặt khác đường đi quá xa.</li></ul>
+<p>Khác với <em>je … desto</em>, đây <strong>không</strong> phải mệnh đề phụ: mỗi phần sau <em>einerseits</em> và <em>andererseits</em> là một <strong>câu chính bình thường</strong> — <em>einerseits/andererseits</em> chiếm vị trí 1 nên động từ chia vẫn ở vị trí 2, chủ ngữ đi sau (giống <em>deshalb, sonst</em> — Bài 35). Cũng có thể đặt chúng giữa câu: <strong class="de">Das Musical ist einerseits bekannt, andererseits sind die Karten teuer.</strong><button class="spk" type="button" data-say="Das Musical ist einerseits bekannt, andererseits sind die Karten teuer." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<p>Phân biệt với <strong>zwar … aber</strong> (Bài 67): <em>zwar … aber</em> thừa nhận một điểm rồi nêu điểm đối lập <strong>quan trọng hơn</strong>; <em>einerseits … andererseits</em> đặt hai mặt <strong>ngang hàng</strong> để cân nhắc.</p>
+<h4>⚠ Lỗi hay gặp</h4>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Je mehr du übst, desto dein Deutsch wird besser</em><button class="spk" type="button" data-say="Je mehr du übst, desto dein Deutsch wird besser" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Je mehr du übst, desto besser wird dein Deutsch</strong><button class="spk" type="button" data-say="Je mehr du übst, desto besser wird dein Deutsch" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sau „desto + so sánh hơn" phải là động từ chia, chủ ngữ đi sau.</td></tr><tr><td><em>Je früh du kommst, desto gut sind die Plätze</em><button class="spk" type="button" data-say="Je früh du kommst, desto gut sind die Plätze" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Je früher du kommst, desto besser sind die Plätze</strong><button class="spk" type="button" data-say="Je früher du kommst, desto besser sind die Plätze" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cả hai vế bắt buộc Komparativ: früh→früher, gut→besser.</td></tr><tr><td><em>Je viel du liest, desto gut wird dein Deutsch</em><button class="spk" type="button" data-say="Je viel du liest, desto gut wird dein Deutsch" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Je mehr du liest, desto besser wird dein Deutsch</strong><button class="spk" type="button" data-say="Je mehr du liest, desto besser wird dein Deutsch" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>viel/gut là dạng bất quy tắc: mehr, besser — không phải <em>vieler, guter</em>.</td></tr><tr><td><em>Umso besser sind die Plätze, je früher wir kaufen</em> (theo thứ tự cứng)</td><td><strong class="de">Je früher wir kaufen, desto/umso besser sind die Plätze</strong><button class="spk" type="button" data-say="Je früher wir kaufen, desto/umso besser sind die Plätze" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>thứ tự chuẩn: je trước, desto/umso sau; không đảo thành „umso … je".</td></tr><tr><td><em>Einerseits das Musical ist bekannt</em><button class="spk" type="button" data-say="Einerseits das Musical ist bekannt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Einerseits ist das Musical bekannt</strong><button class="spk" type="button" data-say="Einerseits ist das Musical bekannt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>einerseits chiếm vị trí 1 → động từ chia vị trí 2 (câu chính thường).</td></tr><tr><td><em>desto besser du sprichst</em> (động từ cuối vế desto)</td><td><strong>desto besser sprichst du</strong></td><td>vế desto là câu chính, không phải mệnh đề phụ — chỉ có vế je mới để động từ cuối.</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li><strong>Deutschtiger · Ngữ pháp B1 · „Câu so sánh (je…desto)" (k76)</strong>: 13 bài tập tương tác có chấm điểm ngay — làm Übung 1–8 sau khi học xong trang trái.</li><li><a href="https://deutsch-lernen.zum.de/wiki/Je_-_desto_(Interaktive_%C3%9Cbungen" target="_blank" rel="noopener">ZUM Deutsch Lernen — „je … desto" (Interaktive Übungen)</a>): bài H5P về đúng điểm này; câu nào sai, đọc lại quy tắc vị trí động từ ở mục 2 rồi làm lại.</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;Je … desto&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;Je … desto&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;Je … desto&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;Je … desto&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;Je … desto&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;vế thứ hai có thể dùng umso&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 1 · Điền je hoặc desto/umso</h3><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> ruhiger du atmest, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> entspannter wirst du. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> mehr du übst, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> besser wird deine Balance. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> länger die Übungsstunde dauert, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> ruhiger wird die Gruppe. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> konzentrierter du bist, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> länger kannst du die Haltung halten. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> öfter er meditiert, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> besser schläft er. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;mehr&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;besser&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;jünger&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;lieber&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;weniger&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 2 · Chia so sánh hơn</h3><p class="ex-instr">Điền dạng Komparativ đúng của từ trong ngoặc.</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text">Je (viel) <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> du dich dehnst, desto beweglicher wirst du. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Je (gut) <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> sie atmet, desto entspannter fühlt sie sich. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Je (jung) <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> die Teilnehmer sind, desto schneller lernen sie neue Haltungen. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text">Je (gern) <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> du zur Yogastunde kommst, desto schneller machst du Fortschritte. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text">Je (wenig) <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Stress du hast, desto ruhiger schläfst du. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Sắp xếp câu</h3><p class="ex-instr">Viết lại thành câu je…desto hoàn chỉnh.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">übst / du / je / mehr / , / wird / desto / deine Balance / besser</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je mehr du übst, desto besser wird deine Balance.</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">atmet / er / je / ruhiger / , / entspannter / wird / desto / er</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je ruhiger er atmet, desto entspannter wird er.</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">die Gruppe / dauert / je / länger / die Stunde / , / ruhiger / desto / wird</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je länger die Stunde dauert, desto ruhiger wird die Gruppe.</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">trinkt / sie / je / mehr Wasser / , / müde / weniger / sich / desto / fühlt</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je mehr Wasser sie trinkt, desto weniger müde fühlt sie sich.</div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Tìm và sửa lỗi</h3><p class="ex-instr">Mỗi câu có một lỗi. Viết lại câu đúng.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Je mehr du meditierst, desto dein Geist wird klarer.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je mehr du meditierst, desto klarer wird dein Geist. (động từ chia ngay sau „desto klarer")</div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Je konzentrierter er ist, desto er kann länger die Haltung halten.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je konzentrierter er ist, desto länger kann er die Haltung halten. (modal „kann" đứng trước chủ ngữ)</div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Je öfter sie übt, desto ihre Flexibilität wird besser.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je öfter sie übt, desto besser wird ihre Flexibilität. (động từ trước chủ ngữ)</div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Je lang die Stunde dauert, desto ruhig wird die Gruppe.</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body">Je länger die Stunde dauert, desto ruhiger wird die Gruppe. (cả hai vế đều Komparativ)</div></details></div></div></section>
+<section class="excard" id="ex5" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;Einerseits … andererseits&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;einerseits … andererseits&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 2}]}"><h3 class="ex-title">Übung 5 · einerseits … andererseits + vận dụng</h3><p class="ex-instr">a) Điền <strong>einerseits</strong> hoặc <strong>andererseits</strong>:</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> ist die Oper berühmt, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> sind die Karten sehr teuer. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text">Das Museum ist <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> interessant, <input type="text" class="blank" data-blank="1" autocomplete="off" autocapitalize="off" spellcheck="false"> ist es am Wochenende sehr voll. </span><span class="ex-feedback"></span></div></div><p class="ex-post">b) Viết một câu <strong>einerseits … andererseits</strong> về một sự kiện hoặc nơi bạn biết (ưu + nhược điểm), và một câu <strong>je … desto</strong> về việc học tiếng Đức hoặc đặt vé/luyện tập.</p><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 Je … desto · 02 Je … desto · 03 Je … desto · 04 Je … desto · 05 Je … desto (vế thứ hai có thể dùng umso)</p>
+<p><strong class="de">Übung 2:</strong><button class="spk" type="button" data-say="Übung 2:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 mehr · 02 besser · 03 jünger · 04 lieber · 05 weniger</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Je mehr du übst, desto besser wird deine Balance.</li><li>02 Je ruhiger er atmet, desto entspannter wird er.</li><li>03 Je länger die Stunde dauert, desto ruhiger wird die Gruppe.</li><li>04 Je mehr Wasser sie trinkt, desto weniger müde fühlt sie sich.</li></ul>
+<p><strong class="de">Übung 4:</strong><button class="spk" type="button" data-say="Übung 4:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>01 Je mehr du meditierst, desto klarer wird dein Geist. (động từ chia ngay sau „desto klarer")</li><li>02 Je konzentrierter er ist, desto länger kann er die Haltung halten. (modal „kann" đứng trước chủ ngữ)</li><li>03 Je öfter sie übt, desto besser wird ihre Flexibilität. (động từ trước chủ ngữ)</li><li>04 Je länger die Stunde dauert, desto ruhiger wird die Gruppe. (cả hai vế đều Komparativ)</li></ul>
+<p><strong class="de">Übung 5a:</strong><button class="spk" type="button" data-say="Übung 5a:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 Einerseits … andererseits · 02 einerseits … andererseits</p>
+<p><strong class="de">Übung 5b:</strong><button class="spk" type="button" data-say="Übung 5b:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> tự kiểm: vế je có động từ cuối vế; vế desto có động từ chia ngay sau „desto + so sánh hơn"; cả hai vế dùng Komparativ; einerseits/andererseits là hai câu chính bình thường.</p>
+<p><em>Nội dung nén từ bài „Câu so sánh (je…desto)" (k76) của Deutschtiger và Kapitel 27 · 4.2–4.3 của giáo trình v2. Bài tập chọn lọc và cắt gọn từ bản gốc; ví dụ bối cảnh giữ gần nguyên văn của hai nguồn.</em></p></div></details><footer class="colophon"><p>Nội dung nén từ bài „Câu so sánh (je…desto)" (k76) của Deutschtiger và Kapitel 27 · 4.2–4.3 của giáo trình v2. Bài tập chọn lọc và cắt gọn từ bản gốc; ví dụ bối cảnh giữ gần nguyên văn của hai nguồn.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

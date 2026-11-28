@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch 4 tuần luyện thi</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="06-de-luyen-tong.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Kế hoạch 4 tuần luyện thi</span>
+    <span class="navbtn nav-next disabled">Bài sau ›</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Kế hoạch 4 tuần luyện thi</h1>
+    <p class="intro">Phần cuối của sách luyện thi: lịch trình cho 4 tuần cuối trước ngày thi — mỗi tuần luyện gì, từng buổi kèm diễn ra thế nào, hai lần thi thử toàn bộ tổ chức ra sao và đọc kết quả để quyết định đăng ký. Việc chữa lỗi ghép sang Sách 1 (ngữ pháp) và Sách 2 (từ vựng/Redemittel) đúng bài. Đọc file này cùng file 01–05 (chiến lược từng phần) và file 06 (bộ luyện tổng rút gọn).</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Khung 4 tuần trước ngày thi<ul><li>tuần 1: khối Lesen + Sprachbausteine đúng 90 phút</li><li>tuần 2: Hören + Schreiben, nói mỗi ngày</li><li>tuần 3: thi thử lần 1 bằng Đề A</li><li>tuần 4: thi thử lần 2 bằng Đề B, rồi giảm tải</li></ul></li><li>Chu trình xử lý lỗi lặp lại mỗi tuần<ul><li>làm bài có giờ → phân loại lỗi → ôn nền đúng bài → làm lại đúng format</li></ul></li><li>Hai đề giữ nguyên cho thi thử<ul><li>Đề A = Übungstest telc miễn phí · Đề B = Modelltest trong sách luyện trả phí</li><li>không mở trước, không học thuộc câu hỏi</li></ul></li><li>Đo và quyết định<ul><li>phiếu điểm hai cột · ngưỡng 135/225 viết + 45/75 nói</li><li>đạt cả hai ở cả hai lần → đăng ký; trượt một phần hai lần → chưa</li></ul></li><li>Tuần cuối và ngày thi<ul><li>chỉ ôn sổ lỗi, không bài mới; đồ ngày thi theo checklist</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>1.1 Điều kiện đầu vào</h4>
+<p>Bắt đầu 4 tuần này khi <strong>cả hai</strong> điều kiện sau đúng:</p>
+<ul><li>Học viên đã học xong file 01–05 của sách này (chiến lược từng Teil, rubric, ít nhất một bài luyện format mỗi kỹ năng) — 4 tuần này <strong>không dạy format mới</strong>, chỉ làm đúng format trong giờ và chữa lỗi.</li><li>Nền ngữ pháp và từ vựng đã đủ: điểm ngữ pháp đề hay chạm đã ôn theo bảng đầu vào ở file 00, mục 9; từ vựng 14 chủ đề của Sách 2 đã học.</li></ul>
+<p>Chưa đủ điều kiện mà ngày thi đã đăng ký sát: vẫn chạy kế hoạch này nhưng cắt mục "ôn nền" xuống tối thiểu — giai đoạn này điểm đến từ chiến lược và quản lý giờ, không phải kiến thức mới.</p>
+<h4>1.2 Nhịp tuần mặc định</h4>
+<ul><li><strong>3 buổi kèm 1:1 mỗi tuần</strong>, mỗi buổi 60–90 phút (riêng buổi thi thử viết cần đủ 150 phút liên tục).</li><li><strong>3–4 phiên tự học</strong> giữa các buổi, mỗi phiên 30–45 phút: làm bài DW, ôn nền, viết sổ lỗi.</li><li><strong>10–15 phút nói đầu mỗi buổi kèm</strong> + tự nói mỗi ngày (ghi âm) — Sprechen không có buổi riêng mà luyện nhỏ giọt cả 4 tuần.</li></ul>
+<p>Chỉ có 2 buổi kèm/tuần: gộp Buổi 2 và 3 của mỗi tuần; phần tự học giữ nguyên.</p>
+<h4>1.3 Chu trình xử lý lỗi (chạy lại mỗi tuần)</h4>
+<p>1. <strong>Làm bài có giờ</strong> — một Teil, một kỹ năng hoặc một đề; luôn bấm giờ.<br>
+2. <strong>Phân loại lỗi</strong> — theo bảng tra mục 7: sai kiến thức, sai chiến lược, quản lý giờ, chuyển đáp án, register, phát âm, hay tương tác.<br>
+3. <strong>Ôn nền</strong> — quay đúng bài của Sách 1/2 chỉ điểm đó (bảng 7.2), không ôn tràn lan.<br>
+4. <strong>Làm lại đúng format</strong> — một Teil hoặc nửa Teil mới, cùng điều kiện giờ.<br>
+5. <strong>Ghi sổ lỗi</strong> — mỗi lỗi một dòng: câu số, nhóm lỗi, đã ôn ở đâu.</p>
+<p>Không làm đề liên tiếp mà không qua bước 2–3: đề sau sẽ chỉ lặp lại sai lầm cũ.</p>
+<h4>1.4 Hai đề giữ nguyên — chuẩn bị từ đầu tuần 1</h4>
+<div class="tbl"><table><thead><tr><th>Đề</th><th>Là gì</th><th>Dùng khi nào</th></tr></thead><tbody><tr><td><strong>Đề A</strong></td><td>Übungstest chính thức trong gói ZIP telc (miễn phí — link mục 10)</td><td>Thi thử lần 1, tuần 3</td></tr><tr><td><strong>Đề B</strong></td><td>Một Modelltest/Übungstest hoàn chỉnh trong sách luyện trả phí (telc Prüfungstraining, Klett Mit Erfolg, Hueber Prüfung Express)</td><td>Thi thử lần 2, tuần 4</td></tr></tbody></table></div>
+<p>Không có sách trả phí cho Đề B: ghép năm bài <em>Unser Test für dich</em> của DW thành một lần thi thử rút gọn — kém chuẩn hơn vì từng phần là bài riêng, nhưng miễn phí và đúng format. Hai đề chỉ mở khi thi thử; trong tuần 1–2 chỉ luyện bằng bài DW và bài trong sách này. Quyết định đề B ngay đầu tuần 1 — đặt sách trả phí cần thời gian.</p>
+<div class="tbl"><table><thead><tr><th>Tuần</th><th>Trọng tâm</th><th>Ba buổi kèm (nhịp mặc định)</th><th>Bằng chứng cuối tuần</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Khối Lesen + Sprachbausteine đúng 90 phút</td><td>1: chiến lược + chẩn đoán Sprachbausteine · 2: khối 90' mô phỏng · 3: chấm + ôn nền</td><td>Phiếu điểm khối đọc–ngữ pháp; sổ lỗi theo nhóm</td></tr><tr><td><strong>2</strong></td><td>Hören + Schreiben; nói mỗi ngày</td><td>1: Hören không dừng audio + phân loại · 2: Schreiben đúng 30' + chấm 2 lượt · 3: bộ luyện tổng file 06 / luyện phần yếu nhất</td><td>Bài nghe tự chấm theo Teil; một email chấm hai lượt ≥ ~9/15 thô</td></tr><tr><td><strong>3</strong></td><td><strong>Thi thử lần 1 — Đề A</strong></td><td>1: Schriftliche 150' liên tục · 2: Mündliche 20' chuẩn bị + ~15' ghi âm · 3: chấm + phân tích</td><td>Phiếu điểm cột Mock 1; tối đa 3 điểm yếu lớn</td></tr><tr><td><strong>4</strong></td><td><strong>Thi thử lần 2 — Đề B</strong> + giảm tải</td><td>1–2: lặp quy trình tuần 3 với Đề B · 3: chấm, so hai phiếu, quyết định</td><td>Hai phiếu độc lập; quyết định đăng ký; checklist ngày thi</td></tr></tbody></table></div>
+<p>Nguyên tắc xếp lịch: buổi thi thử viết chiếm trọn một buổi (150 phút); không xếp buổi nặng liền sau ngày thi thử — cần một phiên chấm riêng. Tuần 4 ngày thi thật rơi giữa tuần: xoay lịch sao cho 2 ngày cuối trước thi chỉ còn ôn nhẹ (mục 6.4).</p>
+<p><strong>Mục tiêu:</strong> làm hết 40 câu trong một khối 90 phút không nghỉ, đáp án tô đúng dòng trên S30; biết mình yếu ở Teil nào để phân giờ.</p>
+<h4>3.1 Buổi 1 (~60–75 phút) — chiến lược + chẩn đoán Sprachbausteine</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Việc</th></tr></thead><tbody><tr><td>0–10</td><td>Nói khởi động: hỏi–đáp tự giới thiệu (khởi động Sprechen Teil 1 — duy trì mỗi buổi)</td></tr><tr><td>10–20</td><td>Nhắc lại phân bổ 90 phút (file 01 mục 1.2): Lesen ~60' · Sprachbausteine ~25' · kiểm tra + chuyển 5'</td></tr><tr><td>20–50</td><td>Học viên làm <em>Unser Test für dich: Sprachbausteine</em> của DW (~25', đúng format 10 trắc nghiệm + 10 chọn từ khung)</td></tr><tr><td>50–75</td><td>Chấm; mỗi lỗi ghi một dòng sổ lỗi theo nhóm: cách · vị trí động từ · cụm cố định · từ nối · chọn từ</td></tr></tbody></table></div>
+<p>Người dạy quan sát <strong>cách</strong> học viên làm chứ không chỉ kết quả: có đọc toàn văn trước khi điền không, có xác định loại từ trước khi nhìn phương án không (chiến lược file 05).</p>
+<h4>3.2 Buổi 2 (~90 phút) — khối mô phỏng liên tục</h4>
+<ul><li>Chuẩn bị: đồng hồ bấm giờ, bút chì, Antwortbogen S30 in ra (tr. 22–27 của Übungstest) hoặc giấy kẻ ô mô phỏng.</li><li>Học viên làm <strong>liền một mạch</strong>: <em>Unser Test für dich: Lesen</em> của DW (~60') rồi chuyển ngay sang <em>Unser Test für dich: Sprachbausteine</em> (~25') — mô phỏng đúng khối chung 90 phút của đề thật. Tô đáp án ra giấy riêng đúng dải câu 1–20 và 21–40.</li><li>Người dạy không gợi ý, chỉ bấm giờ và ghi nhận: Teil nào quá giờ, câu nào để trống, tô có lệch dòng không.</li></ul>
+<p>Không dùng Übungstest cho buổi này — Đề A giữ nguyên cho tuần 3.</p>
+<h4>3.3 Buổi 3 (~60–75 phút) — chấm và ôn nền</h4>
+<p>1. Chấm hai phần, ghi điểm theo Teil (Lesen 1/2/3 riêng, Sprachbausteine 1/2 riêng) — không gộp chung.<br>
+2. Với mỗi câu đọc sai: học viên chỉ ra cụm trong văn bản "nói cùng ý khác lời" của đáp án — không phải từ giống nhau.<br>
+3. Phân loại lỗi theo bảng 7.2; nhóm lỗi ngữ pháp nào ≥ 2 câu thì giao ôn đúng bài Sách 1 về nhà.<br>
+4. Chốt phân bổ giờ cá nhân: nếu Teil 3 quá giờ thì hạ mục tiêu ~2 phút/câu; nếu Sprachbausteine nhanh thì dồn giờ sang Lesen Teil 2.</p>
+<h4>3.4 Tự học trong tuần 1</h4>
+<ul><li>Một phiên <em>Vorbereitung: Lesen</em> và một phiên <em>Vorbereitung: Sprachbausteine</em> của DW (link mục 10).</li><li>Ôn nền theo lỗi: xem bảng 7.2 — đúng một bài Grammatik cho mỗi nhóm lỗi, làm lại bài tập của bài đó.</li><li>Tô thử một trang S30 cho quen tay; tự nói + ghi âm 10 phút/ngày (chủ đề tự giới thiệu).</li></ul>
+<p><strong>Đạt tuần 1 khi:</strong> khối 90' hoàn thành không ô trống, đúng dòng, và tỷ lệ đúng ≥ 60% tổng 40 câu. Teil nào sai nhiều nhất → tuần 2 vẫn tiếp tục một phiên luyện lại chiến lược Teil đó.</p>
+<p><strong>Mục tiêu:</strong> nghe một lần chạy liền không dừng; viết một email đủ 4 Leitpunkte trong 30 phút trên giấy; duy trì nói hằng ngày.</p>
+<h4>4.1 Buổi 1 (~60–75 phút) — Hören</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Việc</th></tr></thead><tbody><tr><td>0–10</td><td>Nói khởi động: luyện cụm Teil 3 (đề xuất/phản hồi) trên một tình huống nhanh</td></tr><tr><td>10–15</td><td>Nhắc chiến lược file 02: Teil 1 chỉ nghe một lần — quyết định ngay; gạch chủ ngữ, phủ định, số, thời gian khi đọc câu</td></tr><tr><td>15–50</td><td><em>Unser Test für dich: Hören</em> của DW — điều kiện thật: audio chạy liền, <strong>không dừng, không tua</strong>; đáp án ghi ra giấy</td></tr><tr><td>50–75</td><td>Tự chấm; phân loại từng câu sai: <strong>nghe không ra âm/nối âm</strong> (nghe lại, đối chiếu transcript nếu bài có) hay <strong>đọc cũng không hiểu</strong> (từ vựng/cấu trúc → ôn nền)</td></tr></tbody></table></div>
+<h4>4.2 Buổi 2 (~60–75 phút) — Schreiben đúng giờ</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Việc</th></tr></thead><tbody><tr><td>0–10</td><td>Nói khởi động</td></tr><tr><td>10–20</td><td>Nhắc khung 30 phút và rubric 3 tiêu chí (file 03): 0–3 đọc đề xác định người nhận/register · 3–6 dàn ý 4 Leitpunkte · 6–24 viết · 24–30 kiểm tra</td></tr><tr><td>20–50</td><td>Học viên viết <strong>bằng tay</strong> một email đúng format (<em>Unser Test für dich: Schreiben</em> hoặc một đề tự soạn theo format — 4 Leitpunkte + Betreff) trong đúng 30 phút, không từ điển</td></tr><tr><td>50–75</td><td>Học viên tự chấm theo checklist 3 tiêu chí → người dạy chấm độc lập cùng checklist → so hai điểm thô /15. Ghi 3 lỗi tệ nhất vào sổ lỗi</td></tr></tbody></table></div>
+<h4>4.3 Buổi 3 (~60–90 phút) — checkpoint</h4>
+<p>Chọn một trong hai, tùy kết quả tuần 1–2:</p>
+<ul><li><strong>Đường A (khuyến nghị nếu mọi phần ≥ 60%):</strong> làm bộ luyện tổng rút gọn ở file 06 trong điều kiện giờ — "mini-mock" trước khi đụng đề thật. Chấm theo đáp án file 06.</li><li><strong>Đường B (có phần &lt; 60%):</strong> bỏ checkpoint, dành buổi luyện lại đúng phần yếu nhất bằng bài DW <em>Vorbereitung</em> tương ứng + ôn nền theo bảng 7.2.</li></ul>
+<h4>4.4 Tự học trong tuần 2</h4>
+<ul><li>Một phiên <em>Vorbereitung: Hören</em> và một phiên <em>Vorbereitung: Schreiben</em> của DW; viết tay thêm một email nếu buổi 2 dưới ~9/15 thô.</li><li>Nghe lại bài DW đã chấm: lần 1 không transcript → mở transcript đánh dấu chỗ nghe lệch → nghe lại lần cuối gập transcript (quy trình file 02).</li><li>Tự nói + ghi âm 10–15 phút/ngày: một lượt Teil 1, một lượt Teil 2 chủ đề tự chọn; chỉnh sửa theo rubric nói file 04.</li><li>Ôn nền theo sổ lỗi; từ vựng yếu ở chủ đề nào ôn đúng chủ đề đó của Sách 2.</li></ul>
+<p><strong>Đạt tuần 2 khi:</strong> nghe xong không dừng audio và đạt ~60%; email đủ 4 ý đúng register, điểm thô tự chấm + người dạy ≥ ~9/15; nói đã ghi âm mỗi ngày.</p>
+<p><strong>Mục tiêu:</strong> một số đo thật trên đề thật, đúng điều kiện phòng thi; ra danh sách tối đa 3 điểm yếu lớn để chữa trong tuần 4.</p>
+<h4>5.1 Chuẩn bị trước ngày thi thử</h4>
+<ul><li>☐ Kiểm file MP3 Übungstest chạy đúng, đủ ~25 phút; mốc ~0:00 Teil 1, ~6:30 Teil 2, ~15:00 Teil 3.</li><li>☐ In hoặc mở sẵn Antwortbogen S30 (tr. 22–27); bút chì B2, tẩy; đồng hồ bấm giờ; giấy trắng cho phần nói.</li><li>☐ Giấy nháp cho 20 phút chuẩn bị nói: người dạy <strong>đóng dấu/đánh dấu</strong> lên tờ giấy để mô phỏng quy định "chỉ mang vào giấy được đóng dấu".</li><li>☐ Lösungsschlüssel (tr. 41) và Hörtexte (tr. 42–43) giữ riêng — học viên không xem trước.</li><li>☐ Thiết bị ghi âm cho phần nói.</li></ul>
+<h4>5.2 Buổi 1 — Schriftliche Prüfung, 150 phút liên tục</h4>
+<p>Diễn ra đúng như ngày thi: không điện thoại, không từ điển, không nghỉ giữa chừng, không hỏi người dạy.</p>
+<div class="tbl"><table><thead><tr><th>Khối</th><th>Thời gian</th><th>Người dạy làm gì</th></tr></thead><tbody><tr><td>Lesen + Sprachbausteine</td><td>90 phút</td><td>Bấm giờ; hết 90' <strong>thu trang đáp án</strong> đúng quy trình — không cho chuyển đáp án muộn</td></tr><tr><td>Hören<button class="spk" type="button" data-say="Hören" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>~30 phút</td><td>Chạy MP3 liền một lần, không dừng; thu trang nghe sau khi hết</td></tr><tr><td>Schreiben</td><td>30 phút</td><td>Học viên viết tay lên phiếu; thu bài khi hết giờ</td></tr></tbody></table></div>
+<p>Người dạy đóng vai giám thị: không gợi ý, không trả lời câu hỏi về đề.</p>
+<h4>5.3 Buổi 2 — Mündliche Prüfung mô phỏng (~60 phút)</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Việc</th></tr></thead><tbody><tr><td>0–20</td><td>Học viên chuẩn bị riêng với Aufgabenblätter Sprechen (tr. 18–21) + giấy đã đóng dấu; không từ điển, không trao đổi; chỉ ghi từ khóa, không viết toàn văn</td></tr><tr><td>20–35</td><td>Thi theo cặp: người dạy đóng vai <strong>đối tác</strong> — nói tự nhiên, trả lời, đề xuất, phản hồi; đủ 3 Teil trong ~15 phút; <strong>ghi âm toàn bộ</strong></td></tr><tr><td>35–60</td><td>Nghe lại bản ghi: học viên tự nhận xét trước theo 4 tiêu chí (file 04), người dạy nhận xét sau; chọn tối đa 3 mục tiêu sửa</td></tr></tbody></table></div>
+<p>Hai vai trò của người dạy <strong>tách biệt</strong>: trong 15 phút thi chỉ là đối tác (không sửa lỗi ngay); chấm chỉ sau khi nghe lại bản ghi — cùng nguyên tắc rubric tr. 34–35.</p>
+<h4>5.4 Buổi 3 — chấm và phân tích (~75 phút)</h4>
+<p>1. Chấm khách quan bằng Lösungsschlüssel tr. 41: điểm Lesen /75, Sprachbausteine /30, Hören /75.<br>
+2. Chấm Schreiben: hai lượt theo rubric tr. 36–38 (học viên tự chấm → người dạy chấm), thô /15 ×3.<br>
+3. Chấm Sprechen từ bản ghi theo 4 tiêu chí; điểm Teil 1 /15 + Teil 2–3 /60.<br>
+4. Điền <strong>cột Mock 1</strong> của phiếu điểm (mục 7.1); so ngưỡng 135/225 và 45/75.<br>
+5. Với câu nghe sai: mở Hörtexte tr. 42–43, đánh dấu chỗ nghe lệch, nghe lại.<br>
+6. Chốt <strong>tối đa 3 điểm yếu lớn</strong> và xếp việc ôn tương ứng cho tuần 4 trước mock 2 (ví dụ: từ nối → Sách 1 Bài 34–35; register email → file 03 + Sách 2 Chủ đề 11).</p>
+<p>Điểm mô phỏng dùng để <strong>phát hiện lỗi và quyết định</strong>, không phải kết quả telc chính thức — người dạy B2 không phải giám khảo được cấp phép; đừng hứa mức điểm.</p>
+<h4>5.5 Tự học trong tuần 3</h4>
+<ul><li>Viết lại email của đề A cho đúng rubric (không viết bài mới — sửa đúng bài đã chấm).</li><li>Ôn nền 3 điểm yếu đã chốt; nói + ghi âm mỗi ngày, ưu tiên Teil yếu nhất.</li></ul>
+<p><strong>Mục tiêu:</strong> một số đo thứ hai độc lập để quyết định đăng ký; hai ngày cuối chỉ ôn nhẹ, đi thi với đầu tỉnh.</p>
+<h4>6.1 Buổi 1–2 — lặp đúng quy trình tuần 3 với Đề B</h4>
+<ul><li>Cùng điều kiện: 150 phút liên tục, audio không dừng, viết tay lên phiếu, nói 20' chuẩn bị + ~15' ghi âm.</li><li>Đề B là bài chưa từng mở — không lướt trước. Nếu dùng năm bài <em>Unser Test für dich</em> của DW làm đề B: làm liền một mạch theo thứ tự Lesen → Sprachbausteine → Hören → Schreiben, nói riêng buổi sau.</li><li>Giữ đúng nghi thức thu trang đáp án theo khối như buổi mock 1.</li></ul>
+<h4>6.2 Buổi 3 — chấm, so hai phiếu, quyết định (~75 phút)</h4>
+<p>1. Chấm như mục 5.4, điền <strong>cột Mock 2</strong>.<br>
+2. Đặt hai phiếu cạnh nhau; đọc theo quy tắc:</p>
+<ul><li><strong>Đạt cả hai ngưỡng ở cả hai lần</strong> → tín hiệu đủ mạnh để đăng ký/giữ ngày thi.</li><li><strong>Trượt cùng một phần hai lần</strong> → chưa nên thi vội; cân nhắc lùi ngày và quay lại chu trình 1.3 cho phần đó (mục 8.2).</li><li><strong>Đạt một lần, trượt một lần ở cùng phần</strong> → quyết định theo xu hướng và khoảng cách: sát ngưỡng và đang lên thì có thể thi, nhớ quyền thi lại <strong>riêng phần trượt</strong> (file 00 mục 2) — không phải thi lại cả hai.</li></ul>
+<p>3. Viết ra 3 điều sẽ làm trong 2 ngày cuối; dọn checklist ngày thi (mục 6.4).</p>
+<h4>6.3 Tự học trong tuần 4 (trước ngày thi thật 2 ngày)</h4>
+<ul><li>Chỉ ôn sổ lỗi: đọc lại từng dòng lỗi, che đáp án tự giải thích; không bài format mới, không đề mới.</li><li>Nói nhẹ mỗi ngày 10 phút giữ nhịp; không ghi âm phân tích nữa.</li><li>Ôn lại bảng Redemittel nói (file 04) và xương thư (file 03) — đọc, không học thuộc máy móc.</li></ul>
+<h4>6.4 Ngày cuối trước thi + ngày thi</h4>
+<div class="tbl"><table><thead><tr><th>Khi</th><th>Việc</th></tr></thead><tbody><tr><td>Tối trước ngày thi</td><td>So đồ theo checklist DW: giấy tờ tùy thân có ảnh, bút chì B2 + tẩy + gọt bút, nước uống nếu trung tâm cho phép; điện thoại sẽ phải tắt/cất ngoài phòng. Ngủ đủ — không cày đêm</td></tr><tr><td>Sáng ngày thi</td><td>Đến sớm ~30 phút; mang theo đúng đồ đã so; không ôn thêm</td></tr><tr><td>Trong phòng viết</td><td>Nhắc lại một lần: phân giờ 90' khối đầu, tô từng Teil, không để trống, PLUS = richtig / MINUS = falsch</td></tr><tr><td>Trước phần nói</td><td>20' chuẩn bị: ghi từ khóa lên giấy được đóng dấu, không viết toàn văn; trong phòng thi: hỏi–đáp–phản hồi–thỏa thuận, im lặng mới là mất điểm</td></tr></tbody></table></div>
+<p>Hình thức thi (giấy/digital/hybrid), phòng, giờ và quy định vật dụng khác nhau giữa trung tâm — hỏi trung tâm trước ngày thi, không giả định giống buổi mô phỏng.</p>
+<h4>7.1 Phiếu ghi điểm thi thử</h4>
+<p>In hoặc chép bảng này; điền sau mỗi lần thi thử. Đáp án khách quan tra Lösungsschlüssel của đề tương ứng; Schreiben và Sprechen ghi theo rubric.</p>
+<div class="tbl"><table><thead><tr><th>Mục</th><th>Mock 1 (Đề A) — ngày: …</th><th>Mock 2 (Đề B) — ngày: …</th><th>Ngưỡng đỗ</th></tr></thead><tbody><tr><td>Lesen (câu 1–20)</td><td>/75</td><td>/75</td><td>—</td></tr><tr><td>Sprachbausteine (câu 21–40)</td><td>/30</td><td>/30</td><td>—</td></tr><tr><td>Hören (câu 41–60)</td><td>/75</td><td>/75</td><td>—</td></tr><tr><td>Schreiben (thô /15 ×3)</td><td>/45</td><td>/45</td><td>—</td></tr><tr><td><strong class="de">Σ Schriftliche Prüfung</strong><button class="spk" type="button" data-say="Σ Schriftliche Prüfung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>/225</strong></td><td><strong>/225</strong></td><td><strong>≥ 135</strong></td></tr><tr><td>Sprechen Teil 1</td><td>/15</td><td>/15</td><td>—</td></tr><tr><td>Sprechen Teil 2 + 3</td><td>/60</td><td>/60</td><td>—</td></tr><tr><td><strong class="de">Σ Mündliche Prüfung</strong><button class="spk" type="button" data-say="Σ Mündliche Prüfung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>/75</strong></td><td><strong>/75</strong></td><td><strong>≥ 45</strong></td></tr><tr><td>Ba lỗi lớn nhất</td><td></td><td></td><td></td></tr><tr><td>Quyết định sau buổi chấm</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h4>7.2 Bảng chữa: lỗi → ôn đúng sách</h4>
+<p>Dùng sau mỗi buổi chấm; một dòng lỗi chỉ ánh xạ tới <strong>một</strong> nơi ôn — không ôn tràn lan.</p>
+<div class="tbl"><table><thead><tr><th>Nhóm lỗi</th><th>Nhận diện</th><th>Ôn ở</th></tr></thead><tbody><tr><td>Sai chiến lược đọc</td><td>Chọn theo từ trùng; đáp án "đúng một nửa"; ép ghép mục mồi</td><td>File 01 mục 2–4; làm lại một Teil cùng dạng</td></tr><tr><td>Nghe không ra âm/nối âm</td><td>Đọc transcript thì hiểu</td><td>File 02 mục quy trình transcript; <em>Vorbereitung: Hören</em> của DW</td></tr><tr><td>Đọc/nghe không hiểu vì từ</td><td>Transcript/đáp án có từ chưa biết</td><td>Sách 2, đúng chủ đề (nhà ở → Chủ đề 02; công việc → 06; du lịch → 08; hành chính → 13; thư từ → 11; lễ hội/mời → 12)</td></tr><tr><td>Cách sai (Sprachbausteine/email)</td><td>mit dem/mich lẫn; giới từ sai cách</td><td>Grammatik Bài 13, 19–21, 27</td></tr><tr><td>Vị trí động từ, từ nối</td><td>Động từ không về cuối sau weil/dass; đảo vị trí sai</td><td>Grammatik Bài 06, 18, 29–30, 34–35, 65, 67–68, 72</td></tr><tr><td>Thì</td><td>Kể quá khứ lẫn Perfekt/Präteritum; Plusquamperfekt</td><td>Grammatik Bài 22–23, 31–32, 53–55</td></tr><tr><td>Konjunktiv II</td><td>Email bán trang trọng thiếu könnten/würden; đề xuất cứng</td><td>Grammatik Bài 47, 56</td></tr><tr><td>Passiv, Relativsätze, đuôi tính từ</td><td>Lỗi trong văn bản đọc và khi tự viết</td><td>Grammatik Bài 58–59, 63–64, 36–37, 70</td></tr><tr><td>Động từ/tính từ + giới từ cố định</td><td>warten auf, sich freuen über sai giới từ/cách</td><td>Grammatik Bài 43; cụm trong Sách 2</td></tr><tr><td>Email thiếu ý / sai register</td><td>Thiếu Leitpunkt; lẫn du/Sie; thiếu Betreff</td><td>File 03 mục rubric + xương thư; Redemittel Sách 2 Chủ đề 11</td></tr><tr><td>Nói ít tương tác</td><td>Trả lời một câu rồi im; không hỏi lại/đề xuất</td><td>File 04 Redemittel theo Teil; luyện lại có ghi âm</td></tr><tr><td>Quản lý giờ</td><td>Hết giờ còn câu trống; sa đà một câu</td><td>Bấm giờ luyện lại một Teil; quy tắc ~2 phút/câu Teil 3</td></tr></tbody></table></div>
+<h4>8.1 Tình huống thường gặp</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Xử lý</th></tr></thead><tbody><tr><td>Vắng một buổi kèm</td><td>Giữ nguyên buổi thi thử và buổi chấm; chuyển phần "ôn nền" sang tự học hoàn toàn</td></tr><tr><td>Chỉ còn 2 tuần trước thi</td><td>Gộp tuần 1+2: mỗi phần một buổi (khối 90' · nghe · viết); vẫn giữ <strong>ít nhất Đề A</strong> làm đủ 150' — thi mà chưa một lần làm hết 150 phút là rủi ro lớn nhất</td></tr><tr><td>Mock 1 trượt xa (&gt; ~30 điểm dưới ngưỡng một phần)</td><td>Cân nhắc lùi ngày thi nếu còn đổi được; quay lại chu trình 1.3 tập trung phần trượt; giảm bài format mới, tăng ôn nền</td></tr><tr><td>Mock 2 thấp hơn mock 1</td><td>Không hoảng: so từng dòng điểm — tụt do đề khó (khách quan tụt đều) khác tụt do lỗi mới; quyết định theo mục 6.2</td></tr><tr><td>Học viên quá tải</td><td>Cắt tần số bài format, giữ 10' nói mỗi ngày và một buổi chấm/tuần; chất lượng phân tích lỗi quan trọng hơn số đề</td></tr><tr><td>Không có Đề B (không mua được sách)</td><td>Dùng phương án DW mục 1.4; ghi chú trong phiếu là "đề ghép — kém chuẩn hơn" khi so điểm</td></tr></tbody></table></div>
+<h4>8.2 Khi phải lùi ngày thi</h4>
+<p>Lùi không phải thất bại — thi lại riêng một phần cũng mất phí và thời gian. Nếu lùi: chạy lại chu trình từ đầu với 3 điểm yếu lớn của mock 2, giữ nhịp nói hằng ngày, và chỉ đặt mock mới khi nền yếu đã ôn xong (cần thêm một đề giữ nguyên nữa — chọn Modelltest khác trong cùng sách luyện).</p>
+<ul><li>☐ <strong>Trước tuần 1:</strong> hỏi trung tâm thi về hình thức (giấy/digital/hybrid), ngày, lệ phí, thủ tục thi lại từng phần; quyết định nguồn Đề B; in S30 và checklist DW; kiểm file MP3.</li><li>☐ <strong>Mỗi buổi:</strong> 10–15' nói đầu giờ; bấm giờ mọi bài làm; không gợi ý khi học viên đang làm bài đo; kết thúc bằng một dòng sổ lỗi.</li><li>☐ <strong>Buổi thi thử:</strong> giám thị không gợi ý; thu trang đáp án đúng khối giờ; ghi âm phần nói; tách vai đối tác / vai chấm.</li><li>☐ <strong>Buổi chấm:</strong> học viên tự chấm trước, người dạy chấm sau, cùng một checklist; chốt tối đa 3 điểm sửa — không sửa mọi thứ một lúc.</li><li>☐ <strong>Cuối tuần 4:</strong> hai phiếu điểm đầy đủ; quyết định viết thành lời (đăng ký / thi / lùi); checklist ngày thi đã so; đã luyện nói ít nhất một lần với người học Đức khác ngoài người dạy.</li></ul>
+<div class="tbl"><table><thead><tr><th>Nguồn</th><th>Vai trò trong 4 tuần</th><th>Truy cập</th></tr></thead><tbody><tr><td>Gói telc Übungstest (PDF + MP3)</td><td>Đề A tuần 3; S30 tr. 22–27; đáp án tr. 41; Hörtexte tr. 42–43; rubric tr. 34–38</td><td>https://www.telc.net/fileadmin/user_upload/mock_exams/Deutsch/telc_deutsch_b1.zip</td></tr><tr><td>DW <em>Deine Deutschprüfung B1 — telc Deutsch B1</em><button class="spk" type="button" data-say="DW Deine Deutschprüfung B1 — telc Deutsch B1" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Bài <em>Vorbereitung</em> luyện từng dạng; <em>Unser Test für dich</em> làm khối tuần 1–2 và đề ghép tuần 4</td><td>https://learngerman.dw.com/de/telc-deutsch-b1-zertifikat-deutsch/c-74939169</td></tr><tr><td>DW Checkliste für den Prüfungstag (PDF, in được)</td><td>So đồ và quy tắc ngày thi ở mục 6.4</td><td>https://static.dw.com/downloads/73949062/deine-deutschpruefung-b1-telc-deutsch-b1-checkliste-pruefungstag%20.pdf</td></tr><tr><td>Sách luyện trả phí (telc Prüfungstraining / Klett Mit Erfolg / Hueber Prüfung Express)</td><td>Nguồn Đề B và bài viết mẫu</td><td>Tra trang sản phẩm trên telc/Klett/Hueber — link trong file 00 mục 6</td></tr><tr><td>File 01–06 của sách này</td><td>Chiến lược, rubric rút gọn, bài luyện format, bộ luyện tổng</td><td>Cùng thư mục</td></tr><tr><td>Sách 1 Grammatik A1–B1</td><td>Ôn nền theo bảng 7.2 (đúng số bài)</td><td>`../grammatik-a1-b1/`</td></tr><tr><td>Sách 2 Từ vựng &amp; Redemittel</td><td>Ôn từ/cụm theo chủ đề 01–14</td><td>`../sach-2-tu-vung/`</td></tr></tbody></table></div>
+<p><em>Nguồn: khung 4 tuần, phiếu điểm, quy trình mô phỏng và chu trình lỗi đối chiếu từ chương telc của giáo trình v2 (mục 12) — đổi đánh số "tuần 9–12" của v2 thành 4 tuần cuối trước ngày thi; mọi con số format đề theo Übungstest hiện hành (Schriftliche 150'/225 đ · Mündliche ~15'/75 đ · đỗ ≥60% mỗi phần). Không có nguồn nào bảo đảm trước nội dung đề thi thật; điểm mô phỏng không phải kết quả telc chính thức.</em></p></div><div class="section-label">✏️ Bài tập</div><footer class="colophon"><p>Nguồn: khung 4 tuần, phiếu điểm, quy trình mô phỏng và chu trình lỗi đối chiếu từ chương telc của giáo trình v2 (mục 12) — đổi đánh số "tuần 9–12" của v2 thành 4 tuần cuối trước ngày thi; mọi con số format đề theo Übungstest hiện hành (Schriftliche 150'/225 đ · Mündliche ~15'/75 đ · đỗ ≥60% mỗi phần). Không có nguồn nào bảo đảm trước nội dung đề thi thật; điểm mô phỏng không phải kết quả telc chính thức.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

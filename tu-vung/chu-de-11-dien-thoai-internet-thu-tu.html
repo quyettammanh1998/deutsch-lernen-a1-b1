@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 11 · Medien und Kommunikation — điện thoại, Internet, thư từ</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="chu-de-10-so-thich-the-thao-giai-tri.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Chủ đề 11 · Medien und Kommunikation — điện thoại, Internet, thư từ</span>
+    <a class="navbtn nav-next" href="chu-de-12-le-hoi-sinh-nhat-moi-qua.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Chủ đề 11 · Medien und Kommunikation — điện thoại, Internet, thư từ</h1>
+    <p class="intro">Điện thoại, tin nhắn, email và bưu điện — chủ đề đi qua cả bốn kỹ năng của telc B1: nghe cuộc gọi và lời nhắn trên máy, đọc quảng cáo và thông báo trên mạng, viết email trong phần Schriftlicher Ausdruck, và nói về thói quen dùng phương tiện.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Điện thoại<ul><li>das Handy · das Telefon · die Telefonnummer · der Anruf · die Mailbox</li><li>anrufen · zurückrufen · hinterlassen · besetzt</li></ul></li><li>Internet &amp; thiết bị<ul><li>das Internet · die E-Mail · das WLAN · das Passwort · die App</li><li>benutzen · surfen · speichern · herunterladen</li></ul></li><li>Báo chí &amp; truyền thông<ul><li>das Fernsehen · der Fernseher · das Radio · die Sendung</li><li>die Zeitung · die Zeitschrift · die Nachrichten · die Werbung</li></ul></li><li>Thư &amp; bưu điện<ul><li>der Brief · die Post · die Postkarte · das Paket · die Briefmarke</li><li>der Absender · der Empfänger · schicken</li></ul></li><li>Ba bẫy lớn<ul><li>anrufen là động từ tách: „Ich rufe dich an"</li><li>„gọi cho ai" = jemanden anrufen, không cần giới từ</li><li>chào cuối điện thoại = „Auf Wiederhören", không phải „Wiedersehen"</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><h4>1.1 Điện thoại</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ song ngữ</th></tr></thead><tbody><tr><td>das Telefon, -e</td><td>điện thoại</td><td>Das Telefon klingelt. — Điện thoại đang reo.</td></tr><tr><td>das Handy, -s</td><td>điện thoại di động</td><td>Mein Handy ist kaputt. — Điện thoại của tôi hỏng.</td></tr><tr><td>das Smartphone, -s</td><td>điện thoại thông minh</td><td>Sie hat ein neues Smartphone. — Cô ấy có smartphone mới.</td></tr><tr><td>die Telefonnummer, -n</td><td>số điện thoại</td><td>Wie ist Ihre Telefonnummer? — Số điện thoại của anh/chị?</td></tr><tr><td>der Anruf, -e</td><td>cuộc gọi</td><td>Ich warte auf einen Anruf. — Tôi đang chờ một cuộc gọi.</td></tr><tr><td>der Anrufbeantworter, -</td><td>máy nhắn tin</td><td>Der Anrufbeantworter ist an. — Máy nhắn tin đang bật.</td></tr><tr><td>die Mailbox, -en</td><td>hộp thư thoại</td><td>Die Nachricht ist auf der Mailbox. — Lời nhắn nằm trong hộp thư.</td></tr><tr><td>die Leitung, -en</td><td>đường dây</td><td>Die Leitung ist besetzt. — Đường dây bận.</td></tr><tr><td>das Gespräch, -e<button class="spk" type="button" data-say="das Gespräch, -e" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cuộc nói chuyện</td><td>Das Gespräch dauert zehn Minuten. — Cuộc nói chuyện kéo 10 phút.</td></tr><tr><td>die Nachricht, -en</td><td>tin nhắn; tin tức</td><td>Ich schreibe eine Nachricht. — Tôi viết một tin nhắn.</td></tr><tr><td>anrufen, rief an, hat angerufen<button class="spk" type="button" data-say="anrufen, rief an, hat angerufen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gọi điện (cho ai)</td><td>Ich rufe Sie morgen an. — Tôi gọi cho anh/chị ngày mai.</td></tr><tr><td>zurückrufen, rief zurück, hat zurückgerufen<button class="spk" type="button" data-say="zurückrufen, rief zurück, hat zurückgerufen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gọi lại</td><td>Wir rufen Sie zurück. — Chúng tôi sẽ gọi lại.</td></tr><tr><td>telefonieren, hat telefoniert</td><td>nói chuyện qua điện thoại</td><td>Sie telefoniert lange. — Cô ấy nói chuyện lâu.</td></tr><tr><td>hinterlassen, hinterließ, hat hinterlassen<button class="spk" type="button" data-say="hinterlassen, hinterließ, hat hinterlassen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>để lại (lời nhắn)</td><td>Er hinterlässt eine Nachricht. — Anh ấy để lại lời nhắn.</td></tr><tr><td>klingeln, hat geklingelt</td><td>reo, đổ chuông</td><td>Das Handy klingelt dauernd. — Điện thoại reo liên tục.</td></tr><tr><td>erreichen, hat erreicht</td><td>liên lạc được, tới được</td><td>Ich erreiche Sie nicht. — Tôi không liên lạc được với anh/chị.</td></tr><tr><td>besetzt</td><td>bận (đường dây, chỗ)</td><td>Die Nummer ist immer besetzt. — Số lúc nào cũng bận.</td></tr><tr><td>dringend</td><td>khẩn, gấp</td><td>Es ist dringend. — Việc gấp.</td></tr></tbody></table></div>
+<h4>1.2 Internet &amp; thiết bị</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ song ngữ</th></tr></thead><tbody><tr><td>das Internet (nur Sg.)<button class="spk" type="button" data-say="das Internet (nur Sg.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mạng Internet</td><td>Ich suche im Internet. — Tôi tìm trên mạng.</td></tr><tr><td>die E-Mail, -s</td><td>thư điện tử</td><td>Schreiben Sie mir eine E-Mail. — Viết email cho tôi.</td></tr><tr><td>die Internetseite, -n</td><td>trang web</td><td>Die Internetseite ist neu. — Trang web mới.</td></tr><tr><td>das WLAN, -s</td><td>wifi</td><td>Das WLAN funktioniert nicht. — Wifi không chạy.</td></tr><tr><td>das Passwort, -¨er<button class="spk" type="button" data-say="das Passwort, -¨er" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>mật khẩu</td><td>Ich habe das Passwort vergessen. — Tôi quên mật khẩu.</td></tr><tr><td>die App, -s</td><td>ứng dụng</td><td>Diese App ist kostenlos. — App này miễn phí.</td></tr><tr><td>der Computer, -</td><td>máy tính</td><td>Der Computer ist sehr alt. — Máy tính rất cũ.</td></tr><tr><td>der Laptop, -s</td><td>máy tính xách tay</td><td>Der Laptop liegt auf dem Tisch. — Laptop nằm trên bàn.</td></tr><tr><td>der Bildschirm, -e</td><td>màn hình</td><td>Der Bildschirm ist dunkel. — Màn hình tối.</td></tr><tr><td>die Tastatur, -en</td><td>bàn phím</td><td>Die Tastatur ist neu. — Bàn phím mới.</td></tr><tr><td>die Datei, -en</td><td>tập tin, file</td><td>Ich öffne die Datei. — Tôi mở file.</td></tr><tr><td>der Link, -s</td><td>đường link</td><td>Klicken Sie auf den Link. — Bấm vào đường link.</td></tr><tr><td>benutzen / nutzen, hat benutzt/genutzt</td><td>dùng, sử dụng</td><td>Benutzen Sie das Internet oft? — Anh/chị hay dùng mạng?</td></tr><tr><td>speichern, hat gespeichert</td><td>lưu lại</td><td>Ich speichere die Datei. — Tôi lưu file.</td></tr><tr><td>herunterladen, lud herunter, hat heruntergeladen</td><td>tải xuống</td><td>Er lädt eine App herunter. — Anh ấy tải một app.</td></tr><tr><td>drucken, hat gedruckt</td><td>in</td><td>Ich drucke das Formular. — Tôi in biểu mẫu.</td></tr><tr><td>online</td><td>trực tuyến</td><td>Ich bestelle das Ticket online. — Tôi đặt vé online.</td></tr></tbody></table></div>
+<h4>1.3 Báo, TV, radio</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ song ngữ</th></tr></thead><tbody><tr><td>das Fernsehen (nur Sg.)<button class="spk" type="button" data-say="das Fernsehen (nur Sg.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>truyền hình (môi trường)</td><td>Im Fernsehen kommt ein Film. — Trên TV có phim.</td></tr><tr><td>der Fernseher, -</td><td>cái tivi</td><td>Der Fernseher ist an. — Tivi đang bật.</td></tr><tr><td>fernsehen, sah fern, hat ferngesehen</td><td>xem tivi</td><td>Ich sehe abends fern. — Tối tôi xem tivi.</td></tr><tr><td>das Radio, -s</td><td>đài radio</td><td>Ich höre Radio beim Kochen. — Tôi nghe đài khi nấu ăn.</td></tr><tr><td>die Sendung, -en</td><td>chương trình phát</td><td>Die Sendung beginnt um acht. — Chương trình bắt đầu 8 giờ.</td></tr><tr><td>das Programm, -e</td><td>chương trình (lịch phát)</td><td>Das Programm ändert sich. — Chương trình thay đổi.</td></tr><tr><td>die Zeitung, -en</td><td>báo giấy</td><td>Er liest die Zeitung. — Ông ấy đọc báo.</td></tr><tr><td>die Zeitschrift, -en</td><td>tạp chí</td><td>Diese Zeitschrift kommt wöchentlich. — Tạp chí này ra hàng tuần.</td></tr><tr><td>der Artikel, -</td><td>bài báo</td><td>Der Artikel ist interessant. — Bài báo thú vị.</td></tr><tr><td>die Nachrichten (Pl.)</td><td>bản tin</td><td>Die Nachrichten kommen um 20 Uhr. — Bản tin lúc 20 giờ.</td></tr><tr><td>die Werbung, -en</td><td>quảng cáo</td><td>Die Werbung dauert fünf Minuten. — Quảng cáo kéo 5 phút.</td></tr><tr><td>die Werbeanzeige, -n</td><td>mẩu quảng cáo</td><td>Ich habe Ihre Werbeanzeige gelesen. — Tôi đã đọc mẩu quảng cáo của anh/chị.</td></tr><tr><td>die Information, -en</td><td>thông tin</td><td>Wo finde ich Informationen? — Tôi tìm thông tin ở đâu?</td></tr></tbody></table></div>
+<h4>1.4 Thư &amp; bưu điện</h4>
+<div class="tbl"><table><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ song ngữ</th></tr></thead><tbody><tr><td>der Brief, -e</td><td>thư</td><td>Der Brief kommt morgen an. — Thư đến ngày mai.</td></tr><tr><td>die Post (nur Sg.)<button class="spk" type="button" data-say="die Post (nur Sg.)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bưu điện; thư từ</td><td>Die Post schließt um sechs. — Bưu điện đóng lúc 6 giờ.</td></tr><tr><td>die Postkarte, -n</td><td>bưu thiếp</td><td>Ich schreibe eine Postkarte. — Tôi viết một bưu thiếp.</td></tr><tr><td>das Paket, -e</td><td>bưu kiện</td><td>Das Paket kommt heute an. — Bưu kiện đến hôm nay.</td></tr><tr><td>die Briefmarke, -n</td><td>tem</td><td>Eine Briefmarke kostet 95 Cent. — Một con tem giá 95 xu.</td></tr><tr><td>der Umschlag, -¨e</td><td>phong bì</td><td>Der Brief liegt im Umschlag. — Lá thư nằm trong phong bì.</td></tr><tr><td>der Briefkasten, -¨e</td><td>hòm thư</td><td>Der Brief liegt im Briefkasten. — Thư nằm trong hòm thư.</td></tr><tr><td>der Briefträger, -<button class="spk" type="button" data-say="der Briefträger, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>người đưa thư</td><td>Der Briefträger kommt um zehn. — Người đưa thư đến lúc 10 giờ.</td></tr><tr><td>das Porto, -s</td><td>cước phí bưu điện</td><td>Das Porto kostet zwei Euro. — Cước phí hai euro.</td></tr><tr><td>die Adresse, -n</td><td>địa chỉ</td><td>Wie ist Ihre Adresse? — Địa chỉ của anh/chị?</td></tr><tr><td>der Absender, -</td><td>người gửi</td><td>Der Absender steht hinten. — Người gửi ghi ở mặt sau.</td></tr><tr><td>der Empfänger, -<button class="spk" type="button" data-say="der Empfänger, -" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>người nhận</td><td>Der Empfänger wohnt in Berlin. — Người nhận ở Berlin.</td></tr><tr><td>schicken, hat geschickt</td><td>gửi</td><td>Ich schicke dir das Paket. — Tôi gửi bưu kiện cho bạn.</td></tr><tr><td>senden, hat gesendet</td><td>gửi (trang trọng hơn)</td><td>Senden Sie die Datei per E-Mail. — Gửi file qua email.</td></tr><tr><td>bekommen, bekam, hat bekommen</td><td>nhận được</td><td>Ich habe Ihren Brief bekommen. — Tôi đã nhận được thư.</td></tr><tr><td>frankieren, hat frankiert</td><td>dán tem, trả cước</td><td>Der Brief ist frankiert. — Lá thư đã dán tem.</td></tr></tbody></table></div>
+<p><em>Cách ôn: làm thẻ từ (mặt Đức — mặt Việt), ôn lại vào ngày D+1, D+3, D+7, D+14; mỗi lượt che một cột, đọc ví dụ rồi đổi chiều.</em></p>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ song ngữ</th></tr></thead><tbody><tr><td>jmdn. anrufen</td><td>gọi cho ai</td><td>Ich rufe dich heute Abend an. — Tối nay tôi gọi cho bạn.</td></tr><tr><td>bei + Dat anrufen</td><td>gọi tới (cơ quan, công ty)</td><td>Ich rufe bei der Sprachschule an. — Tôi gọi tới trường ngôn ngữ.</td></tr><tr><td>eine Nachricht hinterlassen</td><td>để lại lời nhắn</td><td>Er hat eine Nachricht hinterlassen. — Anh ấy để lại lời nhắn.</td></tr><tr><td>am Telefon sein<button class="spk" type="button" data-say="am Telefon sein" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đang nghe/nói điện thoại</td><td>Sie ist gerade am Telefon. — Cô ấy đang nghe điện thoại.</td></tr><tr><td>ans Telefon gehen</td><td>nhấc máy</td><td>Niemand geht ans Telefon. — Không ai nhấc máy.</td></tr><tr><td>mit jmdm. telefonieren</td><td>nói điện thoại với ai</td><td>Ich telefoniere mit meiner Schwester. — Tôi nói chuyện với chị tôi.</td></tr><tr><td>im Internet suchen / surfen</td><td>tìm / lướt trên mạng</td><td>Er sucht im Internet nach einem Kurs. — Anh ấy tìm khoá học trên mạng.</td></tr><tr><td>eine E-Mail schreiben / schicken / bekommen</td><td>viết / gửi / nhận email</td><td>Ich habe deine E-Mail bekommen. — Tôi đã nhận email của bạn.</td></tr><tr><td>auf einen Link klicken<button class="spk" type="button" data-say="auf einen Link klicken" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>bấm vào đường link</td><td>Klicken Sie hier auf den Link. — Bấm vào link ở đây.</td></tr><tr><td>eine Datei speichern / herunterladen</td><td>lưu / tải file</td><td>Laden Sie die Datei herunter. — Tải file về.</td></tr><tr><td>Radio hören / fernsehen<button class="spk" type="button" data-say="Radio hören / fernsehen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>nghe đài / xem tivi</td><td>Beim Essen hören wir Radio. — Khi ăn chúng tôi nghe đài.</td></tr><tr><td>die Zeitung lesen</td><td>đọc báo</td><td>Mein Vater liest jeden Tag die Zeitung. — Bố tôi đọc báo mỗi ngày.</td></tr><tr><td>einen Brief schreiben / schicken</td><td>viết / gửi thư</td><td>Ich schreibe einen Brief an meine Oma. — Tôi viết thư cho bà.</td></tr><tr><td>ein Paket (bei der Post) aufgeben<button class="spk" type="button" data-say="ein Paket (bei der Post) aufgeben" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>gửi bưu kiện (ở bưu điện)</td><td>Ich gebe das Paket bei der Post auf. — Tôi gửi bưu kiện ở bưu điện.</td></tr><tr><td>per Post / per E-Mail</td><td>qua đường bưu điện / email</td><td>Der Bescheid kommt per Post. — Thông báo đến qua bưu điện.</td></tr><tr><td>einen Termin verschieben / absagen</td><td>dời / huỷ lịch hẹn</td><td>Wir verschieben den Termin auf Freitag. — Ta dời hẹn sang thứ Sáu.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Câu mẫu tiếng Đức</th><th>Dịch</th></tr></thead><tbody><tr><td>Mở đầu cuộc gọi</td><td>Guten Tag, hier ist Nguyen. / hier spricht Nguyen.<button class="spk" type="button" data-say="Guten Tag, hier ist Nguyen. / hier spricht Nguyen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Chào, đây là Nguyen.</td></tr><tr><td>Xin nói với ai</td><td>Kann ich bitte Frau Weber / Herrn Weber sprechen?<button class="spk" type="button" data-say="Kann ich bitte Frau Weber / Herrn Weber sprechen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cho tôi nói với bà/ông Weber.</td></tr><tr><td>Người nghe hỏi</td><td>Wer ist am Apparat?<button class="spk" type="button" data-say="Wer ist am Apparat?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Ai đang gọi vậy?</td></tr><tr><td>Nhờ đợi</td><td>Einen Moment, bitte. / Bleiben Sie bitte am Apparat.<button class="spk" type="button" data-say="Einen Moment, bitte. / Bleiben Sie bitte am Apparat." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Xin chờ một lát. / Xin giữ máy.</td></tr><tr><td>Báo máy bận</td><td>Die Leitung ist besetzt.<button class="spk" type="button" data-say="Die Leitung ist besetzt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Đường dây bận.</td></tr><tr><td>Máy nhắn tin</td><td>Hinterlassen Sie bitte eine Nachricht nach dem Ton.<button class="spk" type="button" data-say="Hinterlassen Sie bitte eine Nachricht nach dem Ton." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Xin để lại lời nhắn sau tiếng bíp.</td></tr><tr><td>Để lại lời nhắn</td><td>Ich hinterlasse eine Nachricht.<button class="spk" type="button" data-say="Ich hinterlasse eine Nachricht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi để lại một lời nhắn.</td></tr><tr><td>Hẹn gọi lại</td><td>Ich rufe später zurück.<button class="spk" type="button" data-say="Ich rufe später zurück." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi sẽ gọi lại sau.</td></tr><tr><td>Nhờ gọi lại</td><td>Könnten Sie mich bitte zurückrufen?<button class="spk" type="button" data-say="Könnten Sie mich bitte zurückrufen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị gọi lại giúp tôi được không?</td></tr><tr><td>Xin nói chậm</td><td>Können Sie bitte langsamer sprechen?<button class="spk" type="button" data-say="Können Sie bitte langsamer sprechen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Anh/chị nói chậm hơn được không?</td></tr><tr><td>Xin đánh vần</td><td>Buchstabieren Sie das bitte. / Wie schreibt man das?<button class="spk" type="button" data-say="Buchstabieren Sie das bitte. / Wie schreibt man das?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Đánh vần giúp tôi. / Viết thế nào?</td></tr><tr><td>Đọc số</td><td>Meine Nummer ist die 0176-44321.<button class="spk" type="button" data-say="Meine Nummer ist die 0176-44321." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Số của tôi là …</td></tr><tr><td>Hẹn giờ</td><td>Passt Ihnen Freitag um neun?</td><td>Thứ Sáu 9 giờ có tiện không?</td></tr><tr><td>Kết thúc cuộc gọi</td><td>Vielen Dank. Auf Wiederhören!<button class="spk" type="button" data-say="Vielen Dank. Auf Wiederhören!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cảm ơn nhiều. Chào tạm biệt!</td></tr><tr><td>Mở email thân mật</td><td>Liebe Maria, / Lieber Thomas,</td><td>Maria/Thomas thân mến,</td></tr><tr><td>Mở email trang trọng</td><td>Sehr geehrte Damen und Herren, / Sehr geehrte Frau Müller,<button class="spk" type="button" data-say="Sehr geehrte Damen und Herren, / Sehr geehrte Frau Müller," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Kính gửi quý vị / bà Müller,</td></tr><tr><td>Câu đầu thư</td><td>Danke für deine E-Mail. / Vielen Dank für Ihre Nachricht.<button class="spk" type="button" data-say="Danke für deine E-Mail. / Vielen Dank für Ihre Nachricht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cảm ơn email / lời nhắn của bạn.</td></tr><tr><td>Mong trả lời</td><td>Ich freue mich auf deine Antwort. / Schreib mir bald.<button class="spk" type="button" data-say="Ich freue mich auf deine Antwort. / Schreib mir bald." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Mong trả lời của bạn. / Viết cho tôi sớm nhé.</td></tr><tr><td>Kết thân</td><td>Viele Grüße / Liebe Grüße<button class="spk" type="button" data-say="Viele Grüße / Liebe Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Thân ái</td></tr><tr><td>Kết trang trọng</td><td>Mit freundlichen Grüßen<button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Trân trọng</td></tr><tr><td>Gửi bưu kiện</td><td>Ich möchte ein Paket schicken.<button class="spk" type="button" data-say="Ich möchte ein Paket schicken." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi muốn gửi một bưu kiện.</td></tr><tr><td>Hỏi cước</td><td>Was kostet die Sendung?<button class="spk" type="button" data-say="Was kostet die Sendung?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Gửi tốn bao nhiêu?</td></tr><tr><td>Hỏi thời gian</td><td>Wie lange dauert der Versand?<button class="spk" type="button" data-say="Wie lange dauert der Versand?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Gửi mất bao lâu?</td></tr><tr><td>Nói tần suất dùng</td><td>Ich nutze das Internet jeden Tag. / Ich sehe selten fern.<button class="spk" type="button" data-say="Ich nutze das Internet jeden Tag. / Ich sehe selten fern." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi dùng mạng mỗi ngày. / Tôi hiếm khi xem TV.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr></thead><tbody><tr><td><em>Ich rufe zu dir an</em><button class="spk" type="button" data-say="Ich rufe zu dir an" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich rufe dich an</strong><button class="spk" type="button" data-say="Ich rufe dich an" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>„Gọi cho ai" = jemanden anrufen, tân ngữ Akkusativ, không có giới từ.</td></tr><tr><td><em>Ich anrufe dich morgen</em><button class="spk" type="button" data-say="Ich anrufe dich morgen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich rufe dich morgen an</strong><button class="spk" type="button" data-say="Ich rufe dich morgen an" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>anrufen tách: -an về cuối câu chính (trong mệnh đề phụ mới gắn lại: …, weil ich dich anrufe).</td></tr><tr><td><em>Ich fernsehe jeden Abend</em></td><td><strong>Ich sehe jeden Abend fern</strong></td><td>fernsehen cũng là động từ tách.</td></tr><tr><td><em>das E-Mail</em></td><td><strong>die E-Mail</strong></td><td>E-Mail giống cái — nghĩa tiếng Việt trung tính gây nhầm.</td></tr><tr><td><em>Ich suche auf dem Internet</em><button class="spk" type="button" data-say="Ich suche auf dem Internet" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich suche im Internet</strong><button class="spk" type="button" data-say="Ich suche im Internet" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>„Trên mạng" tiếng Đức là im Internet, không phải auf.</td></tr><tr><td><em>Auf Wiedersehen!</em> (qua điện thoại)</td><td><strong class="de">Auf Wiederhören!</strong><button class="spk" type="button" data-say="Auf Wiederhören!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Wiedersehen = gặp lại mặt; Wiederhören = nghe lại, dùng cho điện thoại.</td></tr><tr><td><em>Ich bin heute besetzt</em><button class="spk" type="button" data-say="Ich bin heute besetzt" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich habe heute keine Zeit</strong><button class="spk" type="button" data-say="Ich habe heute keine Zeit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>besetzt chỉ cho đường dây/chỗ ngồi/nhà vệ sinh; người bận nói keine Zeit haben.</td></tr><tr><td><em>die Nachrichten = các tin nhắn</em></td><td><strong class="de">die Nachricht, -en = tin nhắn; die Nachrichten = bản tin TV</strong><button class="spk" type="button" data-say="die Nachricht, -en = tin nhắn; die Nachrichten = bản tin TV" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cùng gốc nhưng khác nghĩa — SMS khác với thời sự.</td></tr><tr><td><em>Ich schicke ein Paket zu dir</em><button class="spk" type="button" data-say="Ich schicke ein Paket zu dir" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Ich schicke dir ein Paket</strong><button class="spk" type="button" data-say="Ich schicke dir ein Paket" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>người nhận đứng Dativ (dir), không dùng zu.</td></tr></tbody></table></div>
+<h4>Luyện thêm online</h4>
+<ul><li><strong class="de">DW Nicos Weg A2 · „Mit freundlichen Grüßen"</strong><button class="spk" type="button" data-say="DW Nicos Weg A2 · „Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — bài về điện thoại, nhắn tin và máy nhắn tin: https://learngerman.dw.com/de/mit-freundlichen-gr%C3%BC%C3%9Fen/l-40575149</li><li><strong class="de">DW Nicos Weg A2 · „Immer und überall"</strong><button class="spk" type="button" data-say="DW Nicos Weg A2 · „Immer und überall" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — nói về các phương tiện truyền thông: https://learngerman.dw.com/de/immer-und-%C3%BCberall/l-40576391</li><li><strong>Schubert B1 · „Am Telefon"</strong> — chọn động từ khuyết thiếu trong tình huống điện thoại: https://www.schubert-verlag.de/aufgaben/uebungen_b1/b1_kap2_modalverben.htm</li></ul></div><div class="section-label">✏️ Bài tập</div><section class="excard" id="ex1" data-extype="fill" data-exdata="{&quot;type&quot;: &quot;fill&quot;, &quot;items&quot;: [{&quot;no&quot;: 1, &quot;answers&quot;: [&quot;Das&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 2, &quot;answers&quot;: [&quot;Die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 3, &quot;answers&quot;: [&quot;eine&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 4, &quot;answers&quot;: [&quot;Der&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 5, &quot;answers&quot;: [&quot;Der&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 6, &quot;answers&quot;: [&quot;das&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 7, &quot;answers&quot;: [&quot;Die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 8, &quot;answers&quot;: [&quot;Der&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 9, &quot;answers&quot;: [&quot;Die&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}, {&quot;no&quot;: 10, &quot;answers&quot;: [&quot;eine&quot;], &quot;alts&quot;: [], &quot;note&quot;: &quot;&quot;, &quot;n_blanks&quot;: 1}]}"><h3 class="ex-title">Übung 1 · Mạo từ</h3><p class="ex-instr">Điền mạo từ đúng (der / die / das / eine / einen).</p><div class="ex-body"><div class="ex-item" data-item="1"><span class="ex-no">01</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Paket kommt heute an. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="2"><span class="ex-no">02</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Telefonnummer steht auf der Karte. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="3"><span class="ex-no">03</span><span class="ex-text">Ich schreibe <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> E-Mail an die Schule. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="4"><span class="ex-no">04</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Briefkasten ist vor dem Haus. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="5"><span class="ex-no">05</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Fernseher im Wohnzimmer ist kaputt. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="6"><span class="ex-no">06</span><span class="ex-text">Ich habe <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Passwort vergessen. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="7"><span class="ex-no">07</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Werbung dauert fünf Minuten. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="8"><span class="ex-no">08</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Empfänger wohnt in Hamburg. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="9"><span class="ex-no">09</span><span class="ex-text"><input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Nachrichten kommen um 20 Uhr. </span><span class="ex-feedback"></span></div><div class="ex-item" data-item="10"><span class="ex-no">10</span><span class="ex-text">Er kauft <input type="text" class="blank" data-blank="0" autocomplete="off" autocapitalize="off" spellcheck="false"> Briefmarke am Schalter. </span><span class="ex-feedback"></span></div></div><div class="ex-actions"><button type="button" class="btn btn-check">Kiểm tra</button><button type="button" class="btn btn-ghost btn-reveal">Đáp án</button><button type="button" class="btn btn-ghost btn-reset">Làm lại</button><span class="ex-score"></span></div></section>
+<section class="excard" id="ex2" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 2 · Ghép và điền</h3><p class="ex-instr"><strong>a) Nối động từ ở cột A với cụm đúng ở cột B.</strong>
+| Cột A | Cột B |
+|---|---|
+| 1. anrufen | a) eine Nachricht |
+| 2. hinterlassen | b) ein Paket bei der Post |
+| 3. surfen | c) Radio beim Kochen |
+| 4. aufgeben | d) den Termin auf Freitag |
+| 5. verschieben | e) einen Freund |
+| 6. hören | f) im Internet |
+| 7. klicken | g) auf den Link |
+| 8. schicken | h) einen Brief an die Schule |
+<strong>b) Điền vào hội thoại điện thoại.</strong> Khung từ: <em>besetzt · hinterlassen · ist · soll · sprechen · Wiederhören · zurück</em>
+&gt; A: Guten Tag, Sprachschule Leipzig, Müller am Apparat.
+&gt; B: Guten Tag, hier ___01___ Nguyen. Kann ich bitte Frau Weber ___02___?
+&gt; A: Einen Moment, bitte. … Leider ist die Leitung ___03___.
+&gt; B: Dann rufe ich später ___04___.
+&gt; A: Oder möchten Sie eine Nachricht ___05___?
+&gt; B: Ja, bitte. Sagen Sie Frau Weber, sie ___06___ mich bitte zurückrufen. Meine Nummer ist die 0176-44321.
+&gt; A: Mache ich. Vielen Dank. Auf ___07___!</p><div class="ex-body"><details class="corr-a"><summary>Xem hướng tự kiểm / đáp án</summary><div class="corr-body">1–e · 2–a · 3–f · 4–b · 5–d · 6–c · 7–g · 8–h · 01 ist (hoặc: spricht) · 02 sprechen · 03 besetzt · 04 zurück · 05 hinterlassen · 06 soll · 07 Wiederhören</div></details></div></section>
+<section class="excard" id="ex3" data-extype="corr" data-exdata="{&quot;type&quot;: &quot;corr&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 3 · Trả lời câu hỏi cá nhân</h3><p class="ex-instr">Trả lời bằng câu đầy đủ, dùng từ vựng của bài.</p><div class="ex-body"><div class="ex-item corr-item" data-item="1"><div class="corr-q"><span class="ex-no">01</span><span class="ex-text">Wie oft benutzen Sie das Internet? Wofür?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body"><em>(tự kiểm)</em></div></details></div><div class="ex-item corr-item" data-item="2"><div class="corr-q"><span class="ex-no">02</span><span class="ex-text">Sehen Sie oft fern? Welche Sendungen sehen Sie gern?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body"><em>(tự kiểm)</em></div></details></div><div class="ex-item corr-item" data-item="3"><div class="corr-q"><span class="ex-no">03</span><span class="ex-text">Lesen Sie die Zeitung auf Papier oder online?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body"><em>(tự kiểm)</em></div></details></div><div class="ex-item corr-item" data-item="4"><div class="corr-q"><span class="ex-no">04</span><span class="ex-text">Schreiben Sie lieber eine E-Mail oder eine Nachricht auf dem Handy? Warum?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body"><em>(tự kiểm)</em></div></details></div><div class="ex-item corr-item" data-item="5"><div class="corr-q"><span class="ex-no">05</span><span class="ex-text">Wann haben Sie das letzte Mal einen Brief oder eine Postkarte geschrieben? An wen?</span></div><details class="corr-a"><summary>Xem đáp án</summary><div class="corr-body"><em>(tự kiểm)</em></div></details></div></div></section>
+<section class="excard" id="ex4" data-extype="open" data-exdata="{&quot;type&quot;: &quot;open&quot;, &quot;items&quot;: []}"><h3 class="ex-title">Übung 4 · Viết đoạn ngắn</h3><p class="ex-instr">Bạn gọi điện tới Sprachschule Leipzig hỏi về khoá tiếng Đức buổi tối, nhưng chỉ gặp máy nhắn tin. Viết lời nhắn bạn sẽ để lại (4–5 câu): lời chào và tên, lý do gọi, số điện thoại, nhờ gọi lại, lời kết. Dùng ít nhất 3 cụm trong bảng Redemittel.</p><div class="ex-body"></div></section><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong class="de">Übung 1:</strong><button class="spk" type="button" data-say="Übung 1:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 Das · 02 Die · 03 eine · 04 Der · 05 Der · 06 das · 07 Die · 08 Der · 09 Die · 10 eine</p>
+<p><strong class="de">Übung 2a:</strong><button class="spk" type="button" data-say="Übung 2a:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 1–e · 2–a · 3–f · 4–b · 5–d · 6–c · 7–g · 8–h</p>
+<p><strong class="de">Übung 2b:</strong><button class="spk" type="button" data-say="Übung 2b:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 01 ist (hoặc: spricht) · 02 sprechen · 03 besetzt · 04 zurück · 05 hinterlassen · 06 soll · 07 Wiederhören</p>
+<p><strong class="de">Übung 3:</strong><button class="spk" type="button" data-say="Übung 3:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> câu hỏi cá nhân — tự kiểm cùng người dạy. Chú ý: benutzen/nutzen + Akkusativ (das Internet); fernsehen tách (ich sehe … fern); im Internet (không phải <em>auf dem Internet</em>); Perfekt (ich habe … geschrieben).</p>
+<p><strong class="de">Übung 4 (gợi ý):</strong><button class="spk" type="button" data-say="Übung 4 (gợi ý):" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<p>&gt; „Guten Tag, hier spricht Nguyen. Ich rufe wegen des Deutschkurses am Abend an. Könnten Sie mich bitte zurückrufen? Meine Nummer ist die 0176-44321. Vielen Dank. Auf Wiederhören!"</p>
+<p>Tự kiểm: có tên, lý do gọi, số điện thoại, lời nhờ gọi lại và „Auf Wiederhören"; động từ tách đứng đúng (rufe … an, nicht <em>ich anrufe</em>).</p>
+<p><em>Nén từ Kapitel 17 (Medien, Kommunikation, Telefon und Handy), Kapitel 24 (phần Post) và Kapitel 30 (khung email telc) của giáo trình v2 — bảng từ vựng và Redemittel chọn lọc theo tần suất cao trong đề telc B1.</em></p></div></details><footer class="colophon"><p>Nén từ Kapitel 17 (Medien, Kommunikation, Telefon und Handy), Kapitel 24 (phần Post) và Kapitel 30 (khung email telc) của giáo trình v2 — bảng từ vựng và Redemittel chọn lọc theo tần suất cao trong đề telc B1.</p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprechen · Nói theo cặp — 3 Teil trong ~15 phút</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="03-schreiben.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Sprechen · Nói theo cặp — 3 Teil trong ~15 phút</span>
+    <a class="navbtn nav-next" href="05-sprachbausteine.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Sprechen · Nói theo cặp — 3 Teil trong ~15 phút</h1>
+    <p class="intro">Phần này dạy format ba phần của bài nói telc B1, rubric chấm đơn giản hóa để tự luyện, ngân hàng Redemittel theo chức năng giao tiếp và kịch bản luyện cho lớp 1:1. Mọi đề luyện trong file là **bài luyện theo format, không phải đề thật**.</p>
+    
+  </div>
+<details class="mindmap"><summary>🗺️ Bản đồ kiến thức — nhìn trước khi học, kể lại sau khi học</summary><div class="mindmap-body"><ul><li>Phòng thi nói<ul><li>thi theo cặp, hai giám khảo quan sát</li><li>20 phút chuẩn bị, chỉ ghi chú trên giấy đóng dấu</li></ul></li><li>Teil 1 · Einander kennenlernen<ul><li>hỏi–đáp làm quen, ~3 phút, 15 điểm</li></ul></li><li>Teil 2 · Über ein Thema sprechen<ul><li>phiếu quan điểm → trình bày + thảo luận, ~6 phút, 30 điểm</li></ul></li><li>Teil 3 · Gemeinsam etwas planen<ul><li>cùng đối tác lên kế hoạch, ~6 phút, 30 điểm</li></ul></li><li>Chấm 4 tiêu chí<ul><li>diễn đạt · hoàn thành nhiệm vụ · chính xác · phát âm</li></ul></li><li>Luyện 1:1<ul><li>đóng vai + ghi âm + tự chấm theo checklist</li></ul></li></ul></div></details><div class="section-label">📖 Quy tắc</div><div class="theory"><div class="tbl"><table><thead><tr><th>Vấn đề</th><th>Thực tế</th></tr></thead><tbody><tr><td>Thi với ai</td><td>Theo cặp với một thí sinh khác — <strong>không phải người dạy</strong>, thường là người lạ cùng trình độ</td></tr><tr><td>Ai chấm</td><td>Hai giám khảo ngồi quan sát, chấm độc lập; họ chỉ nhập cuộc để hướng dẫn chuyển Teil</td></tr><tr><td>Vật liệu</td><td>Mỗi Teil một <strong>Aufgabenblatt</strong> (phiếu nhiệm vụ); Teil 2 mỗi người một phiếu khác nhau, Teil 3 một tình huống chung</td></tr><tr><td>Chuẩn bị</td><td><strong>20 phút</strong> trong phòng riêng trước khi vào thi: không từ điển, không điện thoại, không trao đổi với thí sinh khác</td></tr><tr><td>Ghi chú</td><td>Chỉ ghi ý trên giấy trung tâm <strong>đóng dấu</strong>; không viết lên Aufgabenblätter. Quy định giấy nháp đổi theo trung tâm — hỏi trước ngày thi</td></tr><tr><td>Điểm</td><td>75 điểm: Teil 1 tối đa 15, Teil 2 và 3 mỗi phần tối đa 30 · <strong>đỗ khi ≥ 45</strong></td></tr></tbody></table></div>
+<p>&gt; ⚠ <strong>Đây là kỳ thi hội thoại, không phải độc thoại.</strong> Đối tác không phải đối thủ — một cuộc trao đổi trôi chảy giúp <em>cả hai</em> ăn điểm tương tác. Ba cách mất điểm rõ nhất: im lặng khi không hiểu, kể một mạch không hỏi đối tác, và học thuộc bài nói sẵn đến mức giám khảo nghe ra là đọc.</p>
+<h4>1.1 Khung 20 phút chuẩn bị</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Việc làm</th></tr></thead><tbody><tr><td>0–2</td><td>Đọc toàn bộ ba Aufgabenblätter, xác định phần nào cần ghi ý trực tiếp</td></tr><tr><td>2–7</td><td>Ghi ý cho Teil 2: quan điểm trên phiếu, ý kiến của mình, một ví dụ/kinh nghiệm</td></tr><tr><td>7–13</td><td>Ghi ý cho Teil 3: ít nhất ba đề xuất, hai câu hỏi, một phương án dự phòng</td></tr><tr><td>13–16</td><td>Chuẩn bị vài thông tin cá nhân linh hoạt cho Teil 1</td></tr><tr><td>16–20</td><td>Đọc thầm các cụm sẽ dùng; kiểm tra đủ câu hỏi, phản hồi, đề xuất và câu tổng kết</td></tr></tbody></table></div>
+<p>Chỉ ghi <strong>từ khóa và cụm chức năng</strong>, không viết toàn văn — viết kỹ câu từng chữ thì trong phòng thi chỉ còn đọc, và đọc thuộc là mất điểm Aufgabenbewältigung.</p>
+<p>Bản đầy đủ: <em>Bewertungskriterien Mündlicher Ausdruck</em>, tr. 34–35 của Übungstest (mẫu phiếu chấm Bewertungsbogen M10, tr. 33). Hai giám khảo chấm độc lập theo bốn tiêu chí:</p>
+<div class="tbl"><table><thead><tr><th>Tiêu chí</th><th>Giám khảo hỏi</th><th>Đạt trông như thế nào</th><th>Mất điểm khi</th></tr></thead><tbody><tr><td>1 · Aus&amp;shy;drucks&amp;shy;fähig&amp;shy;keit<button class="spk" type="button" data-say="1 · Aus&amp;shy;drucks&amp;shy;fähig&amp;shy;keit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Diễn đạt được ý định nói không?</td><td>Đủ từ vựng để nói ý mình, dùng cụm phù hợp tình huống, có giải thích và ví dụ</td><td>Chỉ lặp mẫu câu, ý nghèo, không giải thích được quan điểm</td></tr><tr><td>2 · Auf&amp;shy;gaben&amp;shy;be&amp;shy;wälti&amp;shy;gung<button class="spk" type="button" data-say="2 · Auf&amp;shy;gaben&amp;shy;be&amp;shy;wälti&amp;shy;gung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Có làm đúng nhiệm vụ và giữ cuộc nói chuyện đi tiếp không?</td><td>Hỏi lại, nối ý đối tác, phản hồi, đề xuất, thỏa thuận; nói trôi chảy</td><td>Độc thoại, im lặng, không xử lý được nhiệm vụ trên phiếu</td></tr><tr><td>3 · Formale Richtigkeit</td><td>Cú pháp/hình thái có kiểm soát không?</td><td>Có lỗi nhỏ nhưng người nghe vẫn hiểu nhanh</td><td>Lỗi vị trí động từ, cách, hòa hợp ở chỗ trung tâm khiến khó hiểu</td></tr><tr><td>4 · Aussprache und Intonation</td><td>Người nghe có hiểu mà không phải đoán không?</td><td>Âm cuối rõ, ngữ điệu tự nhiên, ngắt theo cụm ý</td><td>Nuốt âm cuối, ngữ điệu phẳng khiến câu hỏi nghe như câu kể</td></tr></tbody></table></div>
+<p><strong>Cách quy điểm khi luyện:</strong> chấm mỗi tiêu chí thang A/B/C/D ≈ 5/3/1/0 điểm luyện, áp cho từng Teil. Mục tiêu trước khi đăng ký: không tiêu chí nào dưới B ở hai buổi mô phỏng liên tiếp. Đây là thang luyện tập để theo dõi tiến bộ — không phải công thức điểm chính thức của telc.</p>
+<p>Logic trọng số: <strong>Teil 2 + Teil 3 = 60/75 điểm.</strong> Giới thiệu bản thân trôi chảy không cứu được phần thảo luận và đàm phán — thời luyện phải dồn vào hai Teil cuối.</p>
+<h4>3.1 Format</h4>
+<p>Hai thí sinh làm quen nhau: giới thiệu vài thông tin về mình và hỏi–đáp với đối tác. Phiếu nhiệm vụ gợi ý các khối chủ đề kiểu: tên, quê/nơi ở, gia đình, nghề nghiệp/học, ngôn ngữ, sở thích, học tiếng Đức. ~3 phút cho cả hai cùng nói. Hai thí sinh thường xưng hô <em>du</em> với nhau; các bảng Redemittel dưới đây viết ở ngôi <em>du</em>.</p>
+<h4>3.2 Vòng lặp tương tác — quy trình an toàn</h4>
+<p>Lặp chu trình bốn bước cho đến khi hết giờ, thay vì kể tiểu sử một mạch:</p>
+<p>1. <strong>Nói</strong> 2–3 thông tin về mình (không phải tất cả).<br>
+2. <strong>Hỏi lại</strong> đối tác cùng ý: <em>Und du? / Wie ist das bei dir?</em><br>
+3. <strong>Phản hồi</strong> thông tin vừa nghe trước khi chuyển ý: <em>Ach, das ist interessant!</em><br>
+4. <strong>Hỏi sâu</strong> một chi tiết: <em>Wie lange lernst du schon Deutsch?</em></p>
+<p>Không hiểu thì hỏi làm rõ ngay — <em>Kannst du das bitte noch einmal sagen?</em> — đó cũng là hành động giao tiếp được điểm, còn im lặng thì không.</p>
+<h4>3.3 Redemittel Teil 1</h4>
+<div class="tbl"><table><thead><tr><th>Chức năng</th><th>Cụm câu</th></tr></thead><tbody><tr><td>Giới thiệu tên, quê</td><td>Ich heiße … / Mein Name ist … — Ich komme aus Vietnam.<button class="spk" type="button" data-say="Ich heiße … / Mein Name ist … — Ich komme aus Vietnam." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Nhà ở</td><td>Ich wohne in einer Wohnung / in einem Haus (mit einem kleinen Garten).<button class="spk" type="button" data-say="Ich wohne in einer Wohnung / in einem Haus (mit einem kleinen Garten)." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Gia đình</td><td>Ich bin verheiratet und habe zwei Kinder. / Ich lebe mit meiner Familie in …<button class="spk" type="button" data-say="Ich bin verheiratet und habe zwei Kinder. / Ich lebe mit meiner Familie in …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Nghề nghiệp, học</td><td>Ich arbeite als … / Ich habe … gelernt. / Ich mache gerade eine Weiterbildung.<button class="spk" type="button" data-say="Ich arbeite als … / Ich habe … gelernt. / Ich mache gerade eine Weiterbildung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Học tiếng Đức</td><td>Ich lerne seit zwei Jahren Deutsch — im Kurs und zu Hause.<button class="spk" type="button" data-say="Ich lerne seit zwei Jahren Deutsch — im Kurs und zu Hause." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Ngôn ngữ khác</td><td>Ich spreche Vietnamesisch, Englisch und ein bisschen Deutsch.<button class="spk" type="button" data-say="Ich spreche Vietnamesisch, Englisch und ein bisschen Deutsch." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Hỏi lại</td><td>Und du? / Wie ist das bei dir? / Woher kommst du genau?<button class="spk" type="button" data-say="Und du? / Wie ist das bei dir? / Woher kommst du genau?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Hỏi sâu</td><td>Wie lange lernst du schon Deutsch? / Was machst du am Wochenende gern? / Magst du mir mehr über … erzählen?</td></tr><tr><td>Phản hồi</td><td>Ach, das ist interessant! / Das klingt spannend! / Das ist bei mir ähnlich.<button class="spk" type="button" data-say="Ach, das ist interessant! / Das klingt spannend! / Das ist bei mir ähnlich." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Chưa nghe rõ</td><td>Wie bitte? / Kannst du das bitte noch einmal sagen? / Was bedeutet …?<button class="spk" type="button" data-say="Wie bitte? / Kannst du das bitte noch einmal sagen? / Was bedeutet …?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<h4>3.4 Lỗi hay gặp</h4>
+<ul><li><strong>Độc thoại tiểu sử:</strong> kể hết mọi thông tin một lượt rồi im. Sửa bằng vòng lặp ở 3.2 — sau mỗi 2–3 câu phải có một câu hỏi.</li><li><strong>Trả lời một từ:</strong> <em>„Woher kommst du?" — „Vietnam."</em> Tối thiểu: <em>„Ich komme aus Vietnam, aus Đà Nẵng. Und du — woher kommst du genau?"</em></li><li><strong>Học thuộc bài giới thiệu:</strong> giám khảo nghe ra ngay; chuẩn bị <em>điểm thông tin</em>, không chuẩn bị <em>câu</em>.</li><li><strong>Lúng túng câu hỏi:</strong> sai trật tự trong W-Frage và Ja/Nein-Frage → ôn Grammatik Bài 07–08.</li></ul>
+<h4>4.1 Format</h4>
+<p>Mỗi thí sinh nhận một <strong>Zettel</strong> riêng chứa một <em>Stellungnahme</em> — đoạn ý kiến ngắn của một người (kiểu trích từ báo/forum) về một chủ đề đời thường: du lịch, mua sắm, thú cưng, sống thành thị/nông thôn, làm việc ở nhà, truyền hình… Nhiệm vụ: <strong>tóm tắt quan điểm trên phiếu bằng lời của mình, nêu ý kiến cá nhân kèm kinh nghiệm/ví dụ, nghe đối tác làm tương tự với phiếu của họ, rồi trao đổi</strong>. Khoảng 6 phút cho cả hai — mỗi người trình bày khoảng 1–2 phút, phần còn lại là thảo luận.</p>
+<h4>4.2 Khung trình bày bốn nhịp</h4>
+<div class="tbl"><table><thead><tr><th>Nhịp</th><th>Làm gì</th><th>Câu mở mẫu</th></tr></thead><tbody><tr><td>1 · Tóm tắt</td><td>Nói lại quan điểm trên phiếu bằng lời mình — <strong>không đọc nguyên văn</strong></td><td>Auf meinem Zettel steht eine Aussage von … Sie meint, dass …<button class="spk" type="button" data-say="Auf meinem Zettel steht eine Aussage von … Sie meint, dass …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>2 · Ý kiến</td><td>Đồng ý / không đồng ý / đồng ý một phần</td><td>Meiner Meinung nach hat sie in einem Punkt recht: …<button class="spk" type="button" data-say="Meiner Meinung nach hat sie in einem Punkt recht: …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>3 · Ví dụ</td><td>Một kinh nghiệm hoặc tình huống cụ thể của bản thân</td><td>Ich habe zum Beispiel letztes Jahr … / Meiner Erfahrung nach …<button class="spk" type="button" data-say="Ich habe zum Beispiel letztes Jahr … / Meiner Erfahrung nach …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>4 · Mở lượt</td><td>Kết thúc bằng câu hỏi mời đối tác</td><td>Wie siehst du das? / Reist du lieber in der Gruppe oder allein?<button class="spk" type="button" data-say="Wie siehst du das? / Reist du lieber in der Gruppe oder allein?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p>Trình bày gọn — trọng tâm chấm điểm nằm ở phần trao đổi sau đó: phản hồi ý kiến đối tác, so sánh với phiếu của mình, đi sâu một điểm.</p>
+<h4>4.3 Redemittel Teil 2</h4>
+<div class="tbl"><table><thead><tr><th>Chức năng</th><th>Cụm câu</th></tr></thead><tbody><tr><td>Báo cáo phiếu</td><td>Auf meinem Zettel steht eine Aussage von … / Bei mir steht eine Meinung: …<button class="spk" type="button" data-say="Auf meinem Zettel steht eine Aussage von … / Bei mir steht eine Meinung: …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Tóm tắt quan điểm</td><td>Die Person meint, dass … / Sie sagt, dass … / Ihr Argument ist, dass …<button class="spk" type="button" data-say="Die Person meint, dass … / Sie sagt, dass … / Ihr Argument ist, dass …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Nêu ý kiến</td><td>Meiner Meinung nach … / Ich finde, dass … / Ich bin der Meinung, dass …<button class="spk" type="button" data-say="Meiner Meinung nach … / Ich finde, dass … / Ich bin der Meinung, dass …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Đồng ý</td><td>Da stimme ich dir zu. / Da hast du recht. / Genau, das sehe ich auch so.<button class="spk" type="button" data-say="Da stimme ich dir zu. / Da hast du recht. / Genau, das sehe ich auch so." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Đồng ý một phần</td><td>Das stimmt zwar, aber … / Ich gebe dir recht, dass … — nur …<button class="spk" type="button" data-say="Das stimmt zwar, aber … / Ich gebe dir recht, dass … — nur …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Không đồng ý lịch sự</td><td>Da sehe ich das etwas anders. / Ich verstehe deinen Punkt, aber … / Da bin ich anderer Meinung.</td></tr><tr><td>Kinh nghiệm bản thân</td><td>Meiner Erfahrung nach … / Ich habe die Erfahrung gemacht, dass … / Bei mir ist das so: …<button class="spk" type="button" data-say="Meiner Erfahrung nach … / Ich habe die Erfahrung gemacht, dass … / Bei mir ist das so: …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Ví dụ</td><td>Zum Beispiel … / Ein Beispiel: Letztes Jahr habe ich …<button class="spk" type="button" data-say="Zum Beispiel … / Ein Beispiel: Letztes Jahr habe ich …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>So sánh hai mặt</td><td>Ein Vorteil ist …, ein Nachteil ist … / Einerseits …, andererseits …<button class="spk" type="button" data-say="Ein Vorteil ist …, ein Nachteil ist … / Einerseits …, andererseits …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Nối ý đối tác</td><td>Du hast gesagt, dass … — das finde ich wichtig. / Da gebe ich dir recht.<button class="spk" type="button" data-say="Du hast gesagt, dass … — das finde ich wichtig. / Da gebe ich dir recht." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Mời đối tác</td><td>Was meinst du dazu? / Wie siehst du das? / Was denkst du?<button class="spk" type="button" data-say="Was meinst du dazu? / Wie siehst du das? / Was denkst du?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Kết luận</td><td>Kurz gesagt: Ich finde, … / Also, für mich ist klar: …<button class="spk" type="button" data-say="Kurz gesagt: Ich finde, … / Also, für mich ist klar: …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<h4>4.4 Lỗi hay gặp</h4>
+<ul><li><strong>Đọc nguyên văn phiếu:</strong> phá hỏng ngay nhịp 1 — chỉ được <em>tóm tắt bằng lời mình</em> (meint/sagt/findet + dass-Vế cuối động từ, xem Grammatik Bài 35).</li><li><strong>Ý kiến không lý do:</strong> <em>„Ich finde das gut"</em> rồi dừng — luôn nối <em>weil/denn</em> hoặc một ví dụ (Bài 34).</li><li><strong>Kể lan man:</strong> ví dụ kéo dài, không quay lại ý kiến, không kết luận — mất điểm Ausdrucksfähigkeit.</li><li><strong>Không chạm vào ý kiến đối tác:</strong> sau khi nghe phiếu của họ, tối thiểu một câu nối ý (<em>Da gebe ich dir recht</em> / <em>Das sehe ich anders</em>) trước khi nói tiếp của mình.</li><li><strong>Nói tất:</strong> cố nhét hết ý đã ghi → càng sai cú pháp và ngữ điệu. Chọn 2 ý mạnh nhất, nói chậm hơn bình thường ~10%.</li></ul>
+<h4>4.5 Kịch bản luyện cho lớp 1:1</h4>
+<ul><li><strong>Vai A (học viên):</strong> nhận Zettel A ở mục 7.1; chuẩn bị 5 phút; trình bày theo khung bốn nhịp.</li><li><strong>Vai B (người dạy):</strong> nhận Zettel B; trình bày ngắn, sau đó cố tình đưa một ý kiến hơi khác để học viên phải đồng ý một phần hoặc phản đối lịch sự; nói ngắn để học viên phải kéo mình vào bằng câu hỏi.</li><li><strong>Các bước (~10 phút):</strong> (1) hai phiên trình bày lần lượt; (2) trao đổi 3–4 lượt — bắt buộc có một câu nối ý và một lần đồng ý một phần/phản đối; (3) nghe lại bản ghi, đếm số câu hỏi học viên đặt ra (mục tiêu ≥ 3).</li><li><strong>Tiêu chí hoàn thành:</strong> tóm tắt phiếu mà không đọc nguyên văn; có ý kiến + lý do + ví dụ; có ít nhất một câu phản hồi ý kiến đối tác; kết thúc bằng câu hỏi mở.</li></ul>
+<h4>5.1 Format</h4>
+<p>Hai thí sinh nhận <strong>một tình huống chung</strong> phải cùng tổ chức — kiểu: tổ chức một bữa tiệc, mua quà chung cho người quen, lên kế hoạch một chuyến đi hoặc một sự kiện của nhóm. Phiếu thường có gợi ý các điểm cần chốt (wann/wo, ai tham gia, chi phí, ai làm gì). Nhiệm vụ: thương lượng đến khi có <strong>quyết định chung và phân công</strong> — đây là hợp tác, không phải tranh luận thắng thua.</p>
+<h4>5.2 Quy trình sáu bước</h4>
+<p>1. <strong>Mở nhiệm vụ:</strong> một người nêu tình huống và mở đề xuất đầu tiên.<br>
+2. <strong>Đề xuất ↔ hỏi ý:</strong> luân phiên đưa ý tưởng, mỗi đề xuất kèm <em>Was meinst du?</em><br>
+3. <strong>Cân nhắc phương án:</strong> đồng ý / đồng ý một phần / phản đối lịch sự, so sánh ưu–nhược.<br>
+4. <strong>Chốt chi tiết:</strong> thời gian, địa điểm, số người, kinh phí.<br>
+5. <strong>Phân công:</strong> ai làm gì — <em>Dann übernehme ich … / Ich kümmere mich um …</em><br>
+6. <strong>Tóm tắt thỏa thuận:</strong> một người gói lại toàn bộ quyết định, người kia xác nhận.</p>
+<h4>5.3 Redemittel Teil 3</h4>
+<div class="tbl"><table><thead><tr><th>Chức năng</th><th>Cụm câu</th></tr></thead><tbody><tr><td>Mở đề xuất</td><td>Ich schlage vor, dass wir … / Wir könnten … / Wie wäre es mit …? / Lass uns …<button class="spk" type="button" data-say="Ich schlage vor, dass wir … / Wir könnten … / Wie wäre es mit …? / Lass uns …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Hỏi ý kiến</td><td>Was meinst du? / Findest du das gut? / Was hältst du davon?<button class="spk" type="button" data-say="Was meinst du? / Findest du das gut? / Was hältst du davon?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Đồng ý</td><td>Das ist eine gute Idee! / Das passt mir gut. / Einverstanden!<button class="spk" type="button" data-say="Das ist eine gute Idee! / Das passt mir gut. / Einverstanden!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Đồng ý một phần</td><td>Gute Idee, aber vielleicht wäre es besser, wenn … / Grundsätzlich ja, nur …<button class="spk" type="button" data-say="Gute Idee, aber vielleicht wäre es besser, wenn … / Grundsätzlich ja, nur …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Không đồng ý lịch sự</td><td>Das sehe ich etwas anders, weil … / Ich bin nicht sicher, ob das passt.<button class="spk" type="button" data-say="Das sehe ich etwas anders, weil … / Ich bin nicht sicher, ob das passt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>So sánh phương án</td><td>… wäre praktischer, weil … / Das ist billiger als …<button class="spk" type="button" data-say="… wäre praktischer, weil … / Das ist billiger als …" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Chốt thời gian</td><td>Wann passt es dir? / Geht es am Samstag? / Ich kann am Wochenende.<button class="spk" type="button" data-say="Wann passt es dir? / Geht es am Samstag? / Ich kann am Wochenende." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Chốt kinh phí</td><td>Was kostet das ungefähr? / Wer bezahlt was? / Wir teilen die Kosten.<button class="spk" type="button" data-say="Was kostet das ungefähr? / Wer bezahlt was? / Wir teilen die Kosten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Phân công</td><td>Dann übernehme ich … / Ich kümmere mich um die Getränke. / Kannst du … machen?<button class="spk" type="button" data-say="Dann übernehme ich … / Ich kümmere mich um die Getränke. / Kannst du … machen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Chen vào lịch sự</td><td>Darf ich kurz etwas sagen? / Eine Idee noch: … / Moment, was wäre mit …?<button class="spk" type="button" data-say="Darf ich kurz etwas sagen? / Eine Idee noch: … / Moment, was wäre mit …?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Kéo đối tác vào</td><td>Und was wäre dein Vorschlag? / Hast du auch eine Idee?<button class="spk" type="button" data-say="Und was wäre dein Vorschlag? / Hast du auch eine Idee?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>Tóm tắt thỏa thuận</td><td>Also: Wir machen … — du besorgst …, ich … Passt das so?<button class="spk" type="button" data-say="Also: Wir machen … — du besorgst …, ich … Passt das so?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<h4>5.4 Lỗi hay gặp</h4>
+<ul><li><strong>Đồng ý tất cả:</strong> gật đầu mọi ý của đối tác = không đóng góp → thiếu điểm Aufgabenbewältigung. Phải có ít nhất một đề xuất riêng và một lần phản biện lịch sự.</li><li><strong>Tranh thắng:</strong> cố ép đối tác theo ý mình — mục tiêu là <em>quyết định chung</em>, không phải ý ai hay hơn.</li><li><strong>Không chốt:</strong> bàn vui rồi hết giờ mà chưa quyết thời gian/phân công — buộc phải qua bước 5–6 của 5.2.</li><li><strong>Bị đối tác nói nhiều lấn át:</strong> chen bằng <em>Darf ich kurz etwas sagen?</em> / <em>Eine Idee noch:</em> — điều phối cuộc nói chuyện cũng nằm trong tiêu chí chấm.</li><li><strong>Đối tác quá yếu hoặc im:</strong> đừng chiếm hết; kéo họ vào bằng <em>Was meinst du?</em> — giúp cuộc nói chuyện chạy là giúp chính điểm mình.</li><li><strong>Konjunktiv II yếu:</strong> đề xuất/yêu cầu nghe thô (<em>„Mach das!"</em> → <em>„Könntest du das machen?"</em>) → ôn Grammatik Bài 47, 56.</li></ul>
+<h4>5.5 Kịch bản luyện cho lớp 1:1</h4>
+<ul><li><strong>Vai A (học viên):</strong> mở nhiệm vụ, đề xuất hình thức tổ chức, chịu trách nhiệm kéo qua sáu bước và tóm tắt cuối.</li><li><strong>Vai B (người dạy):</strong> phản hồi tự nhiên nhưng có hai lần <em>không đồng ý hoàn toàn</em> (đồng ý một phần) để học viên luyện cân nhắc; một lần im quá lâu để học viên phải kéo vào.</li><li><strong>Các bước (~10 phút):</strong> (1) nói 5–6 phút theo tình huống ở mục 7.1, ghi âm; (2) nghe lại: đánh dấu đủ sáu bước chưa; (3) nói lại lần hai với cùng tình huống, đổi vai.</li><li><strong>Tiêu chí hoàn thành:</strong> có quyết định chung rõ ràng; có phân công hai phía; có câu tóm tắt thỏa thuận; mỗi người ít nhất hai đề xuất.</li></ul>
+<div class="tbl"><table><thead><tr><th>Bẫy</th><th>Triệu chứng</th><th>Luyện</th></tr></thead><tbody><tr><td>Ngữ điệu phẳng</td><td>Câu hỏi Ja/Nein nghe như câu kể</td><td>Ja/Nein-Frage <strong>lên</strong> giọng cuối, W-Frage và câu kể <strong>xuống</strong> giọng; nhấn mạnh từ mang thông tin chính</td></tr><tr><td>Nuốt âm cuối</td><td><em>und, hat, sind, Zeit</em> mất phụ âm cuối</td><td>Đọc chậm cụm Redemittel, bật đủ âm cuối; ghi âm so sánh với giọng mẫu</td></tr><tr><td>ch / sch / r</td><td><em>ich</em> [ç] lẫn với <em>auch</em> [x]; <em>sch</em> = /ʃ/ không phải /ch/; <em>r</em> âm họng</td><td>Khoanh âm sai khi nghe bản ghi, luyện 5 từ một lần, không ôn cả danh sách</td></tr><tr><td>Đọc từng từ</td><td>Nói đều nhau, ngắt sai chỗ</td><td>Nói theo <strong>cụm ý</strong>: <em>Ich schlage vor, / dass wir am Samstag / eine kleine Feier machen.</em> — gạch nhịp trên giấy ghi chú</td></tr></tbody></table></div>
+<p>Tiêu chí chấm không đòi giọng chuẩn người bản xứ — chỉ đòi người nghe <em>không phải đoán</em>. Nói chậm hơn ~10% hầu như luôn cải điểm cả Aussprache lẫn Formale Richtigkeit.</p>
+<p>Một bộ đủ ba Teil để chạy mô phỏng 15 phút trong lớp 1:1: học viên chuẩn bị 20 phút (chỉ giấy trắng), người dạy đóng vai đối tác, ghi âm toàn bộ.</p>
+<h4>7.1 Đề luyện</h4>
+<p><strong>Teil 1 — Einander kennenlernen (~3 phút).</strong> Gợi ý trên phiếu: <em>Name · Wohnort · Familie · Beruf/Lernen · Deutsch lernen · Wochenende</em>. Hai người hỏi–đáp, tìm ít nhất một điểm chung.</p>
+<p><strong class="de">Teil 2 — Über ein Thema sprechen (~6 phút).</strong><button class="spk" type="button" data-say="Teil 2 — Über ein Thema sprechen (~6 phút)." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Chủ đề luyện: <em>Einkaufen im Internet</em>.</p>
+<div class="tbl"><table><thead><tr><th>Zettel A (học viên)</th><th>Zettel B (đối tác/người dạy)</th></tr></thead><tbody><tr><td>„Ich kaufe fast alles im Internet — Bücher, Kleidung, sogar Lebensmittel. Man spart Zeit, kann Preise vergleichen und muss nichts schleppen." — <em>Sandra, 31</em></td><td>„Ich bestelle fast nie online. Im Geschäft kann ich Sachen anprobieren und anfassen, die Verkäufer beraten mich, und ich unterstütze die kleinen Läden in meiner Stadt." — <em>Thomas, 45</em></td></tr></tbody></table></div>
+<p><strong>Teil 3 — Gemeinsam etwas planen (~6 phút).</strong> Tình huống: <em>Eure Deutschlehrerin hat nächste Woche die letzte Stunde vor den Sommerferien. Plant zusammen ein kleines Fest für den Kurs.</em> Gợi ý trên phiếu: <em>wann/wo · wie viele Gäste · Essen und Trinken · ein Geschenk für die Lehrerin · wer macht was</em>.</p>
+<h4>7.2 Trích đoạn mẫu mức đạt — đọc để thấy điểm nằm ở đâu</h4>
+<p><strong>Teil 2 — trình bày đầu (Zettel A):</strong></p>
+<p>&gt; Auf meinem Zettel steht eine Aussage von Sandra, 31. Sie kauft fast alles im Internet, weil man Zeit spart, Preise vergleichen kann und nichts tragen muss. — <em>nhịp 1: tóm tắt bằng lời mình, có weil + động từ cuối vế</em><br>
+&gt;<br>
+&gt; Meiner Meinung nach hat sie größtenteils recht: Ich bestelle auch Bücher online, weil das billiger ist. — <em>nhịp 2: ý kiến + lý do</em><br>
+&gt;<br>
+&gt; Aber ein Beispiel: Letzte Woche habe ich Schuhe online gekauft, und sie waren zu klein — Zurückschicken war kompliziert. Deshalb sehe ich es bei Kleidung etwas anders. — <em>nhịp 3: ví dụ cá nhân → đồng ý một phần</em><br>
+&gt;<br>
+&gt; Und du — bestellst du oft im Internet? — <em>nhịp 4: mở lượt cho đối tác</em></p>
+<p><strong>Teil 3 — đoạn hội thoại trọn vẹn các chức năng:</strong></p>
+<p>&gt; <strong>A:</strong> Also, nächste Woche ist unsere letzte Deutschstunde vor den Ferien. Ich schlage vor, dass wir ein kleines Fest im Kurs organisieren. Was meinst du? — <em>mở nhiệm vụ + đề xuất + hỏi ý</em><br>
+&gt;<br>
+&gt; <strong>B:</strong> Gute Idee! Wie wäre es damit: Jeder bringt etwas zu essen mit?<br>
+&gt;<br>
+&gt; <strong>A:</strong> Das passt mir. Und wo — im Kursraum oder draußen im Garten?<br>
+&gt;<br>
+&gt; <strong>B:</strong> Im Garten wäre schöner, aber was machen wir, wenn es regnet?<br>
+&gt;<br>
+&gt; <strong>A:</strong> Das stimmt. Ich sehe das so: Wir planen den Garten, und wenn es regnet, gehen wir in den Kursraum. Einverstanden? — <em>đồng ý một phần đối tác + phương án dự phòng</em><br>
+&gt;<br>
+&gt; <strong>B:</strong> Okay. Und wann — direkt nach der letzten Stunde am Freitag? — <em>chốt thời gian</em><br>
+&gt;<br>
+&gt; <strong>A:</strong> Ja, das passt gut.<br>
+&gt;<br>
+&gt; <strong>B:</strong> Und wer kommt — alle zwölf Kursteilnehmer?<br>
+&gt;<br>
+&gt; <strong>A:</strong> Ich denke ja, und vielleicht noch die zweite Lehrerin. Dann sind wir etwa fünfzehn.<br>
+&gt;<br>
+&gt; <strong>B:</strong> Gut. Dann übernehme ich die Getränke und die Musik. Kannst du eine Liste machen, wer was mitbringt? — <em>phân công</em><br>
+&gt;<br>
+&gt; <strong>A:</strong> Mache ich. Und das Geschenk für die Lehrerin?<br>
+&gt;<br>
+&gt; <strong>B:</strong> Ich schlage vor, wir sammeln Geld und kaufen Blumen und eine Karte. Ich schreibe die Karte.<br>
+&gt;<br>
+&gt; <strong>A:</strong> Perfekt. Also: Fest am Freitag nach dem Kurs, im Garten — bei Regen im Kursraum —, etwa fünfzehn Leute, jeder bringt Essen mit, du machst Getränke und Musik, ich die Liste, und wir sammeln Geld für Blumen. Passt das so? — <em>tóm tắt thỏa thuận</em><br>
+&gt;<br>
+&gt; <strong>B:</strong> Passt!</p>
+<h4>7.3 Bài tập nhỏ (làm trước khi đóng vai)</h4>
+<p><strong class="de">Übung A — Chức năng nào?</strong><button class="spk" type="button" data-say="Übung A — Chức năng nào?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Ghi chức năng của mỗi câu (đề xuất · hỏi ý kiến · đồng ý · đồng ý một phần · phản đối lịch sự · phân công · tóm tắt thỏa thuận · mời đối tác nói):</p>
+<p>1. „Gute Idee, aber wäre es nicht besser, wenn wir früher anfangen?"<br>
+2. „Dann kümmere ich mich um die Musik."<br>
+3. „Wir könnten das Fest auch im Garten machen."<br>
+4. „Was hältst du davon?"<br>
+5. „Das sehe ich ein bisschen anders, weil es draußen kalt sein kann."<br>
+6. „Also: Freitag, 18 Uhr, bei Anna — passt das so?"<br>
+7. „Einverstanden, das ist ein guter Plan!"<br>
+8. „Und du — reist du lieber allein oder in der Gruppe?"</p>
+<p><strong class="de">Übung B — Làm mềm.</strong><button class="spk" type="button" data-say="Übung B — Làm mềm." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Viết lại mỗi câu cho phù hợp với phòng thi (lịch sự hơn, mở tương tác hơn):</p>
+<p>1. „Nein, das ist falsch. Wir machen das nicht."<br>
+2. „Sag das noch mal."<br>
+3. „Ich will nicht in ein Café."<br>
+4. „Rede weiter." (khi đối tác ngừng nói)</p>
+<p><strong class="de">Übung C — Điền cụm vào hội thoại.</strong><button class="spk" type="button" data-say="Übung C — Điền cụm vào hội thoại." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Khung cụm (8 cụm, dùng 6): <em>a) wie wäre es mit · b) ich schlage vor · c) das sehe ich etwas anders · d) dann übernehme ich · e) das passt mir gut · f) was meinst du · g) kein Problem, ich mache alles allein · h) du hast keine Ahnung</em></p>
+<p>&gt; <strong>A:</strong> Lisa hat nächste Woche Geburtstag. (1) ___, dass wir ihr zusammen ein Geschenk kaufen. (2) ___?<br>
+&gt;<br>
+&gt; <strong>B:</strong> Gute Idee! (3) ___ einem Kinogutschein? Sie geht gern ins Kino.<br>
+&gt;<br>
+&gt; <strong>A:</strong> Hmm, eigentlich geht sie öfter ins Theater. (4) ___ — ein Theatergutschein wäre besser.<br>
+&gt;<br>
+&gt; <strong>B:</strong> Stimmt, (5) ___. Also Theatergutschein plus eine Karte?<br>
+&gt;<br>
+&gt; <strong>A:</strong> Okay. (6) ___ den Gutschein — kannst du die Karte schreiben?<br>
+&gt;<br>
+&gt; <strong>B:</strong> Einverstanden!</p>
+<p><strong class="de">Übung D — Phân tích bài nói yếu.</strong><button class="spk" type="button" data-say="Übung D — Phân tích bài nói yếu." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Đoạn trình bày Teil 2 sau có vấn đề gì? Tìm ít nhất bốn lỗi:</p>
+<p>&gt; Auf meinem Zettel steht: „Ich kaufe fast alles im Internet — Bücher, Kleidung, sogar Lebensmittel. Man spart Zeit, kann Preise vergleichen und muss nichts schleppen." Ja. Fertig.</p>
+<h4>Đáp án và giải thích</h4>
+<p><strong class="de">Übung A:</strong><button class="spk" type="button" data-say="Übung A:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 1·đồng ý một phần (gật ý nhưng kèm điều chỉnh) · 2·phân công · 3·đề xuất (<em>wir könnten</em> = công thức đề xuất điển hình) · 4·hỏi ý kiến · 5·phản đối lịch sự (nhận điểm đối phương trước, <em>weil</em> giải thích) · 6·tóm tắt thỏa thuận (<em>also</em> + gói quyết định + <em>passt das so?</em>) · 7·đồng ý · 8·mời đối tác nói (câu hỏi mở để chuyển lượt).</p>
+<p><strong class="de">Übung B:</strong><button class="spk" type="button" data-say="Übung B:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Nhiều phương án đúng — mẫu tham khảo: (1) <em>„Das sehe ich etwas anders. Vielleicht können wir …"</em> — nguyên tắc: nhận phần đúng của đối phương trước khi phản đối; (2) <em>„Kannst du das bitte noch einmal sagen?"</em> — hỏi bằng Konjunktiv II thay cho mệnh lệnh (Grammatik Bài 47); (3) <em>„Ich bin nicht sicher, ob ein Café passt — zu Hause wäre gemütlicher."</em> — phản đối kèm phương án thay thế; (4) <em>„Und du — was meinst du dazu?"</em> — lấy lượt bằng câu hỏi, không ra lệnh. Câu nào chỉ thêm <em>bitte</em> mà giữ nguyên mệnh lệnh vẫn tính chưa đạt.</p>
+<p><strong class="de">Übung C:</strong><button class="spk" type="button" data-say="Übung C:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 1-b (<em>ich schlage vor, dass…</em> — mở đề xuất đầu tiên) · 2-f (<em>was meinst du?</em> — hỏi ý sau đề xuất) · 3-a (<em>wie wäre es mit</em> + Danh từ Dativ — đề xuất của B) · 4-c (<em>das sehe ich etwas anders</em> — phản đối lịch sự kèm phương án khác) · 5-e (<em>das passt mir gut</em> — đồng ý) · 6-d (<em>dann übernehme ich</em> — phân công). Cụm g và h không dùng: g chiếm hết việc (không còn hợp tác), h thô — trong phòng thi cả hai đều phá điểm Aufgabenbewältigung.</p>
+<p><strong class="de">Übung D:</strong><button class="spk" type="button" data-say="Übung D:" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Bốn lỗi: (1) đọc nguyên văn phiếu thay vì tóm tắt bằng lời mình; (2) không có ý kiến cá nhân; (3) không có ví dụ/kinh nghiệm; (4) không mở lượt cho đối tác — <em>„Fertig"</em> đóng tương tác. Đoạn đạt chuẩn cần đủ bốn nhịp ở 4.2.</p>
+<p>Người dạy B2 không phải giám khảo được cấp phép — điểm mô phỏng dùng để phát hiện lỗi và quyết định đăng ký, không hứa kết quả telc. Trong một buổi, người dạy giữ <strong>hai vai trò tách biệt, không trộn trong cùng lượt nói</strong>: (1) vai đối tác — nói chuyện tự nhiên, trả lời, đề xuất, phản hồi; (2) vai quan sát — nghe lại bản ghi và chấm theo checklist mục 2.</p>
+<h4>8.1 Khung một buổi 60 phút</h4>
+<div class="tbl"><table><thead><tr><th>Phút</th><th>Hoạt động</th></tr></thead><tbody><tr><td>0–5</td><td>Khởi động Teil 1: hỏi–đáp tự do theo vòng lặp 3.2</td></tr><tr><td>5–15</td><td>Ôn/dạy cụm Redemittel của Teil sẽ luyện; học viên đọc bảng, chọn 8–10 cụm định dùng</td></tr><tr><td>15–25</td><td>Đóng vai một Teil, ghi âm; người dạy theo vai ở 4.5/5.5</td></tr><tr><td>25–40</td><td>Nghe lại bản ghi: học viên tự nhận xét trước, người dạy bổ sung sau</td></tr><tr><td>40–50</td><td>Chấm checklist 4 tiêu chí; chọn <strong>tối đa 3</strong> mục tiêu sửa — nhiều hơn là không sửa được</td></tr><tr><td>50–60</td><td>Nói lại cùng Teil lần hai, đổi vai nếu là Teil 2</td></tr></tbody></table></div>
+<h4>8.2 Phiếu chấm luyện (chép ra giấy)</h4>
+<div class="tbl"><table><thead><tr><th>Teil</th><th>Aus&amp;shy;drucks&amp;shy;fähig&amp;shy;keit</th><th>Auf&amp;shy;gaben&amp;shy;be&amp;shy;wälti&amp;shy;gung</th><th>Formale Richtigkeit</th><th>Aus&amp;shy;spra&amp;shy;che</th><th>Ghi chú lỗi lớn</th></tr></thead><tbody><tr><td>Teil 1</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td></td></tr><tr><td>Teil 2</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td></td></tr><tr><td>Teil 3</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td>A B C D</td><td></td></tr></tbody></table></div>
+<p>Mỗi buổi chỉ chọn tối đa ba mục tiêu sửa. Tiến bộ đo bằng mức chữ cái qua các buổi, không đo bằng cảm giác.</p>
+<h4>8.3 Bảng chẩn đoán — triệu chứng đến chỗ ôn</h4>
+<div class="tbl"><table><thead><tr><th>Triệu chứng trong bản ghi</th><th>Nguyên nhân thường gặp</th><th>Ôn lại</th></tr></thead><tbody><tr><td>Im lặng khi không hiểu đối tác</td><td>Không có câu hỏi làm rõ</td><td>Redemittel 3.3 (<em>Wie bitte? / noch einmal sagen</em>) + Grammatik Bài 08</td></tr><tr><td>Câu hỏi sai trật tự, lúng túng</td><td>W-Frage/Ja-Nein chưa tự động</td><td>Grammatik Bài 07–08</td></tr><tr><td>Đề xuất nghe như ra lệnh</td><td>Thiếu Konjunktiv II lịch sự</td><td>Grammatik Bài 47, 56</td></tr><tr><td><em>weil/dass</em> mà động từ không về cuối</td><td>Mệnh đề phụ chưa vững</td><td>Grammatik Bài 34–35</td></tr><tr><td>Kể ví dụ quá khứ lúng túng</td><td>Chọn thì và dạng quá khứ chưa chắc</td><td>Grammatik Bài 22–23, 31–32, 53</td></tr><tr><td>Ý rời, không so sánh được hai mặt</td><td>Thiếu từ nối cặp</td><td>Grammatik Bài 67–68 (<em>einerseits/andererseits, sowohl/entweder</em>)</td></tr><tr><td>Hết ý khi nói về chủ đề lạ</td><td>Thiếu từ vựng chủ đề</td><td>Sách 2: du lịch `chu-de-08`, sở thích `chu-de-10`, mua sắm `chu-de-04`, gia đình `chu-de-01`, internet `chu-de-11`</td></tr><tr><td>Phản đối nghe thô, cụt</td><td>Cụm làm mềm + KII</td><td>Bảng 4.3/5.3 + Grammatik Bài 56</td></tr><tr><td>Kể nhàm chán, không ai phản hồi</td><td>Không có câu hỏi mở lượt</td><td>Vòng lặp 3.2, cột "Mời đối tác" 4.3</td></tr></tbody></table></div>
+<h4>8.4 Ba nguyên tắc cuối</h4>
+<ul><li><strong>Luyện với người lạ ít nhất một lần trước ngày thi</strong> — thi thật là nói với thí sinh không quen giọng, không quen nhịp. Bạn học, nhóm online hoặc buổi thử của khóa luyện đều được.</li><li><strong>Ghi âm mọi buổi đóng vai.</strong> Không có bản ghi thì chỉ còn cảm giác "nói được/chưa được", không chỉ ra được lỗi cụ thể.</li><li><strong>Bài luyện chuẩn nhất vẫn ở DW:</strong> khóa <em>Deine Deutschprüfung B1 — telc Deutsch B1</em>, mục <em>Vorbereitung: Sprechen</em> (luyện phát âm, hỏi–đáp) và <em>Unser Test für dich: Sprechen</em> (đóng vai đúng format với người dạy). Địa chỉ khóa và đề thi thử lần 1–2: xem file 00, mục 6–7.</li></ul></div><div class="section-label">✏️ Bài tập</div>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>
