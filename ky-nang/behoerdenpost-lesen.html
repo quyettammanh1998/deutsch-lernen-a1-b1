@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behördenpost lesen · Giải mã thư cơ quan</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="formell-schreiben.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Behördenpost lesen · Giải mã thư cơ quan</span>
+    <span class="navbtn nav-next disabled">Bài sau ›</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Behördenpost lesen · Giải mã thư cơ quan</h1>
+    <p class="intro">Beamtendeutsch verstehen — đọc thư hành chính không cần hoảng</p>
+    
+  </div>
+<div class="section-label">📖 Quy tắc</div><div class="theory"><p>Bạn sắp sang Đức. Cú sốc đầu tiên của người mới đến thường không phải thời tiết hay đồ ăn, mà là hòm thư: cơ quan Đức viết thư cho mọi việc — hẹn gia hạn visa, xác nhận đăng ký cư trú, thông báo phí bảo hiểm. Nhiều người mở thư ra, đọc ba dòng đầu không hiểu gì, xếp thư vào ngăn kéo. Đó là sai lầm đắt nhất của người mới sang, vì thư cơ quan gần như luôn có hạn chót.</p>
+<p>Thư hành chính khó vì bốn lý do có thật:</p>
+<p>1. <strong>Beamtendeutsch</strong> — văn phong công chức có quy ước riêng; giáo trình không dạy vì telc không thi.<br>
+2. <strong>Câu dài</strong> — một câu có thể chạy ba dòng, nhét nhiều thông tin vào cụm danh từ.<br>
+3. <strong>Danh từ ghép</strong> — <em>Aufenthaltstitelverlängerung</em> (việc gia hạn giấy phép cư trú) là chuyện thường.<br>
+4. <strong>Thể bị động</strong> — <em>Ihr Antrag wird bearbeitet</em> (đơn của bạn đang được xử lý) thay vì <em>wir bearbeiten Ihren Antrag</em>; câu nghe xa cách, vô danh, khó biết ai làm gì.</p>
+<p>Tin tốt: thư cơ quan viết <strong>theo khuôn</strong>, giống nhau đến 90%. Nguyên tắc sống còn cần khắc vào đầu:</p>
+<p><strong>Mọi thư cơ quan luôn gồm ba phần: (1) thông tin — việc gì, (2) yêu cầu hành động — bạn phải làm gì, (3) hạn chót — trước ngày nào. Việc đầu tiên khi mở thư không phải đọc từ dòng đầu, mà là lướt tìm deadline.</strong> Không thấy deadline nào thì thư đó gần như chỉ mang tính thông báo.</p>
+<p>Khung thư điển hình — chú thích từng phần ở bảng dưới:</p>
+<p>```<br>
+Ausländerbehörde der Stadt Leipzig  ............ (1)<br>
+Abteilung Aufenthaltsrecht</p>
+<p>Herrn Nguyen Van Minh ......................... (2)<br>
+Karl-Liebknecht-Str. 45, 04275 Leipzig</p>
+<p>Aktenzeichen: 32-4815/25 — Datum: 12.03.2025 .. (3)(4)</p>
+<p>Einladung zum Termin zur Verlängerung<br>
+Ihres Aufenthaltstitels ....................... (5)</p>
+<p>Sehr geehrter Herr Nguyen, .................... (6)<br>
+[thân thư: thông tin → yêu cầu → hạn chót] .... (7)<br>
+Mit freundlichen Grüßen ....................... (8)<br>
+gez. A. Hoffmann, Sachbearbeiterin ........... (9)</p>
+<p>Rechtsbehelfsbelehrung: Gegen diesen Bescheid<br>
+kann binnen eines Monats Widerspruch eingelegt<br>
+werden. ....................................... (10)<br>
+```</p>
+<div class="tbl"><table><thead><tr><th>Phần</th><th>Là gì</th><th>Cần nhớ</th></tr></thead><tbody><tr><td>(1)</td><td>tên cơ quan gửi</td><td>biết ngay thư từ đâu: Ausländerbehörde (cơ quan người nước ngoài), Bürgeramt (văn phòng công dân), Krankenkasse (bảo hiểm y tế)</td></tr><tr><td>(2)(4)</td><td>người nhận, ngày gửi</td><td>kiểm tra đúng tên mình; nhiều hạn chót tính từ ngày này hoặc ngày thư đến</td></tr><tr><td>(3)</td><td><strong>Aktenzeichen</strong> — số hồ sơ</td><td><strong>quan trọng nhất cả lá thư</strong>: mọi cuộc gọi, email, thư trả lời đều phải ghi số này, không thì cơ quan không tìm được hồ sơ của bạn</td></tr><tr><td>(5)</td><td>dòng in đậm</td><td>nói thẳng việc gì — đọc dòng này trước tiên là nắm được 70% nội dung</td></tr><tr><td>(6)(8)(9)</td><td>chào, kết thư, chữ ký</td><td><em>Sehr geehrte/r…</em> và <em>Mit freundlichen Grüßen</em> là công thức cố định, không có nghĩa họ thân thiện với bạn; <em>gez.</em> = gezeichnet (đã ký); <em>Sachbearbeiter/in</em> = cán bộ xử lý hồ sơ — người bạn sẽ gặp khi đến cơ quan</td></tr><tr><td>(7)</td><td>thân thư</td><td>đọc theo công thức: thông tin → yêu cầu → hạn chót</td></tr><tr><td>(10)</td><td><strong>Rechtsbehelfsbelehrung</strong></td><td>đoạn chữ nhỏ cuối thư kiểu quyết định (<em>Bescheid</em>) nêu quyền khiếu nại: thường bạn có <strong>một tháng</strong> để <em>Widerspruch einlegen</em> (nộp đơn phản đối)</td></tr></tbody></table></div>
+<p>Nhớ: <strong>Aktenzeichen phải giữ lại và trích dẫn mỗi lần liên hệ.</strong> Chụp ảnh hoặc ghi vào sổ ngay khi mở thư.</p>
+<h4>3.1. Nhóm yêu cầu và hạn chót</h4>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>hiermit</td><td>bằng văn bản này</td><td>Wir fordern Sie <strong>hiermit</strong> auf, die Unterlagen einzureichen. — Bằng thư này chúng tôi yêu cầu bạn nộp hồ sơ.</td></tr><tr><td>binnen</td><td>trong vòng (tính từ lúc nhận)</td><td>Bitte antworten Sie <strong>binnen</strong> 14 Tagen. — Vui lòng trả lời trong vòng 14 ngày.</td></tr><tr><td>innerhalb von</td><td>trong khoảng</td><td><strong>innerhalb von</strong> zwei Wochen — trong vòng hai tuần</td></tr><tr><td>die Frist</td><td>hạn chót</td><td>Die <strong>Frist</strong> endet am 05.06.2025. — Hạn chót kết thúc ngày 05.06.</td></tr><tr><td>bis spätestens<button class="spk" type="button" data-say="bis spätestens" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chậm nhất đến</td><td>Reichen Sie die Unterlagen <strong class="de">bis spätestens</strong><button class="spk" type="button" data-say="bis spätestens" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 05.06. ein. — Nộp hồ sơ chậm nhất ngày 05.06.</td></tr><tr><td>einen Nachweis erbringen</td><td>xuất trình chứng cứ</td><td>Sie haben den <strong>Nachweis zu erbringen</strong>. — Bạn phải xuất trình chứng cứ.</td></tr><tr><td>Unterlagen einreichen</td><td>nộp hồ sơ</td><td>Reichen Sie die <strong>Unterlagen</strong> bei uns <strong>ein</strong>. — Nộp hồ sơ tại cơ quan chúng tôi.</td></tr><tr><td>unverzüglich<button class="spk" type="button" data-say="unverzüglich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngay lập tức</td><td>Teilen Sie uns dies bitte <strong class="de">unverzüglich</strong><button class="spk" type="button" data-say="unverzüglich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> mit. — Báo cho chúng tôi biết ngay.</td></tr></tbody></table></div>
+<h4>3.2. Nhóm xử lý hồ sơ</h4>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>zuständig (für)<button class="spk" type="button" data-say="zuständig (für)" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>có thẩm quyền</td><td>Wir sind für Ihren Antrag nicht <strong class="de">zuständig</strong><button class="spk" type="button" data-say="zuständig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. — Việc của bạn không thuộc thẩm quyền chúng tôi.</td></tr><tr><td>beantragen</td><td>nộp đơn xin</td><td>Sie können die Verlängerung <strong>beantragen</strong>. — Bạn có thể nộp đơn xin gia hạn.</td></tr><tr><td>bearbeiten</td><td>xử lý hồ sơ</td><td>Ihr Antrag wird zurzeit <strong>bearbeitet</strong>. — Đơn của bạn đang được xử lý.</td></tr><tr><td>der Antrag</td><td>đơn (xin)</td><td>Ihr <strong>Antrag</strong> vom 15.04.2025 — đơn của bạn đề ngày 15.04.</td></tr><tr><td>die Verlängerung<button class="spk" type="button" data-say="die Verlängerung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>sự gia hạn</td><td>die <strong class="de">Verlängerung</strong><button class="spk" type="button" data-say="Verlängerung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Ihres Aufenthaltstitels — việc gia hạn giấy phép cư trú</td></tr><tr><td>der Bescheid</td><td>quyết định chính thức</td><td>Sie erhalten einen schriftlichen <strong>Bescheid</strong>. — Bạn sẽ nhận quyết định bằng văn bản.</td></tr><tr><td>erhalten</td><td>nhận được (trang trọng)</td><td>Wir haben Ihren Antrag <strong>erhalten</strong>. — Chúng tôi đã nhận đơn của bạn.</td></tr><tr><td>zugehen / eingehen</td><td>đến được (cơ quan nhận)</td><td>Das Schreiben ist uns am 03.05. <strong>zugegangen</strong>. — Thư đã đến chúng tôi ngày 03.05.</td></tr></tbody></table></div>
+<h4>3.3. Nhóm cảnh báo và hệ quả</h4>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>ansonsten / andernfalls</td><td>nếu không thì</td><td><strong>Andernfalls</strong> müssen wir Ihren Antrag ablehnen. — Nếu không, chúng tôi buộc phải từ chối đơn.</td></tr><tr><td>widerrufen</td><td>thu hồi</td><td>Der Bescheid kann <strong>widerrufen</strong> werden. — Quyết định có thể bị thu hồi.</td></tr><tr><td>entfallen</td><td>bị mất, không được hoàn</td><td>Bereits gezahlte Gebühren <strong>entfallen</strong>. — Phí đã đóng sẽ mất, không hoàn lại.</td></tr><tr><td>die Gebühr<button class="spk" type="button" data-say="die Gebühr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>phí hành chính</td><td>Die <strong class="de">Gebühr</strong><button class="spk" type="button" data-say="Gebühr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> beträgt 100 Euro. — Lệ phí là 100 euro.</td></tr><tr><td>das Zwangsgeld</td><td>tiền phạt cưỡng chế</td><td>Andernfalls wird ein <strong>Zwangsgeld</strong> von 500 Euro festgesetzt. — Nếu không sẽ bị phạt cưỡng chế 500 euro.</td></tr><tr><td>Widerspruch einlegen</td><td>nộp đơn phản đối</td><td>Sie können <strong>Widerspruch einlegen</strong>. — Bạn có quyền nộp đơn phản đối.</td></tr><tr><td>verpflichtet sein</td><td>có nghĩa vụ, bắt buộc</td><td>Sie sind <strong>verpflichtet</strong>, Änderungen mitzuteilen. — Bạn bắt buộc phải báo mọi thay đổi.</td></tr></tbody></table></div>
+<h4>3.4. Nhóm trạng thái giấy tờ</h4>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>vorliegen</td><td>đã có trong hồ sơ</td><td>Die Unterlagen <strong>liegen</strong> nicht vollständig <strong>vor</strong>. — Hồ sơ chưa có đầy đủ.</td></tr><tr><td>gültig<button class="spk" type="button" data-say="gültig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>có hiệu lực</td><td>Der Ausweis ist nicht mehr <strong class="de">gültig</strong><button class="spk" type="button" data-say="gültig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. — Giấy tờ không còn hiệu lực.</td></tr><tr><td>abgelaufen</td><td>đã hết hạn</td><td>Ihr Aufenthaltstitel <strong class="de">läuft</strong><button class="spk" type="button" data-say="läuft" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> am 30.06. <strong>ab</strong>. — Giấy phép cư trú hết hạn 30.06.</td></tr><tr><td>ausstellen</td><td>cấp (giấy tờ)</td><td>Wir <strong>stellen</strong> Ihnen eine Bescheinigung <strong>aus</strong>. — Chúng tôi cấp cho bạn giấy xác nhận.</td></tr><tr><td>volljährig<button class="spk" type="button" data-say="volljährig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đủ tuổi thành niên (18+)</td><td>Der Antragsteller muss <strong class="de">volljährig</strong><button class="spk" type="button" data-say="volljährig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> sein. — Người nộp đơn phải đủ 18 tuổi.</td></tr><tr><td>erforderlich</td><td>cần thiết</td><td>Eine Antwort ist nicht <strong>erforderlich</strong>. — Không cần trả lời.</td></tr></tbody></table></div>
+<h4>3.5. Chữ viết tắt thường gặp</h4>
+<div class="tbl"><table><thead><tr><th>Viết tắt</th><th>Đầy đủ</th><th>Nghĩa</th></tr></thead><tbody><tr><td>z.B.</td><td>zum Beispiel</td><td>ví dụ</td></tr><tr><td>bzw.</td><td>beziehungsweise</td><td>hoặc / hay nói chính xác hơn là</td></tr><tr><td>u.a.</td><td>unter anderem</td><td>trong số đó, kể cả</td></tr><tr><td>ca.</td><td>circa</td><td>khoảng</td></tr><tr><td>ggf.</td><td>gegebenenfalls</td><td>nếu cần, nếu có</td></tr><tr><td>zzgl.</td><td>zuzüglich<button class="spk" type="button" data-say="zuzüglich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>cộng thêm (chưa tính)</td></tr><tr><td>evtl.</td><td>eventuell</td><td>có thể, có khi</td></tr><tr><td>o.g.</td><td>oben genannt</td><td>đã nêu ở trên</td></tr></tbody></table></div>
+<p><strong>Nhóm báo động — thấy một từ thôi cũng phải xử lý ngay:</strong></p>
+<div class="tbl"><table><thead><tr><th>Từ khóa</th><th>Nghĩa</th><th>Mức độ</th></tr></thead><tbody><tr><td>die Frist</td><td>hạn chót</td><td>phải làm trước hạn, không có ngoại lệ</td></tr><tr><td>der Widerspruch</td><td>khiếu nại</td><td>thường chỉ có 1 tháng để phản đối quyết định</td></tr><tr><td>das Zwangsgeld</td><td>tiền phạt cưỡng chế</td><td>đã đến giai đoạn phạt tiền</td></tr><tr><td>die Ablehnung / ablehnen</td><td>từ chối</td><td>đơn sắp hoặc đã bị từ chối</td></tr><tr><td>die Rückforderung<button class="spk" type="button" data-say="die Rückforderung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>đòi hoàn lại tiền</td><td>cơ quan đòi bạn trả lại tiền</td></tr><tr><td>die Mahnung</td><td>thư nhắc/cảnh cáo</td><td>bạn đã lỡ một hạn trước đó</td></tr><tr><td>die Kündigung<button class="spk" type="button" data-say="die Kündigung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>chấm dứt</td><td>hợp đồng/quyền lợi sắp bị chấm dứt</td></tr><tr><td>verpflichtet</td><td>bắt buộc</td><td>không làm là vi phạm</td></tr><tr><td>unverzüglich<button class="spk" type="button" data-say="unverzüglich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>ngay lập tức</td><td>không được trì hoãn</td></tr></tbody></table></div>
+<p><strong>Nhóm chỉ thông báo — đọc xong cất đi:</strong></p>
+<div class="tbl"><table><thead><tr><th>Cụm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>zur Kenntnis(nahme) / zur Information<button class="spk" type="button" data-say="zur Kenntnis(nahme) / zur Information" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>để bạn biết / chỉ thông tin</td></tr><tr><td>keine Antwort erforderlich</td><td>không cần trả lời</td></tr><tr><td>automatisch / ohne Ihr Zutun</td><td>tự động, bạn không phải làm gì</td></tr></tbody></table></div>
+<h4>5.1. Thư 1 · Ausländerbehörde hẹn gia hạn cư trú</h4>
+<p>&gt; Ausländerbehörde der Stadt Leipzig — Aktenzeichen: 32-4815/25 — 12.03.2025<br>
+&gt;<br>
+&gt; <strong class="de">Einladung zum Termin zur Verlängerung Ihres Aufenthaltstitels</strong><button class="spk" type="button" data-say="Einladung zum Termin zur Verlängerung Ihres Aufenthaltstitels" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+&gt;<br>
+&gt; Sehr geehrter Herr Nguyen, Ihr Aufenthaltstitel läuft am 30.06.2025 ab. Zur Prüfung Ihres Antrags auf Verlängerung laden wir Sie zu einem persönlichen Termin ein: <strong>15.04.2025, 09:30 Uhr, Raum 214</strong>. Bitte bringen Sie folgende Unterlagen im Original mit: Ihren gültigen Reisepass, eine aktuelle Meldebescheinigung, einen Nachweis der finanziellen Leistungsfähigkeit (z.B. Arbeitsvertrag, Gehaltsabrechnungen der letzten drei Monate), einen Nachweis der Krankenversicherung sowie ein biometrisches Passfoto. Die Gebühr beträgt 100 Euro und ist am Tag des Termins zu entrichten.<br>
+&gt;<br>
+&gt; Sollten Sie den Termin nicht wahrnehmen können, teilen Sie uns dies bitte unverzüglich unter Angabe Ihres Aktenzeichens mit. Mit freundlichen Grüßen — gez. A. Hoffmann, Sachbearbeiterin</p>
+<p><strong>Tự kiểm tra:</strong> (1) Thư này từ cơ quan nào? (2) Bạn phải làm gì, vào ngày giờ nào? (3) Phải mang theo những gì? (4) Nếu không đi được thì phải làm gì?</p>
+<h4>5.2. Thư 2 · Bürgeramt xác nhận đăng ký cư trú</h4>
+<p>&gt; Bürgeramt Leipzig Süd — Aktenzeichen: BA-2025-118834 — 05.02.2025<br>
+&gt;<br>
+&gt; <strong class="de">Bestätigung Ihrer Anmeldung</strong><button class="spk" type="button" data-say="Bestätigung Ihrer Anmeldung" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+&gt;<br>
+&gt; Sehr geehrte Frau Tran, hiermit bestätigen wir, dass Sie am 03.02.2025 Ihre Wohnung unter der Anschrift Karl-Liebknecht-Str. 45, 04275 Leipzig angemeldet haben. Die Meldebescheinigung liegt diesem Schreiben bei. Bitte bewahren Sie das Dokument sorgfältig auf — Sie benötigen es u.a. für die Eröffnung eines Bankkontos, den Abschluss von Verträgen und behördliche Anträge. Eine erneute Anmeldung ist nur erforderlich, wenn Sie umziehen.<br>
+&gt;<br>
+&gt; Dieses Schreiben dient zur Information. Eine Antwort ist nicht erforderlich. Mit freundlichen Grüßen — gez. M. Becker</p>
+<p><strong>Tự kiểm tra:</strong> (1) Cơ quan xác nhận việc gì? (2) Bạn có phải làm gì không? (3) Giấy Meldebescheinigung dùng để làm gì? (4) Khi nào phải đi đăng ký lại?</p>
+<h4>5.3. Thư 3 · Bảo hiểm y tế thông báo tăng phí</h4>
+<p>&gt; Vitalkasse – Ihre Gesundheitskasse — Kundennummer: VK-8812034 — 15.11.2025<br>
+&gt;<br>
+&gt; <strong class="de">Änderung des Zusatzbeitrags ab dem 01.01.2026</strong><button class="spk" type="button" data-say="Änderung des Zusatzbeitrags ab dem 01.01.2026" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+&gt;<br>
+&gt; Sehr geehrter Herr Nguyen, hiermit informieren wir Sie darüber, dass der Zusatzbeitrag ab dem 01.01.2026 von 1,8 % auf 2,5 % Ihres beitragspflichtigen Einkommens angehoben wird. Für Sie entsteht dadurch eine Beitragserhöhung von ca. 22 Euro monatlich. Sie müssen nichts unternehmen — der neue Beitrag wird ab Januar 2026 automatisch von Ihrem Arbeitgeber einbehalten bzw. von Ihrem Konto abgebucht.<br>
+&gt;<br>
+&gt; Bei einer Beitragserhöhung haben Sie ein Sonderkündigungsrecht: Sie können Ihre Mitgliedschaft bis zum Ablauf des Monats kündigen, in dem die Erhöhung erstmals gilt. Bei Fragen erreichen Sie uns unter der Servicenummer 0800 1234567. Mit freundlichen Grüßen — Ihre Vitalkasse</p>
+<p><strong>Tự kiểm tra:</strong> (1) Thư thông báo việc gì? (2) Bạn có bắt buộc phải làm gì không? (3) Nếu không đồng ý mức phí mới, bạn có quyền gì, trước hạn nào?</p>
+<h4>5.4. Thư 4 · Yêu cầu bổ sung giấy tờ kèm hạn chót — loại có từ báo động</h4>
+<p>&gt; Ausländerbehörde der Stadt Leipzig — Aktenzeichen: 32-4815/25 — 20.05.2025<br>
+&gt;<br>
+&gt; <strong>Nachforderung von Unterlagen — Frist beachten!</strong><br>
+&gt;<br>
+&gt; Sehr geehrter Herr Nguyen, bei der Prüfung Ihres Antrags auf Erteilung eines Aufenthaltstitels vom 15.04.2025 hat sich ergeben, dass folgende Unterlagen nicht bzw. nicht vollständig vorliegen: Nachweis ausreichender Deutschkenntnisse (mindestens Niveau B1) durch ein anerkanntes Zertifikat; aktuelle Verdienstbescheinigung Ihres Arbeitgebers.<br>
+&gt;<br>
+&gt; Wir fordern Sie hiermit auf, die genannten Unterlagen binnen zwei Wochen, spätestens jedoch bis zum <strong>05.06.2025</strong>, bei uns einzureichen. Die Frist beginnt mit dem Zugang dieses Schreibens. Sollten die Unterlagen nicht fristgerecht bei uns eingehen, müssen wir Ihren Antrag aus formellen Gründen ablehnen. Bereits gezahlte Gebühren entfallen in diesem Fall. Verwenden Sie bei Ihrer Antwort unbedingt das o.g. Aktenzeichen. Mit freundlichen Grüßen — gez. A. Hoffmann</p>
+<p><strong>Tự kiểm tra:</strong> (1) Cơ quan thiếu giấy tờ gì của bạn? (2) Hạn chót là ngày nào, tính từ đâu? (3) Nếu không nộp đúng hạn thì hệ quả gì? (4) Tìm trong thư ít nhất ba từ khóa báo động ở mục 4.</p>
+<p>Làm đúng trình tự này với <strong>mọi</strong> lá thư, kể cả khi chưa hiểu hết:</p>
+<p>1. <strong>Tìm Aktenzeichen</strong> — ghi số hồ sơ ra sổ hoặc chụp ảnh lưu lại ngay.<br>
+2. <strong>Tìm deadline</strong> — lướt tìm mọi ngày tháng trong thư: <em>bis spätestens…, binnen…, Frist…</em>. Có hạn thì khoanh đỏ, ghi vào lịch điện thoại ngay hôm đó.<br>
+3. <strong>Gạch chân động từ yêu cầu</strong> — tìm các động từ ra lệnh trang trọng: <em>auffordern</em> (yêu cầu), <em>einreichen</em> (nộp), <em>mitteilen</em> (báo), <em>mitbringen</em> (mang theo), <em>entrichten</em> (đóng tiền). Đó là phần “bạn phải làm gì”.<br>
+4. <strong>Tra cụm chưa hiểu</strong> — đối chiếu bảng mục 3 trước khi mở Google Translate; văn phong hành chính dịch máy rất hay sai, nhất là <em>bzw., ggf., entfallen</em>.<br>
+5. <strong>Quyết định hành động</strong> — phân loại: thư bắt mình làm gì (nộp giấy tờ / đến hẹn / đóng tiền / khiếu nại) hay chỉ để biết (cất vào hồ sơ)?</p>
+<p>Ba lời khuyên thực tế:</p>
+<ul><li><strong>Tuyệt đối không xếp thư vào ngăn kéo.</strong> Ở Đức, “không đọc được tiếng Đức” không phải lý do được chấp nhận khi quá hạn — hạn chót vẫn chạy.</li><li><strong>Không hiểu thì hỏi người thật:</strong> gọi số điện thoại in trên thư (nhớ đọc Aktenzeichen trước); hoặc đến <strong class="de">Migrationsberatung für erwachsene Zuwanderer</strong><button class="spk" type="button" data-say="Migrationsberatung für erwachsene Zuwanderer" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — trạm tư vấn miễn phí cho người nhập cư có ở mọi thành phố, nhân viên kiên nhẫn với người chưa giỏi tiếng; hoặc nhờ đồng nghiệp, người quen biết tiếng Đức đọc cùng.</li><li><strong>Có thể mang thư đến tận cơ quan hỏi.</strong> Cán bộ <em>Sachbearbeiter</em> quen với việc này; đến sớm và đọc số hồ sơ là họ tra được ngay.</li></ul>
+<h4>A. Điền cụm hành chính vào chỗ trống</h4>
+<p>1. Wir bestätigen _______ , dass wir Ihren Antrag erhalten haben.<br>
+2. Bitte reichen Sie die fehlenden Unterlagen _______ zwei Wochen ein.<br>
+3. Ihre Unterlagen müssen bis _______ 15.06.2025 bei uns eingehen.<br>
+4. Bitte informieren Sie uns _______ über Ihren neuen Wohnort.<br>
+5. Für die Verlängerung ist die Ausländerbehörde _______ , nicht das Bürgeramt.<br>
+6. Ihr Reisepass ist _______ — bitte beantragen Sie einen neuen Pass.<br>
+7. Die erforderlichen Unterlagen _______ uns leider noch nicht vollständig _______ .<br>
+8. _______ müssen wir Ihren Antrag leider ablehnen.<br>
+9. Gegen diesen Bescheid können Sie binnen eines Monats _______ _______ .<br>
+10. Ihre Meldebescheinigung ist nur drei Monate _______ .</p>
+<h4>B. Đọc thư mới, trả lời 5 câu hỏi</h4>
+<p>&gt; Ausländerbehörde der Stadt Leipzig — Aktenzeichen: 32-4815/25 — 02.09.2025<br>
+&gt;<br>
+&gt; <strong class="de">Ihr elektronischer Aufenthaltstitel liegt zur Abholung bereit</strong><button class="spk" type="button" data-say="Ihr elektronischer Aufenthaltstitel liegt zur Abholung bereit" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+&gt;<br>
+&gt; Sehr geehrter Herr Nguyen, Ihr elektronischer Aufenthaltstitel (eAT) ist fertiggestellt und liegt bei uns zur Abholung bereit. Wir bitten Sie, die Karte innerhalb von vier Wochen, spätestens bis zum <strong>30.09.2025</strong>, zu unseren Öffnungszeiten (Mo–Fr 8–12 Uhr) abzuholen. Bitte bringen Sie Ihren gültigen Reisepass und dieses Schreiben mit. Eine Terminvereinbarung ist für die Abholung nicht erforderlich.<br>
+&gt;<br>
+&gt; Sollten Sie die Karte nicht fristgerecht abholen, wird sie vernichtet. In diesem Fall ist ein neuer Antrag erforderlich; es fallen erneut Gebühren an. Mit freundlichen Grüßen — gez. A. Hoffmann</p>
+<p>1. Thư này từ cơ quan nào, số hồ sơ là bao nhiêu?<br>
+2. Bạn phải làm gì, chậm nhất đến ngày nào?<br>
+3. Có cần đặt hẹn trước không? Phải mang theo gì?<br>
+4. Nếu không đến đúng hạn thì hệ quả gì?<br>
+5. Tìm trong thư: một cụm thuộc nhóm “chỉ thông tin” và một cụm thuộc nhóm “báo động”.</p>
+<h4>C. Dịch năm câu hành chính sang tiếng Việt</h4>
+<p>1. <strong class="de">Die Frist beginnt mit dem Zugang dieses Schreibens.</strong><button class="spk" type="button" data-say="Die Frist beginnt mit dem Zugang dieses Schreibens." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+2. <strong class="de">Wir fordern Sie hiermit auf, die genannten Unterlagen binnen zwei Wochen bei uns einzureichen.</strong><button class="spk" type="button" data-say="Wir fordern Sie hiermit auf, die genannten Unterlagen binnen zwei Wochen bei uns einzureichen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+3. <strong class="de">Andernfalls müssen wir Ihren Antrag aus formellen Gründen ablehnen; bereits gezahlte Gebühren entfallen.</strong><button class="spk" type="button" data-say="Andernfalls müssen wir Ihren Antrag aus formellen Gründen ablehnen; bereits gezahlte Gebühren entfallen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+4. <strong class="de">Gegen diesen Bescheid kann binnen eines Monats Widerspruch eingelegt werden.</strong><button class="spk" type="button" data-say="Gegen diesen Bescheid kann binnen eines Monats Widerspruch eingelegt werden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+5. <strong class="de">Sie sind verpflichtet, uns Änderungen Ihrer persönlichen Verhältnisse unverzüglich mitzuteilen.</strong><button class="spk" type="button" data-say="Sie sind verpflichtet, uns Änderungen Ihrer persönlichen Verhältnisse unverzüglich mitzuteilen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<ul><li>☐ Tôi chỉ ra được Aktenzeichen, dòng tiêu đề in đậm và Rechtsbehelfsbelehrung trên một lá thư thật bất kỳ.</li><li>☐ Tôi tìm deadline của một lá thư trong dưới 30 giây bằng cách lướt tìm <em>bis/spätestens/binnen/Frist</em>.</li><li>☐ Tôi thuộc ít nhất 25 cụm trong bảng mục 3 kèm nghĩa, trong đó chắc chắn có <em>hiermit, binnen, vorliegen, andernfalls, entfallen</em>.</li><li>☐ Tôi phân biệt được thư “bắt làm gì” và thư “chỉ để biết” nhờ nhóm từ khóa báo động ở mục 4.</li><li>☐ Tôi áp dụng trơn tru quy trình 5 bước ở mục 6 với một lá thư chưa từng đọc.</li><li>☐ Tôi biết địa chỉ Migrationsberatung gần nhất hoặc số điện thoại cơ quan để hỏi khi không hiểu thư.</li></ul>
+<p>Ôn lại khi chưa đạt: đọc lại bốn thư mẫu ở mục 5, lần này tự gạch chân ba phần thông tin–yêu cầu–hạn chót trước khi xem đáp án; sau đó lấy một lá thư thật bất kỳ (thư bảo hiểm, thư ngân hàng cũng được) và làm đủ 5 bước của mục 6 bằng giấy bút.</p></div><div class="section-label">✏️ Bài tập</div><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong>A:</strong> 1. <strong>hiermit</strong> — công thức mở đầu khi cơ quan xác nhận/thông báo điều gì bằng chính lá thư đó. 2. <strong>binnen</strong> — <em>binnen zwei Wochen</em> = trong vòng hai tuần tính từ lúc nhận thư; <em>innerhalb von</em> không khớp vì sau chỗ trống không có <em>von</em>. 3. <strong class="de">spätestens</strong><button class="spk" type="button" data-say="spätestens" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — <em>bis spätestens</em> = chậm nhất đến. 4. <strong class="de">unverzüglich</strong><button class="spk" type="button" data-say="unverzüglich" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — báo ngay lập tức; thay đổi địa chỉ là nghĩa vụ phải báo không chậm trễ. 5. <strong class="de">zuständig</strong><button class="spk" type="button" data-say="zuständig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — cơ quan có thẩm quyền: gia hạn cư trú thuộc Ausländerbehörde, không phải Bürgeramt. 6. <strong>abgelaufen</strong> — hết hạn. 7. <strong>liegen … vor</strong> — động từ tách: <em>Die Unterlagen liegen uns nicht vor</em> = hồ sơ chưa có trong tay cơ quan (<em>vorliegen</em> + Dativ chỉ nơi giữ hồ sơ). 8. <strong>Ansonsten</strong> hoặc <strong>Andernfalls</strong> — “nếu không thì”; đứng đầu câu nên viết hoa và động từ <em>müssen</em> theo ngay sau vì trạng ngữ chiếm vị trí 1. 9. <strong>Widerspruch einlegen</strong> — động từ tách; sau <em>können</em> hai thành phần đứng cuối câu theo đúng thứ tự này. 10. <strong class="de">gültig</strong><button class="spk" type="button" data-say="gültig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — có hiệu lực; trái nghĩa <em>abgelaufen</em>.</p>
+<p><strong>B:</strong> 1. Từ <strong class="de">Ausländerbehörde der Stadt Leipzig</strong><button class="spk" type="button" data-say="Ausländerbehörde der Stadt Leipzig" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>, Aktenzeichen <strong>32-4815/25</strong> — số này phải trích dẫn khi liên hệ. 2. Phải <strong>đến lấy thẻ cư trú điện tử (eAT)</strong>, chậm nhất <strong>30.09.2025</strong>, trong giờ làm việc T2–T6, 8–12h. 3. <strong>Không cần đặt hẹn</strong> (<em>Eine Terminvereinbarung ist nicht erforderlich</em>); phải mang <strong>hộ chiếu còn hiệu lực và chính lá thư này</strong>. 4. Thẻ sẽ <strong>bị hủy</strong> (<em>wird vernichtet</em> — thể bị động), phải <strong>nộp đơn mới</strong> và <strong>đóng phí lại</strong> (<em>es fallen erneut Gebühren an</em>). 5. Cụm chỉ thông tin: <em>Eine Terminvereinbarung ist nicht erforderlich</em>; cụm báo động — một trong các cụm sau đều đúng: <em>spätestens bis zum 30.09.2025</em> / <em>nicht fristgerecht</em> / <em>wird vernichtet</em> / <em>Gebühren</em>.</p>
+<p><strong>C:</strong> 1. Hạn chót bắt đầu tính từ lúc thư này đến được người nhận. — <em>der Zugang</em> = sự đến nơi; hàm ý quan trọng: hạn tính từ ngày bạn nhận thư, không phải ngày cơ quan viết. 2. Bằng thư này, chúng tôi yêu cầu bạn nộp các giấy tờ đã nêu tại cơ quan chúng tôi trong vòng hai tuần. — cấu trúc <em>jemanden auffordern, etwas zu tun</em> = yêu cầu ai làm gì. 3. Nếu không, chúng tôi buộc phải từ chối đơn của bạn vì lý do thủ tục; phí đã đóng sẽ không được hoàn lại. — <em>aus formellen Gründen</em> = vì lý do hình thức/thủ tục (không phải vì bạn thiếu điều kiện). 4. Có thể nộp đơn phản đối quyết định này trong vòng một tháng. — câu bị động điển hình: <em>Widerspruch</em> làm chủ ngữ, không có “ai” trong câu, nhưng người được quyền khiếu nại chính là bạn. 5. Bạn có nghĩa vụ thông báo ngay cho chúng tôi mọi thay đổi về hoàn cảnh cá nhân. — <em>persönliche Verhältnisse</em> = hoàn cảnh cá nhân (địa chỉ, hôn nhân, việc làm); <em>verpflichtet</em> là từ báo động: không báo là vi phạm.</p></div></details>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>

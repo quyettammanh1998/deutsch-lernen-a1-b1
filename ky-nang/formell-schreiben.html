@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formell schreiben · Email trang trọng cho cơ quan và người lạ</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#24292f; --ink-soft:#5b6470;
+  --de:#1d4ed8; --accent:#2563eb; --accent-soft:#e8effe;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdeaea;
+  --line:#e3e1da; --warn-bg:#fff7e6; --warn-line:#f0c36d;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px; line-height:1.65;
+}
+a{color:var(--accent)}
+/* ---- header ---- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fffdf8f0; backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:820px; margin:0 auto; display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+}
+.navbtn{
+  display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+  color:var(--ink-soft); font-size:14px; padding:6px 10px; border-radius:9px;
+  border:1px solid var(--line); background:#fff; white-space:nowrap;
+}
+.navbtn:active{background:var(--accent-soft)}
+.navbtn.disabled{opacity:.35; pointer-events:none}
+.topbar-title{
+  flex:1; text-align:center; font-size:13.5px; color:var(--ink-soft);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px;
+}
+/* ---- layout ---- */
+.wrap{max-width:820px; margin:0 auto; padding:16px 14px 90px}
+.hero{margin:10px 2px 18px}
+.hero h1{font-size:26px; line-height:1.3; margin:0 0 8px}
+.hero .intro{color:var(--ink-soft); font-style:italic; margin:0 0 10px}
+.meta-line{
+  background:var(--accent-soft); border:1px solid #c9dafc; border-radius:10px;
+  padding:8px 12px; font-size:14.5px; margin:0;
+}
+.howto{
+  background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px;
+  padding:10px 14px; font-size:15px;
+}
+.section-label{
+  margin:26px 2px 10px; font-weight:700; font-size:15px; letter-spacing:.3px;
+  color:var(--ink-soft); text-transform:uppercase;
+}
+/* ---- typography: Đức vs Việt ---- */
+strong{font-weight:650}
+strong.de{color:var(--de)}
+.theory h2{font-size:20px;margin:22px 0 8px}
+.theory h3{font-size:17.5px;margin:20px 0 6px}
+.theory h4{font-size:16px;margin:16px 0 4px}
+.theory p{margin:8px 0}
+.theory ul{margin:6px 0 10px; padding-left:22px}
+.theory li{margin:3px 0}
+/* ---- tables ---- */
+.tbl{overflow-x:auto; margin:10px 0 14px; border-radius:10px; border:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; font-size:15px; background:#fff}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{background:#f2f0e9; font-size:13.5px; color:var(--ink-soft); font-weight:650}
+tr:last-child td{border-bottom:none}
+/* ---- speaker button ---- */
+.spk{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:20px; height:20px; margin-left:4px; padding:0; vertical-align:-3px;
+  border:none; border-radius:50%; background:transparent; color:#9aa4b5; cursor:pointer;
+  transition:color .15s, background .15s;
+}
+.spk:hover{color:var(--accent); background:var(--accent-soft)}
+.spk.speaking{color:var(--accent)}
+/* ---- mindmap ---- */
+.mindmap{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:14px 0;
+}
+.mindmap summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.mindmap-body{border-top:1px dashed var(--line); padding:8px 0 12px}
+.mindmap-body ul{margin:4px 0}
+.mindmap-body li{margin:2px 0}
+/* ---- exercise cards ---- */
+.excard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 16px 14px; margin:14px 0; box-shadow:0 1px 2px #0000000a;
+}
+.ex-title{font-size:17px; margin:0 0 6px; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px}
+.teil-format{font-size:12.5px; font-weight:500; color:var(--ink-soft); background:#f0efe9; border-radius:20px; padding:2px 9px}
+.ex-instr{color:var(--ink-soft); font-size:14.8px; margin:2px 0 12px}
+.ex-post{font-size:14.5px; color:var(--ink-soft); margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+.ex-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px;
+  padding:9px 0; border-bottom:1px dashed #eceae2;
+}
+.ex-item:last-child{border-bottom:none}
+.ex-no{
+  flex:0 0 auto; min-width:26px; font-weight:700; color:var(--ink-soft); font-size:13.5px;
+}
+.ex-text{flex:1 1 60%; min-width:200px}
+.ex-feedback{flex:0 0 auto; font-size:13px; min-height:20px}
+input.blank{
+  border:none; border-bottom:2px solid #b6bdc9; background:transparent;
+  font:inherit; color:var(--de); font-weight:650; text-align:center;
+  min-width:64px; max-width:130px; width:9ch; padding:1px 4px; margin:0 2px;
+  outline:none; border-radius:4px 4px 0 0;
+}
+input.blank:focus{border-bottom-color:var(--accent); background:var(--accent-soft)}
+input.blank.ok{border-bottom-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+input.blank.bad{border-bottom-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+input.blank.active-gap{border-bottom-color:var(--accent); background:var(--accent-soft)}
+.hint{color:var(--ink-soft); font-size:13px; font-style:italic}
+.ans-reveal{color:var(--ok); font-size:13.5px; font-weight:650; margin-left:4px}
+/* buttons */
+.ex-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  border-radius:10px; padding:8px 16px; border:1px solid transparent;
+}
+.btn-check{background:var(--accent); color:#fff}
+.btn-check:active{filter:brightness(.92)}
+.btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-soft)}
+.ex-score{margin-left:auto; font-weight:700; font-size:14.5px}
+.ex-score.good{color:var(--ok)}
+/* choice / rf */
+.choice-q{display:flex; gap:6px; flex:1 1 100%; align-items:baseline}
+.choice-btns{display:flex; gap:8px; flex:0 0 auto; margin-left:32px; flex-wrap:wrap}
+.opt{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; color:var(--ink);
+  border-radius:10px; padding:6px 14px; transition:all .12s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent); background:var(--accent-soft)}
+.opt.ok{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+.opt.bad{background:var(--bad-bg); border-color:var(--bad); color:var(--bad)}
+.opt.dim{opacity:.4}
+.opt-letter{font-weight:800; color:var(--ink-soft); margin-right:2px}
+.opt.ok .opt-letter{color:var(--ok)}
+.opt.bad .opt-letter{color:var(--bad)}
+.mc-row{align-items:center}
+.mc-opts{display:flex; gap:8px; flex-wrap:wrap; flex:1}
+.mc-why{flex:1 1 100%; font-size:13.8px; color:var(--ink-soft); margin:4px 0 0 32px; display:none}
+.mc-why.show{display:block}
+.mc-why strong{color:var(--de)}
+/* passage (letter) */
+.passage{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:12px;
+  padding:14px 16px; margin:0 0 14px; font-size:16px;
+}
+.passage p{margin:4px 0}
+.gap{
+  display:inline-block; min-width:52px; text-align:center;
+  border-bottom:2px solid #b6bdc9; margin:0 2px; padding:0 4px; border-radius:4px 4px 0 0;
+}
+.gap .gap-num{color:var(--ink-soft); font-size:13px}
+.gap .gap-fill{font-weight:650; color:var(--de)}
+.gap.ok{border-bottom-color:var(--ok); background:var(--ok-bg)}
+.gap.ok .gap-fill{color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad); background:var(--bad-bg)}
+/* word bank */
+.wordbank{
+  display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; padding:10px 12px;
+  background:#f0efe9; border-radius:12px;
+}
+.chip{
+  font:inherit; font-size:15px; font-weight:650; color:var(--de); cursor:pointer;
+  background:#fff; border:1.5px solid #c6cdd9; border-radius:20px; padding:5px 14px;
+}
+.chip.used{opacity:.32; text-decoration:line-through}
+.chip:active{background:var(--accent-soft)}
+.gap-input{width:8ch}
+/* corr */
+.corr-item{display:block}
+.corr-q,.rf-q{display:flex; gap:6px; flex:1 1 100%}
+.rf-row .choice-btns{margin-left:32px}
+.corr-a{margin:6px 0 2px 32px}
+.corr-a summary{
+  cursor:pointer; color:var(--accent); font-size:14px; font-weight:600;
+  display:inline-block; padding:2px 0;
+}
+.corr-body{
+  background:var(--ok-bg); border-radius:10px; padding:9px 12px; margin-top:6px; font-size:15px;
+}
+details.full-answers{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:4px 16px; margin:18px 0;
+}
+details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; font-size:15px}
+.answers-body{border-top:1px dashed var(--line); padding:10px 0; font-size:15px}
+.colophon{margin:26px 4px; color:var(--ink-soft); font-size:13.5px; font-style:italic}
+/* lỗi hay gặp table: tô màu cột sai/đúng qua class thủ công trong CSS nth-child */
+@media (min-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:30px}
+}
+@media (max-width:520px){
+  .choice-btns{margin-left:0}
+  .mc-why{margin-left:0}
+  .corr-a{margin-left:0}
+  .ex-text{flex-basis:100%}
+}
+</style>
+</head>
+<body data-kind="grammar">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="navbtn nav-prev" href="erste-14-tage.html">‹ Bài trước</a>
+    <a class="navbtn" href="index.html">☰ Mục lục</a>
+    <span class="topbar-title">Formell schreiben · Email trang trọng cho cơ quan và người lạ</span>
+    <a class="navbtn nav-next" href="behoerdenpost-lesen.html">Bài sau ›</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Formell schreiben · Email trang trọng cho cơ quan và người lạ</h1>
+    <p class="intro">Sie statt du · Sehr geehrte Damen und Herren · Mit freundlichen Grüßen</p>
+    
+  </div>
+<div class="section-label">📖 Quy tắc</div><div class="theory"><p>Trong phòng thi telc B1 bạn chỉ viết một kiểu thư: email thân mật cho bạn bè, mở đầu bằng <strong>Lieber Thomas,</strong> hay <strong>Liebe Anna,</strong>. Ngoài đời thì ngược hẳn: những lá thư đầu tiên và quan trọng nhất của bạn trên đất Đức gần như luôn gửi cho người lạ — lãnh sự quán, Ausländerbehörde, chủ nhà, bảo hiểm, công ty điện nước. Viết <strong>Lieber Thomas</strong> cho Ausländerbehörde thì hồ sơ của bạn mất vẻ nghiêm túc ngay từ dòng một; ngược lại, viết <strong class="de">Sehr geehrte Damen und Herren</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> cho bạn thân cũng lạc quẻ không kém.</p>
+<p>Hai văn phong này ngược nhau ở mọi chi tiết: lời chào, đại từ xưng hô, cách mở yêu cầu, lời kết. Chương này đặt chúng cạnh nhau để bạn có một "công tắc" chuyển rõ ràng trong đầu, rồi cung cấp một khung năm khối áp dụng được cho mọi email formell đời thực. Kiến thức đã cần: lời nhờ lịch sự và câu hỏi gián tiếp (Kapitel 18), khiếu nại — Reklamation (Kapitel 28).</p>
+<div class="tbl"><table><thead><tr><th>Viết cho ai</th><th>Văn phong</th><th>Mở/kết</th></tr></thead><tbody><tr><td>bạn bè, người thân, đồng nghiệp thân</td><td>informell (du)</td><td><strong>Lieber Thomas,</strong> … <strong class="de">Viele Grüße</strong><button class="spk" type="button" data-say="Lieber Thomas, … Viele Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>lãnh sự quán, Ausländerbehörde, Bürgeramt, Jobcenter</td><td>formell (Sie)</td><td><strong class="de">Sehr geehrte Damen und Herren,</strong> … <strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren, … Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>chủ nhà, công ty quản lý nhà đất</td><td>formell (Sie)</td><td><strong>Sehr geehrter Herr Weber,</strong> …</td></tr><tr><td>bảo hiểm, ngân hàng, công ty điện nước, nhà mạng</td><td>formell (Sie)</td><td>như trên</td></tr><tr><td>người lạ chưa quen, giáo viên, người lớn tuổi hơn chưa thân</td><td>formell (Sie)</td><td>như trên</td></tr><tr><td>cửa hàng/dịch vụ khi hỏi hoặc khiếu nại</td><td>formell (Sie)</td><td>như trên</td></tr></tbody></table></div>
+<p>Nguyên tắc vàng: <strong>nghi ngờ thì cứ formell</strong>. Không ai mất lòng vì được viết thư lịch sự; ngược lại thì có. Người Đức chỉ chuyển xuống <em>du</em> khi đối phương đề nghị trước: <strong class="de">Wir können uns gerne duzen.</strong><button class="spk" type="button" data-say="Wir können uns gerne duzen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Chúng ta xưng hô du cho thân nhé.</p>
+<h4>2.1. Mở đầu — dòng đầu tiên quyết định ấn tượng</h4>
+<div class="tbl"><table><thead><tr><th>Tình huống</th><th>Informell</th><th>Formell</th></tr></thead><tbody><tr><td>biết tên, người quen</td><td><strong>Lieber Thomas,</strong> / <strong>Liebe Anna,</strong></td><td>—</td></tr><tr><td>không biết ai sẽ đọc</td><td>—</td><td><strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>biết họ, người phụ nữ</td><td>—</td><td><strong class="de">Sehr geehrte Frau Müller,</strong><button class="spk" type="button" data-say="Sehr geehrte Frau Müller," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>biết họ, người đàn ông</td><td>—</td><td><strong>Sehr geehrter Herr Schmidt,</strong></td></tr><tr><td>có học hàm, chức danh</td><td>—</td><td><strong>Sehr geehrter Herr Dr. Weber,</strong></td></tr></tbody></table></div>
+<p>Ba chi tiết cần nhớ kỹ. Một: nữ thì <strong>geehrte</strong>, nam thì <strong>geehrter</strong> — sai giống ở đây là lỗi đầu tiên đập vào mắt người đọc. Hai: sau lời chào có dấu phẩy, và dòng đầu thân thư theo chuẩn truyền thống viết thường (xem như tiếp nối câu); trong email hiện nay nhiều người Đức viết hoa chữ đầu, nhưng viết thường theo chuẩn cũ không bao giờ bị coi là sai. Ba: sau <em>Herr/Frau</em> là <strong>họ</strong>, không phải tên riêng — <strong>Sehr geehrter Herr Schmidt</strong>, không phải <em>Sehr geehrter Herr Thomas</em>. Khi không biết tên ai cả, luôn dùng <strong class="de">Sehr geehrte Damen und Herren</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>.</p>
+<h4>2.2. Xưng hô — du và Sie, hai hệ thống song song</h4>
+<div class="tbl"><table><thead><tr><th>Vai trò trong câu</th><th>Informell</th><th>Formell</th></tr></thead><tbody><tr><td>chủ ngữ</td><td><strong>du</strong><button class="spk" type="button" data-say="du" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Sie</strong><button class="spk" type="button" data-say="Sie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>tân ngữ gián tiếp (wem?)</td><td><strong>dir</strong></td><td><strong>Ihnen</strong></td></tr><tr><td>tân ngữ trực tiếp (wen?)</td><td><strong>dich</strong></td><td><strong>Sie</strong><button class="spk" type="button" data-say="Sie" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>sở hữu</td><td><strong>dein</strong><button class="spk" type="button" data-say="dein" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong>Ihr</strong><button class="spk" type="button" data-say="Ihr" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr></tbody></table></div>
+<p><strong class="de">Kannst du mir die Unterlagen schicken?</strong><button class="spk" type="button" data-say="Kannst du mir die Unterlagen schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (thân mật) → <strong class="de">Könnten Sie mir die Unterlagen schicken?</strong><button class="spk" type="button" data-say="Könnten Sie mir die Unterlagen schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (trang trọng) — cùng một lời nhờ "gửi giấy tờ", hai hệ xưng hô hoàn toàn khác nhau.</p>
+<p>Quy tắc vàng: <strong class="de">Sie, Ihnen, Ihr luôn viết hoa ở mọi vị trí trong câu</strong><button class="spk" type="button" data-say="Sie, Ihnen, Ihr luôn viết hoa ở mọi vị trí trong câu" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — đầu câu, giữa câu, cuối câu. Viết thường <em>sie/ihr</em> trong thư formell là một trong những lỗi dễ thấy nhất của người học; người đọc hiểu ngay người viết chưa quen văn phong. Riêng trong thư thân mật, <em>du/dein</em> ngày nay thường viết thường, viết hoa là kiểu cũ.</p>
+<h4>2.3. Mở yêu cầu lịch sự — mười công thức Konjunktiv II</h4>
+<p>Trong thư thân mật bạn nói thẳng: <strong>Schick mir die Unterlagen!</strong> Trong thư formell, Imperativ nghe như ra lệnh. Người Đức "bọc" yêu cầu trong Konjunktiv II — dạng giả định làm giọng điệu nhẹ đi một nấc. Mười công thức sau đây xử lý được gần như mọi tình huống; học cả cụm như học từ vựng:</p>
+<div class="tbl"><table><thead><tr><th>#</th><th>Công thức</th><th>Dịch nghĩa / khi dùng</th></tr></thead><tbody><tr><td>1</td><td><strong class="de">Ich hätte eine Frage.</strong><button class="spk" type="button" data-say="Ich hätte eine Frage." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi có một câu hỏi — mở nhẹ trước khi hỏi.</td></tr><tr><td>2</td><td><strong class="de">Ich hätte noch eine Bitte.</strong><button class="spk" type="button" data-say="Ich hätte noch eine Bitte." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi còn một điều muốn nhờ nữa.</td></tr><tr><td>3</td><td><strong class="de">Könnten Sie mir bitte sagen, wann …?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte sagen, wann …?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Ngài có thể cho tôi biết khi nào…? — hỏi gián tiếp, động từ cuối vế.</td></tr><tr><td>4</td><td><strong class="de">Könnten Sie mir bitte die Unterlagen schicken?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte die Unterlagen schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Phiền ngài gửi giấy tờ — thay <em>die Unterlagen</em> bằng bất cứ thứ gì cần gửi.</td></tr><tr><td>5</td><td><strong class="de">Ich möchte Sie bitten, den Antrag zu prüfen.</strong><button class="spk" type="button" data-say="Ich möchte Sie bitten, den Antrag zu prüfen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi xin đề nghị ngài xem xét đơn — sau công thức này luôn là <em>zu</em> + nguyên mẫu cuối câu.</td></tr><tr><td>6</td><td><strong class="de">Ich möchte Sie freundlich fragen, ob meine Unterlagen eingegangen sind.</strong><button class="spk" type="button" data-say="Ich möchte Sie freundlich fragen, ob meine Unterlagen eingegangen sind." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi muốn hỏi lịch sự rằng giấy tờ đã đến nơi chưa — <em>ob</em> + động từ cuối vế.</td></tr><tr><td>7</td><td><strong class="de">Ich würde mich freuen, wenn Sie mir bald antworten könnten.</strong><button class="spk" type="button" data-say="Ich würde mich freuen, wenn Sie mir bald antworten könnten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi sẽ rất vui nếu ngài trả lời sớm — nhẹ nhàng, thân thiện.</td></tr><tr><td>8</td><td><strong class="de">Ich wäre Ihnen sehr dankbar, wenn Sie die Sache prüfen könnten.</strong><button class="spk" type="button" data-say="Ich wäre Ihnen sehr dankbar, wenn Sie die Sache prüfen könnten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi rất biết ơn nếu ngài xem xét việc này — trang trọng, hay dùng khi nhờ xử lý.</td></tr><tr><td>9</td><td><strong class="de">Wäre es möglich, den Termin zu verschieben?</strong><button class="spk" type="button" data-say="Wäre es möglich, den Termin zu verschieben?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Có thể dời lịch được không ạ? — đề xuất gián tiếp.</td></tr><tr><td>10</td><td><strong class="de">Ich bitte um baldige Rückmeldung.</strong> / <strong class="de">Ich bitte um Rückruf.</strong><button class="spk" type="button" data-say="Ich bitte um baldige Rückmeldung. / Ich bitte um Rückruf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Xin phản hồi sớm / xin gọi lại — công thức hành chính kinh điển.</td></tr></tbody></table></div>
+<p>Hai ghi nhớ: <em>hätte, wäre, könnten, würde, möchte</em> đều là dạng giả định — bạn không cần chia lại, chỉ dùng nguyên cụm. Và mức độ trang trọng tăng dần: <em>Könnten Sie…</em> lịch sự thường ngày; <em>Ich wäre Ihnen dankbar</em> và <em>Ich bitte um…</em> nặng hơn, hợp với cơ quan.</p>
+<h4>2.4. Kết thư — đúng người, đúng công thức</h4>
+<div class="tbl"><table><thead><tr><th></th><th>Informell</th><th>Formell</th></tr></thead><tbody><tr><td>công thức chuẩn</td><td><strong class="de">Viele Grüße</strong> / <strong class="de">Liebe Grüße</strong><button class="spk" type="button" data-say="Viele Grüße / Liebe Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td><strong class="de">Mit freundlichen Grüßen</strong> / <strong class="de">Freundliche Grüße</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen / Freundliche Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td></tr><tr><td>viết tắt</td><td><strong>LG</strong>, <strong>VG</strong></td><td><strong>MfG</strong> — chỉ trong email nội bộ/quen; với cơ quan luôn viết đủ</td></tr><tr><td>tên kết</td><td>chỉ tên riêng: <em>Thomas</em></td><td>họ tên đầy đủ: <em>Nguyen Van An</em></td></tr></tbody></table></div>
+<p>Hai lỗi kinh điển ở hai chiều ngược nhau. Viết <strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> cho bạn thân thì cứng như giáo sư nói chuyện với trẻ em — với bạn bè cứ <strong class="de">Viele Grüße</strong><button class="spk" type="button" data-say="Viele Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. Viết <strong>LG</strong> hay <strong class="de">Viele Grüße</strong><button class="spk" type="button" data-say="Viele Grüße" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> cho cơ quan thì email mất hết vẻ nghiêm túc ngay ở dòng cuối. Hai chi tiết nhỏ nhưng hay sai: sau <strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> <strong>không</strong> có dấu phẩy, và tên đứng ở dòng tiếp theo, không chấm câu. Một mẹo riêng cho người Việt: người Đức mặc định từ cuối là họ, nên <em>Nguyen Van An</em> dễ bị gọi nhầm là <em>Herr An</em> — nhiều người Việt ở Đức ký <strong>Van An NGUYEN</strong> (họ viết hoa) hoặc ghi rõ trong chữ ký.</p>
+<h4>2.5. Câu cảm ơn và câu đệm trước khi kết</h4>
+<div class="tbl"><table><thead><tr><th>Công thức</th><th>Dịch nghĩa / khi dùng</th></tr></thead><tbody><tr><td><strong>Vielen Dank im Voraus.</strong></td><td>Cảm ơn trước — kinh điển nhất, đứng ngay trước lời kết. Nhớ: <em>im</em> viết liền, không phải <em>in dem voraus</em>.</td></tr><tr><td><strong class="de">Vielen Dank für Ihre Mühe.</strong><button class="spk" type="button" data-say="Vielen Dank für Ihre Mühe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Cảm ơn vì công sức của ngài.</td></tr><tr><td><strong class="de">Über eine baldige Antwort würde ich mich sehr freuen.</strong><button class="spk" type="button" data-say="Über eine baldige Antwort würde ich mich sehr freuen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Tôi sẽ rất vui khi sớm nhận được trả lời — cách người Đức nói "mong sớm nhận hồi âm".</td></tr><tr><td><strong class="de">Für Rückfragen stehe ich Ihnen gerne zur Verfügung.</strong><button class="spk" type="button" data-say="Für Rückfragen stehe ich Ihnen gerne zur Verfügung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Nếu có thắc mắc xin cứ liên hệ tôi — chuyên nghiệp, hay dùng khi gửi thông tin cho cơ quan.</td></tr><tr><td><strong class="de">Falls Sie weitere Unterlagen benötigen, sende ich sie Ihnen gerne zu.</strong><button class="spk" type="button" data-say="Falls Sie weitere Unterlagen benötigen, sende ich sie Ihnen gerne zu." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></td><td>Nếu cần thêm giấy tờ, tôi sẽ gửi ngay — kinh điển khi làm việc với lãnh sự/Behörde.</td></tr></tbody></table></div>
+<p>Mọi email formell đời thực đều xây từ năm khối theo đúng thứ tự. Khi không biết viết gì, cứ đi tuần tự — không khối nào được bỏ trống:</p>
+<p><strong>Khối 1 — Lời chào, có thể kèm một câu tự giới thiệu:</strong></p>
+<ul><li><strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — không biết tên ai cả; <strong class="de">Sehr geehrte Frau Müller,</strong><button class="spk" type="button" data-say="Sehr geehrte Frau Müller," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> / <strong>Sehr geehrter Herr Schmidt,</strong> — biết họ người nhận.</li><li><strong class="de">Mein Name ist Le Minh Duc, ich wohne seit März in der Musterstraße 12.</strong><button class="spk" type="button" data-say="Mein Name ist Le Minh Duc, ich wohne seit März in der Musterstraße 12." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — tự giới thiệu khi người nhận chưa biết bạn.</li><li><strong class="de">Ich habe mich am 5. Januar bei Ihnen beworben.</strong><button class="spk" type="button" data-say="Ich habe mich am 5. Januar bei Ihnen beworben." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hoặc nhắc bối cảnh khi hai bên đã từng liên hệ.</li></ul>
+<p><strong>Khối 2 — Một câu nêu lý do viết, vào thẳng việc.</strong> Thư hành chính Đức không có phần "lời đầu tiên xin kính chúc sức khỏe" như thư Việt — câu đầu càng trực tiếp càng chuyên nghiệp:</p>
+<ul><li><strong class="de">Ich schreibe Ihnen wegen meines Antrags vom 15. September.</strong><button class="spk" type="button" data-say="Ich schreibe Ihnen wegen meines Antrags vom 15. September." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi viết thư về đơn ngày 15/9 của tôi.</li><li><strong class="de">Ich schreibe Ihnen, weil die Heizung nicht funktioniert.</strong><button class="spk" type="button" data-say="Ich schreibe Ihnen, weil die Heizung nicht funktioniert." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi viết vì máy sưởi hỏng.</li><li><strong class="de">Ich möchte Sie fragen, ob der Termin noch frei ist.</strong><button class="spk" type="button" data-say="Ich möchte Sie fragen, ob der Termin noch frei ist." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi muốn hỏi lịch còn trống không.</li><li><strong class="de">Ich interessiere mich für Ihren Deutschkurs am Abend.</strong><button class="spk" type="button" data-say="Ich interessiere mich für Ihren Deutschkurs am Abend." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi quan tâm đến khóa học buổi tối.</li></ul>
+<p><strong>Khối 3 — Trình bày vấn đề cụ thể, hai đến bốn câu, luôn kèm con số, ngày tháng, mã hiệu:</strong></p>
+<ul><li><strong class="de">Seit drei Tagen funktioniert die Heizung nicht mehr.</strong><button class="spk" type="button" data-say="Seit drei Tagen funktioniert die Heizung nicht mehr." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Ba ngày nay máy sưởi không chạy.</li><li><strong class="de">Bisher habe ich leider keine Antwort erhalten.</strong><button class="spk" type="button" data-say="Bisher habe ich leider keine Antwort erhalten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Đến nay tôi chưa nhận được trả lời.</li><li><strong class="de">Auf der Rechnung steht ein falscher Betrag: 59,80 statt 29,90 Euro.</strong><button class="spk" type="button" data-say="Auf der Rechnung steht ein falscher Betrag: 59,80 statt 29,90 Euro." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Trên hóa đơn ghi sai số tiền.</li><li><strong>Das Aktenzeichen meines Antrags lautet 2025/11482.</strong> — Mã hồ sơ của tôi là…</li></ul>
+<p><strong>Khối 4 — Yêu cầu hoặc đề xuất hành động tiếp theo.</strong> Dùng công thức ở mục 2.3, đề xuất càng cụ thể càng tốt:</p>
+<ul><li><strong class="de">Könnten Sie bitte einen Handwerker schicken?</strong><button class="spk" type="button" data-say="Könnten Sie bitte einen Handwerker schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Phiền ngài cử thợ đến?</li><li><strong class="de">Ich möchte Sie bitten, die Rechnung zu prüfen.</strong><button class="spk" type="button" data-say="Ich möchte Sie bitten, die Rechnung zu prüfen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi xin đề nghị kiểm tra lại hóa đơn.</li><li><strong class="de">Ich schlage vor, dass wir einen Termin vereinbaren.</strong><button class="spk" type="button" data-say="Ich schlage vor, dass wir einen Termin vereinbaren." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Tôi đề xuất ta hẹn một lịch làm việc.</li><li><strong class="de">Bitte teilen Sie mir mit, welche Unterlagen ich mitbringen muss.</strong><button class="spk" type="button" data-say="Bitte teilen Sie mir mit, welche Unterlagen ich mitbringen muss." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — Xin cho biết phải mang giấy tờ gì.</li></ul>
+<p><strong>Khối 5 — Cảm ơn, kết thư, ký họ tên đầy đủ kèm thông tin định danh:</strong></p>
+<ul><li><strong>Vielen Dank im Voraus.</strong> — hoặc <strong class="de">Vielen Dank für Ihre Mühe.</strong><button class="spk" type="button" data-say="Vielen Dank für Ihre Mühe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></li><li><strong class="de">Für Rückfragen stehe ich Ihnen gerne zur Verfügung.</strong><button class="spk" type="button" data-say="Für Rückfragen stehe ich Ihnen gerne zur Verfügung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — nếu có thắc mắc xin liên hệ tôi.</li><li><strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — không dấu phẩy; dòng tiếp theo là họ tên đầy đủ.</li><li><strong>Nguyen Van An, geb. 12.03.1985, Kundennummer 887766</strong> — kèm ngày sinh, mã hồ sơ hoặc số khách hàng để phía nhận tra được hồ sơ ngay, không phải hỏi lại.</li></ul>
+<p>Một email hoàn chỉnh luôn đọc lại được theo nhịp: chào → lý do → vấn đề → yêu cầu → cảm ơn + kết.</p>
+<h4>4.1. Hỏi tiến độ hồ sơ visa</h4>
+<p><strong>Betreff: Nachfrage zum Bearbeitungsstand – Visumsantrag Familiennachzug, Az. 2025/11482</strong><br>
+<strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">am 15. September habe ich bei Ihnen einen Visumsantrag zum Familiennachzug eingereicht. Das Aktenzeichen meines Antrags lautet 2025/11482.</strong><button class="spk" type="button" data-say="am 15. September habe ich bei Ihnen einen Visumsantrag zum Familiennachzug eingereicht. Das Aktenzeichen meines Antrags lautet 2025/11482." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Nun sind zehn Wochen vergangen, und ich habe bisher leider keine Rückmeldung erhalten. Deshalb möchte ich Sie freundlich fragen, wie der aktuelle Bearbeitungsstand meines Antrags ist.</strong><br>
+<strong class="de">Falls noch Unterlagen von mir fehlen, sende ich sie Ihnen selbstverständlich umgehend zu.</strong><button class="spk" type="button" data-say="Falls noch Unterlagen von mir fehlen, sende ich sie Ihnen selbstverständlich umgehend zu." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Vielen Dank im Voraus für Ihre Mühe. Für Rückfragen stehe ich Ihnen gerne zur Verfügung.</strong><button class="spk" type="button" data-say="Vielen Dank im Voraus für Ihre Mühe. Für Rückfragen stehe ich Ihnen gerne zur Verfügung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Nguyen Van An, geb. 12.03.1985, Reisepass-Nr. C1234567</strong></p>
+<p>Chú thích: <em>einreichen</em> — nộp (đơn); <em>das Aktenzeichen</em> — mã hồ sơ; <em>der Bearbeitungsstand</em> — tiến độ xử lý; <em>umgehend</em> — ngay lập tức; <em>geb.</em> — viết tắt của <em>geboren</em> (sinh ngày). Đối chiếu khung năm khối: dòng thứ hai là khối 2 (nêu lý do viết kèm mã hồ sơ); dòng thứ ba gom khối 3 + 4 (vấn đề — đã mười tuần chưa có tin; yêu cầu — hỏi tiến độ); dòng thứ tư là đề nghị phụ của khối 4; hai dòng cuối là khối 5.</p>
+<h4>4.2. Xin hẹn lịch làm việc với cơ quan</h4>
+<p><strong class="de">Betreff: Bitte um einen Termin – Verlängerung Aufenthaltstitel</strong><button class="spk" type="button" data-say="Betreff: Bitte um einen Termin – Verlängerung Aufenthaltstitel" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">mein Aufenthaltstitel läuft am 30. Juni ab. Deshalb möchte ich Sie um einen Termin zur Verlängerung bitten.</strong><button class="spk" type="button" data-say="mein Aufenthaltstitel läuft am 30. Juni ab. Deshalb möchte ich Sie um einen Termin zur Verlängerung bitten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Ich habe montags bis freitags ab 14 Uhr Zeit. Gerne können Sie mir auch einen Termin vorschlagen.</strong><button class="spk" type="button" data-say="Ich habe montags bis freitags ab 14 Uhr Zeit. Gerne können Sie mir auch einen Termin vorschlagen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Könnten Sie mir bitte mitteilen, welche Unterlagen ich zum Termin mitbringen muss?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte mitteilen, welche Unterlagen ich zum Termin mitbringen muss?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Vielen Dank im Voraus für Ihre Rückmeldung.</strong><button class="spk" type="button" data-say="Vielen Dank im Voraus für Ihre Rückmeldung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Tran Thi Mai</strong></p>
+<p>Chú thích: <em>ablaufen (er läuft ab)</em> — hết hạn; <em>die Verlängerung</em> — việc gia hạn; <em>mitteilen</em> — thông báo cho biết; câu <em>welche Unterlagen ich … mitbringen muss</em> là câu hỏi gián tiếp, động từ chia về cuối vế.</p>
+<h4>4.3. Báo chủ nhà: máy nước nóng hỏng, nhờ sửa</h4>
+<p><strong>Betreff: Warmwasser defekt, Wohnung 3. OG links – Bitte um Reparatur</strong><br>
+<strong>Sehr geehrter Herr Weber,</strong><br>
+<strong class="de">seit gestern Abend funktioniert der Warmwasserboiler in unserer Wohnung nicht mehr. Wir haben im Moment weder in der Küche noch im Bad warmes Wasser.</strong><button class="spk" type="button" data-say="seit gestern Abend funktioniert der Warmwasserboiler in unserer Wohnung nicht mehr. Wir haben im Moment weder in der Küche noch im Bad warmes Wasser." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Ich habe den Boiler schon aus- und wieder eingeschaltet, leider ohne Erfolg. Auf der Anzeige steht der Fehlercode E4.</strong><button class="spk" type="button" data-say="Ich habe den Boiler schon aus- und wieder eingeschaltet, leider ohne Erfolg. Auf der Anzeige steht der Fehlercode E4." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Könnten Sie bitte einen Handwerker schicken? Da wir zwei kleine Kinder haben, ist die Reparatur für uns dringend. Ich bin diese Woche ab 15 Uhr zu Hause und kann den Handwerker hereinlassen.</strong><br>
+<strong class="de">Vielen Dank im Voraus für Ihre Hilfe.</strong><button class="spk" type="button" data-say="Vielen Dank im Voraus für Ihre Hilfe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Le Minh Duc, Musterstraße 12, Wohnung 3. OG links</strong><button class="spk" type="button" data-say="Le Minh Duc, Musterstraße 12, Wohnung 3. OG links" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></p>
+<p>Chú thích: <em>weder … noch</em> — không… cũng không; <em>ohne Erfolg</em> — không thành công; <em>der Handwerker</em> — thợ sửa chữa; <em>dringend</em> — khẩn cấp; <em>hereinlassen</em> — cho vào nhà (động từ tách). Chú ý email nêu rõ: sự cố từ khi nào, mình đã thử gì, vì sao khẩn, khi nào mình có nhà — bốn thông tin chủ nhà nào cũng cần.</p>
+<h4>4.4. Hỏi thông tin về một khóa học</h4>
+<p><strong class="de">Betreff: Anfrage zum Deutschkurs B1 am Abend</strong><button class="spk" type="button" data-say="Betreff: Anfrage zum Deutschkurs B1 am Abend" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">auf Ihrer Internetseite habe ich gesehen, dass Ihre Schule Deutschkurse der Stufe B1 anbietet. Ich interessiere mich für einen Abendkurs, da ich tagsüber arbeite.</strong><br>
+<strong class="de">Könnten Sie mir bitte mitteilen, wann der nächste Kurs beginnt und wie hoch die Kursgebühr ist?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte mitteilen, wann der nächste Kurs beginnt und wie hoch die Kursgebühr ist?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Außerdem hätte ich noch eine Frage: Kann ich mich online anmelden, oder muss ich persönlich vorbeikommen?</strong><button class="spk" type="button" data-say="Außerdem hätte ich noch eine Frage: Kann ich mich online anmelden, oder muss ich persönlich vorbeikommen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Über Ihre Antwort würde ich mich sehr freuen.</strong><button class="spk" type="button" data-say="Über Ihre Antwort würde ich mich sehr freuen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Pham Hong Nhung</strong></p>
+<p>Chú thích: <em>die Stufe</em> — cấp độ; <em>die Kursgebühr</em> — học phí; <em>sich anmelden</em> — đăng ký; <em>vorbeikommen</em> — ghé qua trực tiếp. Cấu trúc hỏi giá phí rất nên học thuộc: <strong class="de">wie hoch die Kursgebühr ist</strong><button class="spk" type="button" data-say="wie hoch die Kursgebühr ist" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — không nói <em>wie viel kostet…</em> trong câu hỏi gián tiếp formell.</p>
+<h4>4.5. Khiếu nại lịch sự về hóa đơn sai</h4>
+<p><strong>Betreff: Reklamation – Rechnung Nr. 45812 vom 10. November</strong><br>
+<strong class="de">Sehr geehrte Damen und Herren,</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">heute habe ich Ihre Rechnung mit der Nummer 45812 erhalten. Leider stimmt der Betrag nicht: Sie haben die Monatsgebühr für November zweimal berechnet.</strong><button class="spk" type="button" data-say="heute habe ich Ihre Rechnung mit der Nummer 45812 erhalten. Leider stimmt der Betrag nicht: Sie haben die Monatsgebühr für November zweimal berechnet." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Der korrekte Betrag wäre 29,90 Euro, auf der Rechnung stehen jedoch 59,80 Euro. Ich habe die Rechnung als Anhang beigefügt.</strong><button class="spk" type="button" data-say="Der korrekte Betrag wäre 29,90 Euro, auf der Rechnung stehen jedoch 59,80 Euro. Ich habe die Rechnung als Anhang beigefügt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Ich möchte Sie bitten, die Rechnung zu prüfen und mir eine korrigierte Rechnung zuzusenden. Den Betrag überweise ich selbstverständlich sofort nach Erhalt der korrekten Rechnung.</strong><br>
+<strong class="de">Vielen Dank im Voraus für Ihre Mühe.</strong><button class="spk" type="button" data-say="Vielen Dank im Voraus für Ihre Mühe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Vo Thanh Binh, Kundennummer 887766</strong></p>
+<p>Chú thích: <em>die Reklamation</em> — khiếu nại; <em>der Betrag</em> — số tiền; <em>berechnen</em> — tính tiền; <em>beifügen</em> — đính kèm; <em>überweisen</em> — chuyển khoản; <em>die Kundennummer</em> — mã khách hàng. Khiếu nại kiểu Đức: không cảm xúc, không đổ lỗi — chỉ nêu sự thật có số liệu, rồi một yêu cầu rõ ràng. Cách này được xử lý nhanh hơn cả email cáu gắt.</p>
+<p>1. <strong>Dùng du với cơ quan, chủ nhà, người lạ.</strong> Sai: <em>Kannst du mir sagen, wann ich kommen kann?</em> — Đúng: <strong class="de">Könnten Sie mir bitte mitteilen, wann ich kommen kann?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte mitteilen, wann ich kommen kann?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Luôn là <em>Sie</em>, kể cả khi nhân viên cơ quan trẻ hơn bạn.<br>
+2. <strong class="de">Viết thường sie/ihr/ihnen.</strong><button class="spk" type="button" data-say="Viết thường sie/ihr/ihnen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Sai: <em>…wenn sie mir antworten könnten.</em> — Đúng: <strong class="de">…wenn Sie mir antworten könnten.</strong><button class="spk" type="button" data-say="…wenn Sie mir antworten könnten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Viết hoa ở mọi vị trí, không ngoại lệ.<br>
+3. <strong>Viết email như nhắn tin.</strong> Sai: <em>hallo, ich brauche einen termin. danke</em> — không viết hoa, không dấu, không chào kết. Email formell là một lá thư: viết hoa đầu câu và danh từ, đủ dấu câu, đủ lời chào, kết thư và họ tên.<br>
+4. <strong>Mở đầu lòng vòng kiểu thư Việt.</strong> Sai: <em>Zuerst möchte ich Ihnen und Ihrer Familie gute Gesundheit wünschen und ich hoffe, dass es Ihnen gut geht…</em> — Đúng: vào thẳng việc từ câu một: <strong class="de">Ich schreibe Ihnen wegen meines Antrags vom 15. September.</strong><button class="spk" type="button" data-say="Ich schreibe Ihnen wegen meines Antrags vom 15. September." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Với người Đức, lòng vòng là thiếu chuyên nghiệp chứ không phải lễ phép.<br>
+5. <strong>Dịch sát "Tôi mong sớm nhận được trả lời".</strong> Sai/cứng: <em>Ich hoffe, dass ich bald eine Antwort bekomme</em>; tệ hơn: <em>Ich warte auf Ihre Antwort</em> — nghe như trách móc. Đúng: <strong class="de">Über eine baldige Antwort würde ich mich sehr freuen.</strong><button class="spk" type="button" data-say="Über eine baldige Antwort würde ich mich sehr freuen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> hoặc đơn giản <strong class="de">Ich freue mich auf Ihre Antwort.</strong><button class="spk" type="button" data-say="Ich freue mich auf Ihre Antwort." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+6. <strong>Betreff để trống hoặc viết chung chung.</strong> Sai: để trống, hoặc viết <em>Hallo</em>, <em>Frage</em>. Đúng: một cụm danh từ ngắn nêu đúng việc, kèm số hiệu nếu có: <strong>Nachfrage Visumsantrag, Az. 2025/11482</strong>. Người đọc quyết định mở hay bỏ qua email bằng chính dòng này.<br>
+7. <strong>Sai giống, nhầm tên trong lời chào.</strong> Sai: <em>Sehr geehrter Frau Müller</em> — nữ phải là <strong>geehrte</strong>; sai: <em>Sehr geehrter Herr Thomas</em> — sau Herr/Frau là họ, không phải tên riêng. Đúng: <strong class="de">Sehr geehrte Frau Müller,</strong><button class="spk" type="button" data-say="Sehr geehrte Frau Müller," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> / <strong>Sehr geehrter Herr Schmidt,</strong>. Không chắc thì dùng <strong class="de">Sehr geehrte Damen und Herren</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> cho an toàn.<br>
+8. <strong>Kết thư không họ tên đầy đủ và thông tin định danh.</strong> Sai: chỉ ký <em>An</em>, không ngày sinh, không mã hồ sơ — cơ quan không tra được hồ sơ, phải hỏi lại và bạn mất thêm một tuần. Đúng: họ tên đầy đủ như trong hộ chiếu + ngày sinh + Aktenzeichen/Kundennummer/địa chỉ tùy tình huống.</p>
+<h4>A. Chuyển từ informell sang formell</h4>
+<p>Viết lại mỗi câu sao cho phù hợp khi gửi cơ quan hoặc người lạ (chưa biết tên người nhận):</p>
+<p>1. Hallo Thomas, danke für deine schnelle Antwort!<br>
+2. Kannst du mir sagen, wann der Kurs anfängt?<br>
+3. Schick mir bitte die Unterlagen!<br>
+4. Ich will nächste Woche einen Termin.<br>
+5. Hast du meine Bewerbung bekommen?<br>
+6. Ruf mich mal zurück!<br>
+7. Melde dich bitte bald!<br>
+8. Viele Grüße, Tuan</p>
+<h4>B. Điền vào mười chỗ trống</h4>
+<p>Ngân hàng từ: <em>Sehr · angemeldet · erhalten · möchte · hätte · Könnten · Für · zur · im · Mit</em> — mỗi từ dùng đúng một lần.</p>
+<p><strong>(1)______ geehrte Damen und Herren,</strong><br>
+<strong class="de">ich habe mich am 5. Januar online für den Integrationskurs ab März (2)______. Leider habe ich bisher keine Bestätigung (3)______.</strong><button class="spk" type="button" data-say="ich habe mich am 5. Januar online für den Integrationskurs ab März (2)______. Leider habe ich bisher keine Bestätigung (3)______." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Deshalb (4)______ ich Sie freundlich fragen, ob meine Anmeldung bei Ihnen eingegangen ist. Außerdem (5)______ ich noch eine Frage: Muss ich vor Kursbeginn einen Einstufungstest machen?</strong><br>
+<strong class="de">(6)______ Sie mir bitte auch mitteilen, welche Unterlagen ich am ersten Kurstag mitbringen muss?</strong><button class="spk" type="button" data-say="(6)______ Sie mir bitte auch mitteilen, welche Unterlagen ich am ersten Kurstag mitbringen muss?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">(7)______ Rückfragen stehe ich Ihnen gerne (8)______ Verfügung.</strong><button class="spk" type="button" data-say="(7)______ Rückfragen stehe ich Ihnen gerne (8)______ Verfügung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Vielen Dank (9)______ Voraus.</strong><br>
+<strong class="de">(10)______ freundlichen Grüßen</strong><button class="spk" type="button" data-say="(10)______ freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Nguyen Thi Lan</strong></p>
+<h4>C. Viết email hoàn chỉnh</h4>
+<p>Tình huống: Bạn thuê căn hộ của bà <strong class="de">Sabine Krüger</strong><button class="spk" type="button" data-say="Sabine Krüger" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>. Từ tối qua, nước rò rỉ từ ống nước dưới chậu rửa trong phòng tắm. Bạn đã đặt xô hứng và khóa van nước nhưng ống vẫn rỉ. Viết email cho bà Krüger (90–120 từ): báo sự cố, nói bạn đã làm gì, nhờ cử thợ sửa, đề xuất thời gian bạn có nhà.</p>
+<p>Từ vựng hỗ trợ: <em>das Rohr</em> — ống nước; <em>das Waschbecken</em> — chậu rửa; <em>tropfen</em> — rỏ, nhỏ giọt; <em>undicht</em> — bị rò; <em>der Eimer</em> — cái xô; <em>zudrehen</em> — khóa (van).</p>
+<p>Gợi ý chấm điểm, tổng mười: hai điểm cho Betreff và lời chào đúng formell có tên người nhận; hai điểm nếu đủ năm khối đúng thứ tự; hai điểm nếu <em>Sie/Ihnen/Ihr</em> viết hoa nhất quán không sót chỗ nào; hai điểm cho yêu cầu lịch sự bằng Konjunktiv II hoặc <strong class="de">Ich möchte Sie bitten</strong><button class="spk" type="button" data-say="Ich möchte Sie bitten" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>; một điểm cho kết thư đúng — không dấu phẩy sau <em>Grüßen</em>, ký họ tên đầy đủ; một điểm cho thông tin cụ thể — từ khi nào, ở đâu, đã làm gì, khi nào có nhà.</p>
+<ul><li>☐ Tôi chọn đúng lời chào theo việc biết hay không biết tên người nhận, không sai giống <em>geehrte/geehrter</em>.</li><li>☐ Tôi viết hoa <em>Sie/Ihnen/Ihr</em> trong suốt email và không lẫn du/Sie trong cùng một thư.</li><li>☐ Tôi mở yêu cầu bằng ít nhất năm công thức Konjunktiv II ở mục 2.3 mà không cần tra bảng.</li><li>☐ Tôi viết được một email đủ năm khối trong 15 phút cho một tình huống mới.</li><li>☐ Tôi nhớ không đặt dấu phẩy sau <strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> và ký họ tên đầy đủ kèm thông tin định danh.</li><li>☐ Tôi viết Betreff bằng cụm danh từ ngắn, kèm mã hồ sơ hoặc số khách hàng nếu có.</li></ul>
+<p>Ôn lại khi chưa đạt: đọc lại bảng đối chiếu ở mục 2, học thuộc năm công thức đầu trong 2.3, rồi chép lại một email mẫu ở mục 4 bằng tay — thay tên, ngày tháng và số hiệu bằng thông tin của chính bạn. Chép tay một lần nhớ lâu hơn đọc mười lần.</p></div><div class="section-label">✏️ Bài tập</div><details class="full-answers"><summary>📋 Đáp án đầy đủ (để in / đối chiếu nhanh)</summary><div class="answers-body"><p><strong>A.</strong> Mỗi câu có nhiều đáp án đúng — dưới đây là phương án chuẩn nhất kèm điểm thay đổi then chốt.</p>
+<p>1. <strong class="de">Sehr geehrte Damen und Herren, vielen Dank für Ihre schnelle Antwort!</strong><button class="spk" type="button" data-say="Sehr geehrte Damen und Herren, vielen Dank für Ihre schnelle Antwort!" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — <em>deine</em> đổi thành <em>Ihre</em> viết hoa; <em>danke</em> thành <em>vielen Dank</em>.<br>
+2. <strong class="de">Könnten Sie mir bitte mitteilen, wann der Kurs beginnt?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte mitteilen, wann der Kurs beginnt?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hỏi trực tiếp đổi thành nhờ lịch sự + câu hỏi gián tiếp, động từ <em>beginnt</em> về cuối vế.<br>
+3. <strong class="de">Könnten Sie mir bitte die Unterlagen schicken?</strong><button class="spk" type="button" data-say="Könnten Sie mir bitte die Unterlagen schicken?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hoặc <strong class="de">Ich möchte Sie bitten, mir die Unterlagen zuzusenden.</strong><button class="spk" type="button" data-say="Ich möchte Sie bitten, mir die Unterlagen zuzusenden." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> Imperativ không tồn tại trong formell.<br>
+4. <strong class="de">Ich möchte Sie um einen Termin nächste Woche bitten.</strong><button class="spk" type="button" data-say="Ich möchte Sie um einen Termin nächste Woche bitten." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hoặc <strong class="de">Ich bitte um einen Termin in der nächsten Woche.</strong><button class="spk" type="button" data-say="Ich bitte um einen Termin in der nächsten Woche." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> <em>Ich will</em> nghe như đòi hỏi; formell dùng <em>möchte</em> hoặc <em>bitten um</em>.<br>
+5. <strong class="de">Ich möchte Sie freundlich fragen, ob meine Bewerbung bei Ihnen eingegangen ist.</strong><button class="spk" type="button" data-say="Ich möchte Sie freundlich fragen, ob meine Bewerbung bei Ihnen eingegangen ist." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hỏi trực tiếp <em>Hast du…bekommen?</em> đổi thành câu gián tiếp với <em>ob</em>; <em>eingehen</em> (đến nơi, được tiếp nhận) là động từ hành chính chuẩn cho giấy tờ.<br>
+6. <strong class="de">Ich bitte um Rückruf.</strong><button class="spk" type="button" data-say="Ich bitte um Rückruf." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hoặc <strong class="de">Könnten Sie mich bitte zurückrufen?</strong><button class="spk" type="button" data-say="Könnten Sie mich bitte zurückrufen?" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+7. <strong class="de">Ich bitte um baldige Rückmeldung.</strong><button class="spk" type="button" data-say="Ich bitte um baldige Rückmeldung." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — hoặc <strong class="de">Über eine baldige Antwort würde ich mich sehr freuen.</strong><button class="spk" type="button" data-say="Über eine baldige Antwort würde ich mich sehr freuen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+8. <strong class="de">Mit freundlichen Grüßen / Tuan Anh Nguyen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen / Tuan Anh Nguyen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> — kết formell không viết tắt, không dấu phẩy sau <em>Grüßen</em>, ký họ tên đầy đủ thay vì chỉ tên riêng.</p>
+<p><strong>B.</strong> 1. <strong>Sehr</strong> 2. <strong>angemeldet</strong> 3. <strong>erhalten</strong> 4. <strong class="de">möchte</strong><button class="spk" type="button" data-say="möchte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 5. <strong class="de">hätte</strong><button class="spk" type="button" data-say="hätte" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 6. <strong class="de">Könnten</strong><button class="spk" type="button" data-say="Könnten" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 7. <strong class="de">Für</strong><button class="spk" type="button" data-say="Für" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> 8. <strong>zur</strong> 9. <strong>im</strong> 10. <strong>Mit</strong>.</p>
+<p>Giải thích các chỗ khó: (2) và (3) là Perfekt với <em>haben</em> — Partizip II đứng cuối câu, <em>ich habe mich … angemeldet</em>, <em>ich habe … erhalten</em>; (4) <em>möchte</em> là dạng lịch sự của <em>wollen</em>, đi với cấu trúc <strong class="de">möchte Sie fragen, ob…</strong><button class="spk" type="button" data-say="möchte Sie fragen, ob…" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>; (5) <strong class="de">Ich hätte noch eine Frage</strong><button class="spk" type="button" data-say="Ich hätte noch eine Frage" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> là công thức cố định, không chia lại; (6) <em>Könnten</em> viết hoa vì đứng đầu câu — và đây là Konjunktiv II của <em>können</em>, không phải <em>Können</em> hiện tại; (9) <strong>im Voraus</strong> viết liền một từ <em>im</em> (= in dem); (10) sau <em>Mit freundlichen Grüßen</em> nhớ không dấu phẩy.</p>
+<p><strong>C.</strong> Bài mẫu tham khảo (đối chiếu từng khối với bài của bạn):</p>
+<p><strong class="de">Betreff: Wasserschaden im Bad – Bitte um Reparatur, Musterstraße 5, Whg. 2. OG</strong><button class="spk" type="button" data-say="Betreff: Wasserschaden im Bad – Bitte um Reparatur, Musterstraße 5, Whg. 2. OG" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Sehr geehrte Frau Krüger,</strong><button class="spk" type="button" data-say="Sehr geehrte Frau Krüger," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">seit gestern Abend ist das Rohr unter dem Waschbecken im Bad undicht. Das Wasser tropft langsam, aber ständig, und ich habe schon einen Eimer untergestellt.</strong><button class="spk" type="button" data-say="seit gestern Abend ist das Rohr unter dem Waschbecken im Bad undicht. Das Wasser tropft langsam, aber ständig, und ich habe schon einen Eimer untergestellt." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Ich habe auch versucht, den Hahn zuzudrehen, aber das Rohr tropft weiter.</strong><button class="spk" type="button" data-say="Ich habe auch versucht, den Hahn zuzudrehen, aber das Rohr tropft weiter." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Könnten Sie bitte einen Handwerker schicken? Ich bin morgen und übermorgen den ganzen Tag zu Hause und kann den Handwerker jederzeit hereinlassen.</strong><button class="spk" type="button" data-say="Könnten Sie bitte einen Handwerker schicken? Ich bin morgen und übermorgen den ganzen Tag zu Hause und kann den Handwerker jederzeit hereinlassen." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Vielen Dank im Voraus für Ihre Hilfe.</strong><button class="spk" type="button" data-say="Vielen Dank im Voraus für Ihre Hilfe." title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong class="de">Mit freundlichen Grüßen</strong><button class="spk" type="button" data-say="Mit freundlichen Grüßen" title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><br>
+<strong>Tran Van Hung</strong></p>
+<p>Kiểm tra bài mình theo thang điểm ở đề: đủ hai điểm Betreff + chào khi Betreff nêu đúng việc và lời chào là <strong class="de">Sehr geehrte Frau Krüger,</strong><button class="spk" type="button" data-say="Sehr geehrte Frau Krüger," title="Nghe phát âm" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button> (có tên, đúng giống nữ); khối 3 cần ba thông tin — từ khi nào (<em>seit gestern Abend</em>), chỗ nào (<em>unter dem Waschbecken im Bad</em>), đã làm gì (<em>Eimer untergestellt, Hahn zugedreht</em>); khối 4 phải có một yêu cầu lịch sự và một đề xuất thời gian cụ thể. Thiếu thời gian có nhà là lỗi phổ biến nhất — chủ nhà không biết cử thợ lúc nào.</p></div></details>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- phát âm tiếng Đức ---------- */
+var currentBtn = null;
+function speak(text, btn){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt không hỗ trợ đọc giọng nói.'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.92;
+  if(btn){
+    if(currentBtn) currentBtn.classList.remove('speaking');
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    u.onend = u.onerror = function(){ btn.classList.remove('speaking'); };
+  }
+  window.speechSynthesis.speak(u);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('.spk');
+  if(b){ ev.preventDefault(); speak(b.getAttribute('data-say'), b); }
+});
+
+/* ---------- tiện ích ---------- */
+function norm(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[ .,;:!?]+$/,'').replace(/^[ .,;:!?]+/,'');
+}
+function exData(card){
+  try{ return JSON.parse(card.getAttribute('data-exdata')); }
+  catch(e){ return {type:'?', items:[]}; }
+}
+function score(card, good, total){
+  var el = card.querySelector('.ex-score');
+  if(!el) return;
+  el.textContent = good + '/' + total + ' đúng';
+  el.classList.toggle('good', good === total && total > 0);
+}
+function shuffleNothing(){}
+
+/* ---------- FILL: điền khuyết ---------- */
+function initFill(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row._exitem = item;
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      // rộng input theo độ dài đáp án
+      var ans = item.answers[k] || '';
+      if(ans) inp.style.width = Math.max(7, Math.min(16, ans.length + 2)) + 'ch';
+      inp.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter'){ checkRow(row, item); }
+      });
+      inp.addEventListener('input', function(){
+        inp.classList.remove('ok','bad');
+        var rev = inp.parentNode.querySelector('.ans-reveal');
+        if(rev) rev.remove();
+      });
+    });
+  });
+  function checkRow(row, item){
+    var inputs = row.querySelectorAll('input.blank');
+    inputs.forEach(function(inp, k){
+      var expect = [];
+      if(item.answers[k]) expect.push(norm(item.answers[k]));
+      (item.alts||[]).forEach(function(a){ expect.push(norm(a)); });
+      // đáp án nhiều từ cách nhau bởi '/' trong alt
+      var v = norm(inp.value);
+      if(!v){ inp.classList.remove('ok','bad'); return; }
+      if(expect.indexOf(v) !== -1){ inp.classList.add('ok'); inp.classList.remove('bad'); }
+      else { inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+  }
+  function checkAll(){
+    var total=0, good=0;
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      checkRow(row, item);
+      row.querySelectorAll('input.blank').forEach(function(inp){
+        total++; if(inp.classList.contains('ok')) good++;
+      });
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    rows.forEach(function(row){
+      var item = row._exitem; if(!item) return;
+      row.querySelectorAll('input.blank').forEach(function(inp, k){
+        inp.parentNode.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+        if(!inp.classList.contains('ok') && item.answers[k]){
+          var sp = document.createElement('span');
+          sp.className = 'ans-reveal';
+          sp.textContent = '→ ' + item.answers[k] + (item.note ? '  · ' + item.note : '');
+          inp.insertAdjacentElement('afterend', sp);
+        }
+      });
+    });
+  }
+  function reset(){
+    card.querySelectorAll('input.blank').forEach(function(inp){
+      inp.value=''; inp.classList.remove('ok','bad');
+    });
+    card.querySelectorAll('.ans-reveal').forEach(function(r){r.remove();});
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', checkAll);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- CHOICE + RF: chọn 1 trong các đáp án, feedback ngay ---------- */
+function initChoice(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.ex-item');
+  var state = {};
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    var correct = item.correct;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var val = btn.getAttribute('data-val') || btn.getAttribute('data-letter');
+        var okv = norm(val) === norm(correct);
+        btn.classList.add(okv ? 'ok' : 'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          var bv = b.getAttribute('data-val') || b.getAttribute('data-letter');
+          if(norm(bv) === norm(correct)) b.classList.add('ok');
+          if(b!==btn && norm(bv) !== norm(correct)) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // hiện giải thích nếu có
+        var why = row.querySelector('.mc-why');
+        if(why && (item.why || item.note)){
+          why.innerHTML = (item.why || item.note);
+          why.classList.add('show');
+        }
+        var fb = row.querySelector('.ex-feedback');
+        if(fb) fb.textContent = okv ? '✓' : '✗';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim','picked'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+      var fb = row.querySelector('.ex-feedback');
+      if(fb) fb.textContent='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- MC TABLE (Teil A): cloze a/b/c, đồng bộ gap trong đoạn văn ---------- */
+function initMC(card){
+  var data = exData(card);
+  var rows = card.querySelectorAll('.mc-row');
+  var state = {};
+  function gapEl(no){ return card.querySelector('.gap[data-gap="'+no+'"]'); }
+  rows.forEach(function(row){
+    var no = parseInt(row.getAttribute('data-item'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    if(!item) return;
+    row.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(row._locked) return;
+        row._locked = true;
+        var letter = btn.getAttribute('data-letter');
+        var okv = letter === item.correct;
+        btn.classList.add(okv?'ok':'bad');
+        row.querySelectorAll('.opt').forEach(function(b){
+          if(b.getAttribute('data-letter') === item.correct) b.classList.add('ok');
+          else if(b!==btn) b.classList.add('dim');
+          b.disabled = true;
+        });
+        state[no] = okv;
+        // điền vào gap trong đoạn văn
+        var g = gapEl(no);
+        if(g){
+          var fill = g.querySelector('.gap-fill');
+          var word = item.word || (item.options ? item.options[item.correct] : '');
+          if(fill) fill.textContent = word;
+          g.classList.add(okv?'ok':'bad');
+          var num = g.querySelector('.gap-num');
+          if(num) num.style.display='none';
+        }
+        var why = row.querySelector('.mc-why');
+        if(why && item.why){
+          why.innerHTML = item.why;
+          why.classList.add('show');
+        }
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    var keys = Object.keys(state);
+    var good = keys.filter(function(k){return state[k];}).length;
+    if(keys.length) score(card, good, data.items.length);
+  }
+  function reset(){
+    state = {};
+    rows.forEach(function(row){
+      row._locked = false;
+      row.querySelectorAll('.opt').forEach(function(b){
+        b.classList.remove('ok','bad','dim'); b.disabled=false;
+      });
+      var why = row.querySelector('.mc-why');
+      if(why){ why.classList.remove('show'); why.innerHTML=''; }
+    });
+    card.querySelectorAll('.gap').forEach(function(g){
+      g.classList.remove('ok','bad');
+      var fill = g.querySelector('.gap-fill'); if(fill) fill.textContent='';
+      var num = g.querySelector('.gap-num'); if(num) num.style.display='';
+    });
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- WORD BANK (Teil C) ---------- */
+function initBank(card){
+  var data = exData(card);
+  var inputs = Array.prototype.slice.call(card.querySelectorAll('input.gap-input'));
+  var chips = Array.prototype.slice.call(card.querySelectorAll('.chip'));
+  var active = null;
+  function setActive(inp){
+    if(active) active.classList.remove('active-gap');
+    active = inp;
+    if(active) active.classList.add('active-gap');
+  }
+  inputs.forEach(function(inp){
+    inp.addEventListener('focus', function(){ setActive(inp); });
+    inp.addEventListener('input', function(){
+      inp.classList.remove('ok','bad');
+      refreshChips();
+    });
+    inp.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'){ check(); }
+    });
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = active;
+      if(!target){
+        target = inputs.find(function(i){return !i.value;}) || inputs[0];
+      }
+      if(!target) return;
+      target.value = chip.getAttribute('data-word');
+      target.classList.remove('ok','bad');
+      refreshChips();
+      // nhảy sang ô trống kế
+      var next = inputs.find(function(i){return !i.value;});
+      if(next){ next.focus(); setActive(next); }
+    });
+  });
+  function refreshChips(){
+    var used = inputs.map(function(i){return norm(i.value);});
+    chips.forEach(function(chip){
+      chip.classList.toggle('used', used.indexOf(norm(chip.getAttribute('data-word'))) !== -1);
+    });
+  }
+  function answersFor(inp){
+    var no = parseInt(inp.getAttribute('data-gap'),10);
+    var item = data.items.find(function(x){return x.no===no;});
+    return item ? (item.answers||[]).map(norm) : [];
+  }
+  function check(){
+    var total=0, good=0;
+    inputs.forEach(function(inp){
+      var expect = answersFor(inp);
+      var v = norm(inp.value);
+      total++;
+      if(v && expect.indexOf(v)!==-1){ inp.classList.add('ok'); inp.classList.remove('bad'); good++; }
+      else if(v){ inp.classList.add('bad'); inp.classList.remove('ok'); }
+    });
+    score(card, good, total);
+  }
+  function reveal(){
+    inputs.forEach(function(inp){
+      var no = parseInt(inp.getAttribute('data-gap'),10);
+      var item = data.items.find(function(x){return x.no===no;});
+      if(item && item.answers[0] && !inp.classList.contains('ok')){
+        inp.value = item.answers[0];
+        inp.classList.remove('bad');
+        inp.classList.add('ok');
+      }
+    });
+    refreshChips();
+  }
+  function reset(){
+    inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('ok','bad'); });
+    refreshChips();
+    var s = card.querySelector('.ex-score'); if(s) s.textContent='';
+  }
+  var bc = card.querySelector('.btn-check'); if(bc) bc.addEventListener('click', check);
+  var br = card.querySelector('.btn-reveal'); if(br) br.addEventListener('click', reveal);
+  var bs = card.querySelector('.btn-reset'); if(bs) bs.addEventListener('click', reset);
+}
+
+/* ---------- khởi động ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.excard').forEach(function(card){
+    var t = card.getAttribute('data-extype');
+    if(t==='fill') initFill(card);
+    else if(t==='choice' || t==='rf') initChoice(card);
+    else if(t==='mctable') initMC(card);
+    else if(t==='bank') initBank(card);
+  });
+});
+})();
+</script>
+</body>
+</html>
