@@ -210,6 +210,53 @@ details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; fo
   .corr-a{margin-left:0}
   .ex-text{flex-basis:100%}
 }
+
+/*ln-css*/
+/* ---- luyện nghe: embed responsive 16/9 ---- */
+.ln-embed{position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#0f1115}
+.ln-embed iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.ln-level{
+  background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px);
+  padding:16px 16px 13px; margin:0 0 15px; box-shadow:0 1px 2px #00000008; scroll-margin-top:72px;
+}
+.ln-level-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:11px; margin-bottom:12px}
+.ln-lv{
+  flex:0 0 auto; min-width:44px; text-align:center; border-radius:10px; padding:5px 9px;
+  background:var(--accent-soft); color:var(--de); border:1px solid #c9dafc; font-weight:850; font-size:15px;
+}
+.ln-level-head h2{font-size:20px; line-height:1.3; margin:0; flex:1; min-width:180px}
+.ln-count{flex:0 0 auto; color:var(--ink-soft); background:#f0efe9; padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:750}
+.ln-desc{color:var(--ink-soft); font-size:14.8px; margin:10px 0 12px}
+.ln-tips{margin:12px 0 0; padding:10px 13px; background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; font-size:14.2px}
+.ln-tips strong{color:var(--ink)}
+.ln-tips ul{margin:6px 0 2px; padding-left:20px}
+.ln-tips li{margin:2px 0}
+.ln-resources{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:12px}
+.ln-res{
+  display:block; color:inherit; text-decoration:none; background:#f9f8f4; border:1px solid var(--line);
+  border-radius:12px; padding:10px 12px; font-size:14px;
+}
+.ln-res:hover{border-color:#b8ccfb; background:#f8f9ff}
+.ln-res strong{display:block; color:var(--ink); font-size:14.2px; margin-bottom:2px}
+.ln-res span{display:block; color:var(--ink-soft); font-size:12.8px; line-height:1.4}
+.ln-routine{
+  background:#fffdf5; border:1px solid #eadfc8; border-radius:calc(var(--radius) + 2px);
+  padding:16px 18px; margin:0 0 20px;
+}
+.ln-routine h2{font-size:19px; margin:0 0 10px}
+/* ---- block nhúng trong trang chủ đề từ vựng ---- */
+.ln-block{margin:26px 0 4px; padding:16px; background:#fff; border:1px solid var(--line); border-radius:calc(var(--radius) + 2px)}
+.ln-block h2{font-size:19px; margin:0 0 6px}
+.ln-block .ln-lead{color:var(--ink-soft); font-size:14.5px; margin:0 0 13px}
+.ln-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px}
+.ln-vid{margin:0}
+.ln-vid figcaption{font-size:13px; color:var(--ink-soft); margin-top:6px; line-height:1.4}
+.ln-vid .ln-lv{display:inline-block; min-width:0; padding:1px 6px; font-size:11.5px; border-radius:6px; margin-right:4px}
+.ln-more{margin:13px 0 0; font-size:14px}
+@media (max-width:720px){
+  .ln-resources{grid-template-columns:1fr}
+  .ln-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body data-kind="grammar">
@@ -269,6 +316,23 @@ details.full-answers summary{cursor:pointer; font-weight:650; padding:10px 0; fo
 <p>&gt; „Guten Tag, hier spricht Nguyen. Ich rufe wegen des Deutschkurses am Abend an. Könnten Sie mich bitte zurückrufen? Meine Nummer ist die 0176-44321. Vielen Dank. Auf Wiederhören!"</p>
 <p>Tự kiểm: có tên, lý do gọi, số điện thoại, lời nhờ gọi lại và „Auf Wiederhören"; động từ tách đứng đúng (rufe … an, nicht <em>ich anrufe</em>).</p>
 <p><em>Nén từ Kapitel 17 (Medien, Kommunikation, Telefon und Handy), Kapitel 24 (phần Post) và Kapitel 30 (khung email telc) của giáo trình v2 — bảng từ vựng và Redemittel chọn lọc theo tần suất cao trong đề telc B1.</em></p></div></details><footer class="colophon"><p>Nén từ Kapitel 17 (Medien, Kommunikation, Telefon und Handy), Kapitel 24 (phần Post) và Kapitel 30 (khung email telc) của giáo trình v2 — bảng từ vựng và Redemittel chọn lọc theo tần suất cao trong đề telc B1.</p></footer>
+<!--ln-block:start-->
+<section class="ln-block" aria-label="Nghe theo chủ đề">
+  <h2>Nghe theo chủ đề này</h2>
+  <p class="ln-lead">Ba tập <strong>Nicos Weg</strong> khớp chủ đề Medien und Kommunikation — điện thoại, Internet, thư từ — xem–nghe ngay tại đây, bật phụ đề tiếng Đức (nút CC) ở lần xem thứ hai rồi shadowing theo.</p>
+  <div class="ln-grid"><figure class="ln-vid">
+  <div class="ln-embed"><iframe src="https://www.youtube-nocookie.com/embed/xuVnMMMztx0" title="Nicos Weg A2 — Tập 30: Das Internet" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <figcaption><span class="ln-lv">A2</span>Tập 30 · Das Internet</figcaption>
+</figure><figure class="ln-vid">
+  <div class="ln-embed"><iframe src="https://www.youtube-nocookie.com/embed/CRga4lKBmKI" title="Nicos Weg A2 — Tập 31: Mit freundlichen Grüßen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <figcaption><span class="ln-lv">A2</span>Tập 31 · Mit freundlichen Grüßen</figcaption>
+</figure><figure class="ln-vid">
+  <div class="ln-embed"><iframe src="https://www.youtube-nocookie.com/embed/hjAsFLhtHsg" title="Nicos Weg B1 — Tập 51: Analog oder digital?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <figcaption><span class="ln-lv">B1</span>Tập 51 · Analog oder digital?</figcaption>
+</figure></div>
+  <p class="ln-more">→ Thêm nhiều tập nữa theo trình độ: <a href="../luyen-nghe/index.html">Trang luyện nghe đầy đủ</a> (228 tập · A1–B1).</p>
+</section>
+<!--ln-block:end-->
 </main>
 <script>
 (function(){
